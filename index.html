@@ -3,253 +3,388 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sudipta Patra | DevOps & Cloud Infrastructure Engineer</title>
+  <title>Sudipta Patra — DevOps &amp; Cloud Infrastructure Engineer</title>
   <meta name="description" content="Portfolio of Sudipta Patra — DevOps Engineer specializing in AWS, Terraform, Ansible, Docker, Kubernetes, Linux, and GitLab CI/CD." />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 </head>
 <body>
+  <div class="bg-glow"></div>
+
+  <!-- Navigation -->
   <header class="navbar">
-    <div class="container nav-content">
-      <a href="#" class="logo">ppsudipta<span>.dev</span></a>
-      <nav>
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>ppsudipta</span><span class="brand-accent">.github.io</span>
+      </a>
+      <nav class="nav-links">
         <a href="#about">About</a>
-        <a href="#skills">Skills</a>
+        <a href="#stack">Tech Stack</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
+        <a href="#education">Credentials</a>
+        <a href="#contact" class="nav-cta">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero Section with Profile Photo -->
     <section class="hero">
-      <div class="container">
-        <div class="badge">Available for Cloud & DevOps Roles</div>
-        <h1>Sudipta Patra</h1>
-        <p class="subtitle">DevOps Engineer &bull; AWS Cloud Infrastructure &bull; Linux, Terraform, Ansible, Docker &amp; CI/CD</p>
-        <p class="hero-desc">
-          9+ years in IT with 6 years focused on Linux administration, AWS cloud architecture, and automated delivery pipelines. Combining deep backend &amp; MySQL troubleshooting instincts with Infrastructure as Code.
-        </p>
-        <div class="hero-actions">
-          <a href="#projects" class="btn btn-primary">View Featured Work</a>
-          <a href="https://github.com/ppsudipta" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Profile</a>
-          <a href="https://www.linkedin.com/in/ppsudipta/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill">
+            <span class="pulse"></span> Open to Cloud &amp; DevOps Engineering Roles
+          </div>
+          <h1>Sudipta Patra</h1>
+          <p class="hero-role">DevOps Engineer &bull; AWS Cloud Infrastructure &bull; CI/CD &amp; Linux Automation</p>
+          <p class="hero-summary">
+            9+ years in IT with 6 years focused on Linux administration, AWS architecture, and automated delivery pipelines. I bridge Infrastructure as Code (Terraform, Ansible, Docker, Kubernetes) with deep Laravel &amp; MySQL backend troubleshooting instincts.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projects" class="btn btn-primary">Explore Work</a>
+            <a href="https://www.linkedin.com/in/ppsudipta/" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              LinkedIn
+            </a>
+            <a href="https://github.com/ppsudipta" target="_blank" rel="noopener" class="btn btn-outline">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
+              GitHub
+            </a>
+          </div>
+
+          <!-- Key Metrics Strip -->
+          <div class="metrics-bar">
+            <div class="metric">
+              <span class="metric-val">9+</span>
+              <span class="metric-label">Years in IT</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">6+</span>
+              <span class="metric-label">Years AWS &amp; Linux</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">5+</span>
+              <span class="metric-label">Production Platforms</span>
+            </div>
+            <div class="metric">
+              <span class="metric-val">3</span>
+              <span class="metric-label">Research Papers</span>
+            </div>
+          </div>
         </div>
+
+        <!-- Profile Card & Photo -->
+        <aside class="hero-card">
+          <div class="avatar-ring">
+            <!-- Uses profile.jpg if uploaded to the repo, otherwise automatically displays your GitHub avatar -->
+            <img src="profile.jpg" onerror="this.onerror=null;this.src='https://github.com/ppsudipta.png';" alt="Sudipta Patra" class="avatar-img" />
+          </div>
+          <div class="card-identity">
+            <h2>Sudipta Patra</h2>
+            <p class="card-title">DevOps &amp; Cloud Engineer</p>
+            <p class="card-loc">📍 Kolkata, India</p>
+          </div>
+          <div class="terminal-snippet">
+            <div class="terminal-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <code>
+              <span class="t-prompt">$</span> whoami<br/>
+              <span class="t-out">aws • terraform • ansible</span><br/>
+              <span class="t-out">docker • k8s • gitlab-ci</span><br/>
+              <span class="t-prompt">$</span> status --ready<br/>
+              <span class="t-green">✓ Available immediately</span>
+            </code>
+          </div>
+        </aside>
       </div>
     </section>
 
     <!-- About Section -->
     <section id="about" class="section">
       <div class="container">
-        <h2>About Me</h2>
-        <div class="about-card">
-          <p>
-            I started my career as a backend API architect building high-volume REST APIs and payment workflows for fintech platforms and digital wallets, before taking end-to-end ownership of cloud infrastructure and release automation.
-          </p>
-          <p>
-            Most recently at <strong>WL Digital (Tixstock)</strong>, I provisioned and maintained AWS infrastructure using <strong>Terraform</strong> (VPC, EC2, RDS, IAM), enforced server consistency with <strong>Ansible</strong> and <strong>Bash</strong>, containerized services with <strong>Docker</strong>, and built automated test and release pipelines in <strong>GitLab CI/CD</strong>. Having built and tuned production Laravel and MySQL applications gives me an edge in tracing latency and incidents across the host, pipeline, and database layers.
-          </p>
+        <div class="section-head">
+          <span class="section-tag">01 / PROFILE</span>
+          <h2>Engineering Background</h2>
+        </div>
+        <div class="about-grid">
+          <div class="glass-card">
+            <h3>From High-Volume APIs to Cloud Ownership</h3>
+            <p>
+              I began my career architecting high-throughput REST APIs and payment gateways for digital wallets and fintech systems, before taking end-to-end ownership of AWS infrastructure, Linux servers, and automated CI/CD pipelines.
+            </p>
+            <p>
+              At <strong>WL Digital (Tixstock)</strong>, I provisioned AWS environments using <strong>Terraform</strong> (VPC, EC2, RDS, IAM), enforced configuration consistency across production Linux hosts with <strong>Ansible</strong> and <strong>Bash</strong>, packaged workloads in <strong>Docker</strong>, and automated test and release stages in <strong>GitLab CI/CD</strong>.
+            </p>
+          </div>
+          <div class="glass-card highlight-border">
+            <h3>Full-Stack Incident &amp; Performance Edge</h3>
+            <p>
+              Most infrastructure incidents sit at the boundary between infrastructure and application code. Having designed production Laravel services and tuned high-volume MySQL schemas, I trace latency, connection saturation, and deployment failures across the host, container, pipeline, and database layers without guesswork.
+            </p>
+            <ul class="check-list">
+              <li>Infrastructure as Code &amp; repeatable environment provisioning</li>
+              <li>Zero-surprise CI/CD pipelines &amp; container packaging</li>
+              <li>Root-cause debugging across Linux, MySQL &amp; REST APIs</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section section-alt">
+    <!-- Technical Stack -->
+    <section id="stack" class="section section-alt">
       <div class="container">
-        <h2>Technical Stack</h2>
-        <div class="skills-grid">
-          <div class="skill-card">
-            <h3>Cloud &amp; Networking (AWS)</h3>
-            <div class="tags">
-              <span>VPC &amp; Subnets</span><span>EC2</span><span>RDS</span><span>IAM</span><span>S3</span><span>ELB</span><span>ECR</span><span>CloudWatch</span>
+        <div class="section-head">
+          <span class="section-tag">02 / CAPABILITIES</span>
+          <h2>Technical Stack</h2>
+        </div>
+        <div class="bento-grid">
+          <div class="glass-card">
+            <div class="card-icon">☁️</div>
+            <h3>AWS Cloud &amp; Networking</h3>
+            <p class="card-sub">Multi-tier architecture, networking &amp; access governance</p>
+            <div class="chip-group">
+              <span>VPC &amp; CIDR</span><span>EC2</span><span>RDS</span><span>IAM</span><span>S3</span><span>ELB</span><span>ECR</span><span>CloudWatch</span>
             </div>
           </div>
-          <div class="skill-card">
-            <h3>IaC &amp; Configuration</h3>
-            <div class="tags">
-              <span>Terraform</span><span>Ansible</span><span>Bash Scripting</span><span>Linux Admin</span><span>systemd</span>
+
+          <div class="glass-card">
+            <div class="card-icon">⚙️</div>
+            <h3>IaC &amp; Linux Automation</h3>
+            <p class="card-sub">Declarative provisioning &amp; idempotent server management</p>
+            <div class="chip-group">
+              <span>Terraform</span><span>Ansible</span><span>Bash</span><span>Linux Admin</span><span>systemd</span><span>SSH &amp; Hardening</span>
             </div>
           </div>
-          <div class="skill-card">
+
+          <div class="glass-card">
+            <div class="card-icon">🐳</div>
             <h3>Containers &amp; CI/CD</h3>
-            <div class="tags">
-              <span>Docker</span><span>Kubernetes</span><span>GitLab CI/CD</span><span>GitHub Actions</span><span>Git</span>
+            <p class="card-sub">Automated builds, testing &amp; container orchestration</p>
+            <div class="chip-group">
+              <span>Docker</span><span>Kubernetes</span><span>GitLab CI/CD</span><span>GitHub Actions</span><span>Git Workflows</span>
             </div>
           </div>
-          <div class="skill-card">
-            <h3>Backend &amp; Databases</h3>
-            <div class="tags">
-              <span>PHP</span><span>Laravel</span><span>REST APIs</span><span>MySQL</span><span>Payment Gateways</span><span>JWT</span>
+
+          <div class="glass-card">
+            <div class="card-icon">🗄️</div>
+            <h3>Backend &amp; Data Layer</h3>
+            <p class="card-sub">Production application &amp; database internals</p>
+            <div class="chip-group">
+              <span>PHP</span><span>Laravel</span><span>REST APIs</span><span>MySQL Tuning</span><span>Webhooks</span><span>JWT &amp; Payments</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience Section -->
+    <!-- Experience -->
     <section id="experience" class="section">
       <div class="container">
-        <h2>Experience</h2>
+        <div class="section-head">
+          <span class="section-tag">03 / CAREER</span>
+          <h2>Work Experience</h2>
+        </div>
         <div class="timeline">
-          <div class="timeline-item">
-            <div class="timeline-header">
-              <h3>DevOps Engineer — WL Digital (Tixstock)</h3>
-              <span class="date">Jan 2026 – Nov 2026</span>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>DevOps Engineer</h3>
+                <span class="company">WL Digital (Tixstock, parent company)</span>
+              </div>
+              <span class="period">Jan 2026 – Nov 2026</span>
             </div>
             <ul>
-              <li>Owned AWS cloud infrastructure and CI/CD delivery for B2B live-event platforms <strong>Tixstock</strong> and <strong>TX Trade</strong>.</li>
-              <li>Provisioned VPC, EC2, RDS, and IAM environments with <strong>Terraform</strong> and maintained production Linux servers via <strong>Ansible</strong> and <strong>Bash</strong>.</li>
-              <li>Packaged services into <strong>Docker</strong> containers and automated build, test, and deployment workflows in <strong>GitLab CI/CD</strong>.</li>
+              <li>Owned AWS cloud infrastructure and CI/CD delivery for <strong>Tixstock</strong> and <strong>TX Trade</strong>, B2B live-event ticketing and travel platforms.</li>
+              <li>Provisioned VPC, EC2, RDS, and IAM roles via <strong>Terraform</strong>, and standardized production Linux hosts with <strong>Ansible</strong> and <strong>Bash</strong>.</li>
+              <li>Packaged services as <strong>Docker</strong> images and built automated test and release pipelines in <strong>GitLab CI/CD</strong>.</li>
+              <li>Led cross-layer production troubleshooting spanning Linux hosts, deployment pipelines, Laravel services, and MySQL queries.</li>
             </ul>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-header">
-              <h3>Senior PHP Developer &amp; Release Owner — i-Serve Malaysia</h3>
-              <span class="date">Jun 2019 – May 2025</span>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>Senior PHP Developer &amp; AWS Release Owner</h3>
+                <span class="company">i-Serve Malaysia</span>
+              </div>
+              <span class="period">Jun 2019 – May 2025</span>
             </div>
             <ul>
               <li>Architected high-volume REST APIs and payment workflows for <strong>ZAPP Wallet</strong>, <strong>Pay4U</strong>, and <strong>UPayMe</strong>.</li>
-              <li>Owned AWS infrastructure and automated release pipelines, migrating teams from manual deployments to repeatable CI/CD workflows.</li>
-              <li>Led MySQL schema design, query optimization, and code reviews across a backend team of 5–6 engineers.</li>
+              <li>Took ownership of AWS infrastructure and automated releases, replacing manual deployments with repeatable pipelines.</li>
+              <li>Owned MySQL schema design, query optimization, and code reviews inside a backend group of 5–6 engineers.</li>
             </ul>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-header">
-              <h3>Senior PHP Developer — Techexactly (Navkiran Infotech)</h3>
-              <span class="date">Dec 2017 – May 2019</span>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>Senior PHP Developer</h3>
+                <span class="company">Techexactly (Navkiran Infotech)</span>
+              </div>
+              <span class="period">Dec 2017 – May 2019</span>
             </div>
             <ul>
-              <li>Managed weekly Agile releases, AWS (EC2, S3) deployments, and mentorship for junior developers and QA engineers.</li>
+              <li>Managed weekly Agile releases, AWS (EC2, S3) scalability setups, and mentorship for junior developers and QA engineers.</li>
             </ul>
           </div>
 
-          <div class="timeline-item">
-            <div class="timeline-header">
-              <h3>Software Developer — Crystal Planet Solutions</h3>
-              <span class="date">May 2016 – Nov 2017</span>
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>Software Developer</h3>
+                <span class="company">Crystal Planet Solutions</span>
+              </div>
+              <span class="period">May 2016 – Nov 2017</span>
             </div>
             <ul>
-              <li>Built PHP web applications, third-party API integrations, and marketplace data models.</li>
+              <li>Delivered PHP web applications, third-party API integrations, and custom marketplace data models.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- Featured Projects -->
     <section id="projects" class="section section-alt">
       <div class="container">
-        <h2>Selected Platforms &amp; Repositories</h2>
+        <div class="section-head">
+          <span class="section-tag">04 / PORTFOLIO</span>
+          <h2>Platforms &amp; Repositories</h2>
+        </div>
         <div class="projects-grid">
-          <article class="project-card">
-            <div class="project-top">
+          <article class="glass-card project-card">
+            <div class="project-header">
+              <span class="badge-pill">Production Cloud &amp; CI/CD</span>
               <h3>Tixstock &amp; TX Trade</h3>
-              <span class="project-type">Production Infrastructure</span>
             </div>
-            <p>B2B live-events ticketing and travel/hospitality supply platforms. Managed end-to-end AWS IaC, Linux configuration management, Docker builds, and GitLab CI/CD release pipelines.</p>
-            <div class="tags">
+            <p>B2B live-events ticketing marketplace and travel/hospitality supply catalogue. Owned Terraform-managed AWS infrastructure, Ansible server automation, Docker builds, and GitLab CI/CD delivery.</p>
+            <div class="chip-group">
               <span>AWS</span><span>Terraform</span><span>Ansible</span><span>Docker</span><span>GitLab CI/CD</span>
             </div>
-            <div class="project-links">
-              <a href="https://tixstock.com/" target="_blank" rel="noopener">tixstock.com &rarr;</a>
-              <a href="https://tx-trade.com/" target="_blank" rel="noopener">tx-trade.com &rarr;</a>
+            <div class="card-footer">
+              <a href="https://tixstock.com/" target="_blank" rel="noopener">tixstock.com ↗</a>
+              <a href="https://tx-trade.com/" target="_blank" rel="noopener">tx-trade.com ↗</a>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-top">
-              <h3>ZAPP Wallet &amp; Pay4U</h3>
-              <span class="project-type">Fintech &amp; Cloud Delivery</span>
+          <article class="glass-card project-card">
+            <div class="project-header">
+              <span class="badge-pill">Fintech Architecture</span>
+              <h3>ZAPP Wallet, Pay4U &amp; UPayMe</h3>
             </div>
-            <p>High-throughput digital wallet and multi-category loan payment APIs with automated AWS deployment pipelines and tuned MySQL transaction processing.</p>
-            <div class="tags">
-              <span>Laravel</span><span>REST APIs</span><span>MySQL</span><span>AWS</span><span>CI/CD</span>
+            <p>Digital wallet and multi-category loan payment APIs handling transactions, vouchers, rewards, and online payment modes with automated AWS release pipelines.</p>
+            <div class="chip-group">
+              <span>Laravel</span><span>REST APIs</span><span>MySQL</span><span>AWS</span><span>Payments</span>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-top">
-              <h3>Loan &amp; EMI Processing App</h3>
-              <span class="project-type">Open Source Repo</span>
+          <article class="glass-card project-card">
+            <div class="project-header">
+              <span class="badge-pill">Open Source Repo</span>
+              <h3>Loan &amp; EMI Management App</h3>
             </div>
-            <p>Web application for managing client loan schedules, automated EMI calculation, and structured monthly amortization tables.</p>
-            <div class="tags">
+            <p>Web application for managing client loan schedules, automated EMI calculation, and structured monthly amortization tables built with Laravel and Blade.</p>
+            <div class="chip-group">
               <span>PHP</span><span>Laravel</span><span>Blade</span><span>MySQL</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/ppsudipta/emi" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+            <div class="card-footer">
+              <a href="https://github.com/ppsudipta/emi" target="_blank" rel="noopener">github.com/ppsudipta/emi ↗</a>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-top">
-              <h3>Pathnex &amp; DevOps Labs</h3>
-              <span class="project-type">Continuous Engineering</span>
+          <article class="glass-card project-card">
+            <div class="project-header">
+              <span class="badge-pill">Cloud &amp; K8s Labs</span>
+              <h3>Pathnex &amp; DevOps Engineering</h3>
             </div>
-            <p>Daily hands-on repositories covering Kubernetes manifests, Docker multi-stage builds, Terraform AWS VPC/CIDR setups, and Linux automation.</p>
-            <div class="tags">
+            <p>Hands-on repositories and daily practice covering Kubernetes manifests, multi-stage Dockerfiles, AWS VPC/CIDR networking, and Linux automation.</p>
+            <div class="chip-group">
               <span>Kubernetes</span><span>Docker</span><span>Terraform</span><span>Linux</span>
             </div>
-            <div class="project-links">
-              <a href="https://github.com/ppsudipta?tab=repositories" target="_blank" rel="noopener">Explore Repos &rarr;</a>
+            <div class="card-footer">
+              <a href="https://github.com/ppsudipta?tab=repositories" target="_blank" rel="noopener">All Repositories ↗</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Publications & Education -->
-    <section class="section">
+    <!-- Education & Publications -->
+    <section id="education" class="section">
       <div class="container two-col">
         <div>
-          <h2>Education &amp; Training</h2>
-          <div class="info-box">
-            <h3>Master of Computer Application (MCA)</h3>
-            <p>Maulana Abul Kalam Azad University of Technology (MAKAUT) &bull; CGPA 7.39</p>
+          <div class="section-head">
+            <span class="section-tag">05 / CREDENTIALS</span>
+            <h2>Education &amp; Training</h2>
           </div>
-          <div class="info-box">
-            <h3>B.Sc. in Information Technology</h3>
-            <p>Sikkim Manipal University</p>
-          </div>
-          <div class="info-box">
-            <h3>Cloud &amp; DevOps Training</h3>
-            <p>AWS re/Start Program &bull; AWS Educate (Cloud 101, ML Foundations, Intro to GenAI)</p>
+          <div class="stack-list">
+            <div class="glass-card compact">
+              <h3>Master of Computer Application (MCA)</h3>
+              <p>Maulana Abul Kalam Azad University of Technology (MAKAUT) &bull; CGPA 7.39</p>
+            </div>
+            <div class="glass-card compact">
+              <h3>B.Sc. in Information Technology</h3>
+              <p>Sikkim Manipal University</p>
+            </div>
+            <div class="glass-card compact">
+              <h3>AWS Cloud &amp; DevOps Training</h3>
+              <p>AWS re/Start Program &bull; AWS Educate (Cloud 101, ML Foundations, Intro to GenAI)</p>
+            </div>
           </div>
         </div>
+
         <div>
-          <h2>Research Publications</h2>
-          <ul class="pub-list">
-            <li><strong>Store Sales Forecasting using Artificial Neural Network</strong> — RICCE 2016 (ISBN: 978-93-8600502-1)</li>
-            <li><strong>Personalized Promotion Tracking using Haversine Formula</strong> — IJSEM, Vol. 1, Issue 6, Oct 2016</li>
-            <li><strong>Store Sales Forecasting: A Case Study</strong> — IV International Conference on Dynamism &amp; Contemporary Practices of Business Management, 2015</li>
-          </ul>
+          <div class="section-head">
+            <span class="section-tag">06 / RESEARCH</span>
+            <h2>Publications</h2>
+          </div>
+          <div class="stack-list">
+            <div class="glass-card compact">
+              <h3>Store Sales Forecasting using Artificial Neural Network</h3>
+              <p>RICCE 2016 &bull; ISBN: 978-93-8600502-1</p>
+            </div>
+            <div class="glass-card compact">
+              <h3>Personalized Promotion Tracking using Haversine Formula</h3>
+              <p>IJSEM, Vol. 1, Issue 6, Oct 2016 &bull; ISSN: 2456-1304</p>
+            </div>
+            <div class="glass-card compact">
+              <h3>Store Sales Forecasting: A Case Study</h3>
+              <p>IV International Conference on Dynamism &amp; Contemporary Practices of Business Management, 2015</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact -->
     <section id="contact" class="section section-alt">
-      <div class="container contact-box">
-        <h2>Get In Touch</h2>
-        <p>Looking for a DevOps or Cloud Infrastructure Engineer who understands both infrastructure automation and production backend systems? Let's connect.</p>
-        <div class="hero-actions">
-          <a href="mailto:sudipta.patra2@gmail.com" class="btn btn-primary">sudipta.patra2@gmail.com</a>
-          <a href="https://www.linkedin.com/in/ppsudipta/" target="_blank" rel="noopener" class="btn btn-secondary">LinkedIn</a>
-          <a href="https://github.com/ppsudipta" target="_blank" rel="noopener" class="btn btn-secondary">GitHub</a>
+      <div class="container">
+        <div class="cta-banner">
+          <span class="section-tag">07 / CONNECT</span>
+          <h2>Let's Build Reliable Infrastructure</h2>
+          <p>Available for DevOps Engineer, Cloud Infrastructure Engineer, and Site Reliability roles.</p>
+          <div class="hero-actions center">
+            <a href="mailto:ppsudipta@gmail.com" class="btn btn-primary">ppsudipta@gmail.com</a>
+            <a href="https://www.linkedin.com/in/ppsudipta/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn Profile</a>
+            <a href="https://github.com/ppsudipta" target="_blank" rel="noopener" class="btn btn-outline">GitHub (@ppsudipta)</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <p>&copy; 2026 Sudipta Patra &bull; Hosted on GitHub Pages</p>
+    <div class="container footer-inner">
+      <p>&copy; 2026 Sudipta Patra</p>
+      <p class="footer-sub">Hosted on GitHub Pages &bull; ppsudipta.github.io</p>
     </div>
   </footer>
 </body>
