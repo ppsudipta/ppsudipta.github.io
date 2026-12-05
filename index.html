@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sudipta Patra — Principal-Grade DevOps & Cloud Engineer</title>
-  <meta name="description" content="Portfolio of Sudipta Patra — DevOps & Cloud Engineer specializing in AWS, Terraform, Ansible, Docker, Kubernetes, Linux, and GitLab CI/CD, with strong Laravel, Vue.js & MySQL engineering." />
+  <title>Sudipta Patra — DevOps, AWS & GCP Cloud Engineer</title>
+  <meta name="description" content="Sudipta Patra — DevOps & Cloud Engineer specializing in AWS, GCP, Terraform, Ansible, Docker, Kubernetes, Linux, and CI/CD, with Laravel, Vue.js & MySQL engineering roots." />
   <link rel="canonical" href="https://ppsudipta.github.io/" />
-  <meta property="og:title" content="Sudipta Patra — DevOps & Cloud Infrastructure Engineer" />
-  <meta property="og:description" content="9+ years in IT with 6+ years focused on Linux, AWS, Terraform, Ansible, Docker, Kubernetes & CI/CD, backed by Laravel, Vue.js & MySQL." />
+  <meta property="og:title" content="Sudipta Patra — DevOps, AWS & GCP Cloud Engineer" />
+  <meta property="og:description" content="9+ years in IT with 6+ years across Linux, AWS, GCP, Terraform, Ansible, Docker, Kubernetes & CI/CD, plus Laravel, Vue.js & MySQL." />
   <meta property="og:url" content="https://ppsudipta.github.io/" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="style.css" />
@@ -20,17 +20,17 @@
   <div class="bg-grid"></div>
   <div class="bg-glow"></div>
 
-  <!-- Command Palette Modal (Cmd/Ctrl + K) -->
+  <!-- Command Palette -->
   <div class="cmdk-backdrop" id="cmdkBackdrop" aria-hidden="true">
     <div class="cmdk-modal" role="dialog" aria-label="Quick Navigation">
       <div class="cmdk-input-wrap">
         <span class="cmdk-prefix">>_</span>
-        <input type="text" id="cmdkInput" placeholder="Jump to section, lab, or action... (Esc to close)" autocomplete="off" />
+        <input type="text" id="cmdkInput" placeholder="Jump to section, cloud matrix, lab, or action... (Esc)" autocomplete="off" />
       </div>
       <ul class="cmdk-list" id="cmdkList">
-        <li><button type="button" data-jump="#architecture"><span>02 / Delivery Pipeline</span><code>#architecture</code></button></li>
-        <li><button type="button" data-jump="#stack"><span>03 / DevOps Core & Laravel · Vue.js · MySQL</span><code>#stack</code></button></li>
-        <li><button type="button" data-jump="#experience"><span>04 / Production Experience</span><code>#experience</code></button></li>
+        <li><button type="button" data-jump="#cloud-matrix"><span>02 / AWS & GCP Equivalents</span><code>#cloud-matrix</code></button></li>
+        <li><button type="button" data-jump="#playbooks"><span>03 / Incident & Cost Playbooks</span><code>#playbooks</code></button></li>
+        <li><button type="button" data-jump="#stack"><span>04 / DevOps Core & Laravel · Vue.js · MySQL</span><code>#stack</code></button></li>
         <li><button type="button" data-jump="#projects"><span>05 / DevOps Labs & Platforms</span><code>#projects</code></button></li>
         <li><button type="button" data-action="copy-email"><span>Copy Email (ppsudipta@gmail.com)</span><code>clipboard</code></button></li>
         <li><button type="button" data-ext="https://github.com/ppsudipta"><span>Open GitHub (@ppsudipta)</span><code>↗</code></button></li>
@@ -38,7 +38,7 @@
     </div>
   </div>
 
-  <!-- Navigation -->
+  <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
@@ -47,67 +47,62 @@
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#about">About</a>
-        <a href="#architecture">Architecture</a>
+        <a href="#cloud-matrix">AWS & GCP</a>
+        <a href="#playbooks">Playbooks</a>
         <a href="#stack">Stack</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Labs</a>
-        <a href="#education">Credentials</a>
         <button type="button" class="cmdk-trigger" id="cmdkOpen" title="Command Palette">⌘K</button>
-        <a href="#contact" class="nav-cta">Hire / Connect</a>
+        <a href="#contact" class="nav-cta">Connect</a>
       </nav>
       <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="status-pill">
-            <span class="pulse"></span> Available for DevOps, Cloud & Forward Deployed Roles
+            <span class="pulse"></span> Open to DevOps, Cloud (AWS / GCP) & Forward Deployed Roles
           </div>
           <h1>Sudipta Patra</h1>
           <p class="hero-role">
-            DevOps & Cloud Engineer • <span class="typewriter" id="typewriter">AWS Cloud & Terraform IaC</span><span class="cursor">|</span>
+            DevOps & Cloud Engineer • <span class="typewriter" id="typewriter">AWS & GCP Infrastructure</span><span class="cursor">|</span>
           </p>
           <p class="hero-summary">
-            9+ years in IT with 6+ years across Linux administration, AWS cloud infrastructure, and CI/CD automation—paired with strong secondary mastery in <strong>Laravel</strong>, <strong>Vue.js</strong>, and <strong>MySQL</strong> to debug real systems end-to-end from UI and APIs down to VPCs, containers, and database locks.
+            I design repeatable cloud infrastructure, automated CI/CD pipelines, and resilient Linux & container platforms across <strong>AWS</strong> and <strong>GCP</strong>. With 9+ years in IT and strong secondary mastery in <strong>Laravel</strong>, <strong>Vue.js</strong>, and <strong>MySQL</strong>, I bridge application code, database queries, and cloud operations without blind spots.
           </p>
 
           <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Inspect DevOps Labs</a>
-            <a href="https://www.linkedin.com/in/ppsudipta/" target="_blank" rel="noopener" class="btn btn-outline">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
-              LinkedIn
-            </a>
-            <a href="https://github.com/ppsudipta" target="_blank" rel="noopener" class="btn btn-outline">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2A10 10 0 0 0 2 12c0 4.42 2.87 8.17 6.84 9.5.5.08.66-.23.66-.5v-1.69c-2.77.6-3.36-1.34-3.36-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.87 1.52 2.34 1.07 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.92 0-1.11.38-2 1.03-2.71-.1-.25-.45-1.29.1-2.64 0 0 .84-.27 2.75 1.02.79-.22 1.65-.33 2.5-.33.85 0 1.71.11 2.5.33 1.91-1.29 2.75-1.02 2.75-1.02.55 1.35.2 2.39.1 2.64.65.71 1.03 1.6 1.03 2.71 0 3.82-2.34 4.66-4.57 4.91.36.31.69.92.69 1.85V21c0 .27.16.59.67.5C19.14 20.16 22 16.42 22 12A10 10 0 0 0 12 2Z"/></svg>
-              GitHub
-            </a>
+            <a href="#cloud-matrix" class="btn btn-primary">Explore AWS & GCP Matrix</a>
+            <a href="#projects" class="btn btn-outline">View DevOps Labs</a>
+            <a href="https://www.linkedin.com/in/ppsudipta/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
+            <a href="https://github.com/ppsudipta" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
           </div>
 
           <div class="metrics-bar">
             <div class="metric">
-              <span class="metric-val">9+</span>
-              <span class="metric-label">Years in IT</span>
+              <span class="metric-val">9+ yrs</span>
+              <span class="metric-label">IT & Systems</span>
             </div>
             <div class="metric">
-              <span class="metric-val">6+</span>
-              <span class="metric-label">AWS & Linux</span>
+              <span class="metric-val">AWS + GCP</span>
+              <span class="metric-label">Cloud Mental Model</span>
             </div>
             <div class="metric">
-              <span class="metric-val">5</span>
-              <span class="metric-label">DevOps Labs</span>
+              <span class="metric-val">IaC + CI/CD</span>
+              <span class="metric-label">Terraform · Ansible · GitLab</span>
             </div>
             <div class="metric">
-              <span class="metric-val">3</span>
-              <span class="metric-label">Research Papers</span>
+              <span class="metric-val">Full-Stack</span>
+              <span class="metric-label">Laravel · Vue.js · MySQL</span>
             </div>
           </div>
         </div>
 
-        <!-- Profile Card & Interactive Terminal -->
+        <!-- Profile + Interactive Cloud/Ops Terminal -->
         <aside class="hero-card">
           <div class="avatar-ring">
             <img src="profile.jpg" onerror="this.onerror=null;this.src='https://github.com/ppsudipta.png';" alt="Sudipta Patra" class="avatar-img" />
@@ -123,20 +118,20 @@
               <div class="terminal-dots">
                 <span></span><span></span><span></span>
               </div>
-              <span class="terminal-title">sudipta@aws-prod:~</span>
+              <span class="terminal-title">sudipta@cloud-ops:~</span>
             </div>
             <div class="terminal-tabs">
-              <button class="term-tab active" data-cmd="stack">stack</button>
+              <button class="term-tab active" data-cmd="multicloud">aws-gcp</button>
               <button class="term-tab" data-cmd="terraform">terraform</button>
-              <button class="term-tab" data-cmd="kubectl">kubectl</button>
-              <button class="term-tab" data-cmd="app">laravel-vue</button>
+              <button class="term-tab" data-cmd="finops">finops-check</button>
+              <button class="term-tab" data-cmd="app">laravel-vue-sql</button>
             </div>
             <div class="terminal-output" id="terminalOutput">
               <code>
-                <span class="t-prompt">$</span> cat /etc/sudipta/profile.yaml<br/>
-                <span class="t-out">core: [AWS, Terraform, Ansible, Docker, K8s, Linux, CI/CD]</span><br/>
-                <span class="t-out">secondary: [Laravel, Vue.js, MySQL, REST APIs]</span><br/>
-                <span class="t-green">status: ready-for-production-ownership</span>
+                <span class="t-prompt">$</span> cloud-map --compare aws gcp<br/>
+                <span class="t-out">network: VPC/Subnets/NAT ↔ VPC/Subnets/Cloud NAT</span><br/>
+                <span class="t-out">compute+k8s: EC2/EKS ↔ Compute Engine/GKE</span><br/>
+                <span class="t-green">✓ Portable IaC & container workflows across clouds</span>
               </code>
             </div>
           </div>
@@ -144,113 +139,170 @@
       </div>
     </section>
 
-    <!-- Engineering Philosophy -->
+    <!-- 01 / Engineering Philosophy -->
     <section id="about" class="section reveal">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">01 / ENGINEERING PHILOSOPHY</span>
-          <h2>Infrastructure Meets Real Application Internals</h2>
+          <span class="section-tag">01 / HOW I WORK</span>
+          <h2>Production Reliability Without Guesswork</h2>
+          <p class="section-desc">Good DevOps isn't just stitching tools together—it's making failure boring, recovery fast, and deployments predictable.</p>
         </div>
         <div class="about-grid">
           <div class="glass-card">
-            <h3>Primary Focus: Cloud, IaC & Delivery Automation</h3>
+            <h3>Cloud-Native Automation & Infrastructure as Code</h3>
             <p>
-              I treat infrastructure, CI/CD pipelines, and runtime environments as versioned code. At <strong>WL Digital (Tixstock)</strong>, I built and maintained AWS setups with <strong>Terraform</strong> (VPC, EC2, RDS, IAM), automated Linux host configuration with <strong>Ansible</strong> and <strong>Bash</strong>, containerized workloads with <strong>Docker</strong>, and streamlined releases via <strong>GitLab CI/CD</strong>.
-            </p>
-            <p>
-              Like seasoned principal DevOps engineers, I design for repeatability, least privilege, clean rollbacks, and observable health rather than fragile one-off server tweaks.
-            </p>
-          </div>
-          <div class="glass-card highlight-border">
-            <h3>Secondary Edge: Laravel, Vue.js & MySQL</h3>
-            <p>
-              Many engineers stop at the container boundary. With deep experience in <strong>Laravel</strong> backends, <strong>Vue.js</strong> frontends, and <strong>MySQL</strong> performance tuning across high-volume fintech and ticketing platforms, I read application logs, API payloads, frontend build artifacts, and SQL execution plans fluently.
+              Across my work at <strong>WL Digital (Tixstock)</strong> and hands-on cloud engineering, I focus on provisioning clean networks, automating server baselines, packaging containers, and wiring CI/CD guardrails so environments don't drift into snowflake servers.
             </p>
             <ul class="check-list">
-              <li>Trace slow endpoints across Nginx, PHP-FPM/Laravel, and MySQL indexes</li>
-              <li>Build and automate frontend/API pipelines (Vue.js assets + Laravel services)</li>
-              <li>Spot database connection exhaustion and lock contention early</li>
+              <li>Versioned infrastructure via <strong>Terraform</strong> and idempotent host setup via <strong>Ansible</strong> & <strong>Bash</strong></li>
+              <li>Repeatable builds and release gates in <strong>GitLab CI/CD</strong> and <strong>Docker</strong></li>
+              <li>Clear separation of public ingress, private app tiers, and managed/self-hosted databases</li>
+            </ul>
+          </div>
+          <div class="glass-card highlight-border">
+            <h3>Why Laravel, Vue.js & MySQL Make Me Faster in Ops</h3>
+            <p>
+              Real-world outages rarely live in a single box. Having spent years building and scaling <strong>Laravel</strong> APIs, <strong>Vue.js</strong> frontends, and <strong>MySQL</strong> schemas on high-traffic platforms, I don't hand-wave app or database errors—I read the stack trace, check the SQL plan, and fix the bottleneck.
+            </p>
+            <ul class="check-list">
+              <li>Diagnose API timeouts, queue backlogs, and Vue/Nginx build/asset issues</li>
+              <li>Spot slow MySQL queries, missing composite indexes, and connection pool pressure</li>
+              <li>Collaborate smoothly with backend and frontend developers during launches</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Interactive End-to-End Architecture -->
-    <section id="architecture" class="section section-alt reveal">
+    <!-- 02 / Interactive AWS <-> GCP Architecture Translator -->
+    <section id="cloud-matrix" class="section section-alt reveal">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">02 / SYSTEM ARCHITECTURE</span>
-          <h2>From Commit to Resilient Production</h2>
-          <p class="section-desc">Select a layer to inspect how infrastructure, CI/CD, and application tiers fit together.</p>
-        </div>
-
-        <div class="pipeline-flow" id="pipelineFlow">
-          <button class="pipe-node active" data-stage="git">
-            <span class="pipe-step">01</span>
-            <strong>Source & CI</strong>
-            <span>GitLab CI • Lint & Build</span>
-          </button>
-          <span class="pipe-arrow">→</span>
-          <button class="pipe-node" data-stage="build">
-            <span class="pipe-step">02</span>
-            <strong>Artifacts</strong>
-            <span>Docker • Vue + Laravel</span>
-          </button>
-          <span class="pipe-arrow">→</span>
-          <button class="pipe-node" data-stage="iac">
-            <span class="pipe-step">03</span>
-            <strong>IaC & Config</strong>
-            <span>Terraform • Ansible</span>
-          </button>
-          <span class="pipe-arrow">→</span>
-          <button class="pipe-node" data-stage="runtime">
-            <span class="pipe-step">04</span>
-            <strong>Compute</strong>
-            <span>AWS • Kubernetes</span>
-          </button>
-          <span class="pipe-arrow">→</span>
-          <button class="pipe-node" data-stage="data">
-            <span class="pipe-step">05</span>
-            <strong>Data & Triage</strong>
-            <span>MySQL • CloudWatch</span>
-          </button>
-        </div>
-
-        <div class="glass-card pipeline-detail" id="pipelineDetail">
-          <div class="detail-top">
-            <span class="badge-pill">Layer 01 • Continuous Integration</span>
-            <h3>Automated Validation Before Release</h3>
+        <div class="section-head section-head-flex">
+          <div>
+            <span class="section-tag">02 / MULTI-CLOUD FLUENCY</span>
+            <h2>AWS & GCP Service Equivalents</h2>
+            <p class="section-desc">Toggle a cloud lens to highlight AWS or GCP primitives side-by-side.</p>
           </div>
-          <p>Run static checks, syntax validation on YAML and Terraform, test suites, and frontend/backend asset builds in GitLab CI/CD so broken changes never reach live environments.</p>
-          <div class="chip-group">
-            <span>.gitlab-ci.yml</span><span>GitHub Actions</span><span>terraform validate</span><span>CI Gates</span>
+          <div class="filter-bar" id="cloudLensBar">
+            <button class="filter-btn active" data-lens="side-by-side">Side-by-Side</button>
+            <button class="filter-btn" data-lens="aws">AWS Focus</button>
+            <button class="filter-btn" data-lens="gcp">GCP Focus</button>
+          </div>
+        </div>
+
+        <div class="cloud-grid" id="cloudGrid">
+          <div class="glass-card cloud-card" data-provider="both">
+            <span class="badge-pill">Networking</span>
+            <h3>Virtual Network & Egress</h3>
+            <div class="cloud-pair">
+              <div class="provider-row aws-row"><strong>AWS:</strong> VPC, Public/Private Subnets, NAT Gateway, Security Groups</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> VPC (Global), Subnet CIDR per Region, Cloud NAT, Firewall Rules</div>
+            </div>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Keep databases and internal workloads private; control blast radius with explicit least-privilege rules.</p>
+          </div>
+
+          <div class="glass-card cloud-card" data-provider="both">
+            <span class="badge-pill">Compute & Containers</span>
+            <h3>VMs, Containers & Kubernetes</h3>
+            <div class="cloud-pair">
+              <div class="provider-row aws-row"><strong>AWS:</strong> EC2, ECS / EKS, ECR, ALB / NLB</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> Compute Engine, GKE, Artifact Registry, Cloud Load Balancing</div>
+            </div>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Containerize apps cleanly with health probes so moving between VMs, ECS, EKS, or GKE stays straightforward.</p>
+          </div>
+
+          <div class="glass-card cloud-card" data-provider="both">
+            <span class="badge-pill">Storage & Relational DB</span>
+            <h3>Object Storage & Managed SQL</h3>
+            <div class="cloud-pair">
+              <div class="provider-row aws-row"><strong>AWS:</strong> Amazon S3, Amazon RDS (MySQL)</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> Cloud Storage, Cloud SQL for MySQL</div>
+            </div>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Automate backups, verify restores, tune indexes, and watch IOPS/connections before traffic spikes.</p>
+          </div>
+
+          <div class="glass-card cloud-card" data-provider="both">
+            <span class="badge-pill">Identity & Observability</span>
+            <h3>IAM, Secrets & Telemetry</h3>
+            <div class="cloud-pair">
+              <div class="provider-row aws-row"><strong>AWS:</strong> IAM Roles/Policies, KMS / Secrets Manager, CloudWatch</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> IAM Roles/Service Accounts, Cloud KMS / Secret Manager, Cloud Monitoring & Logging</div>
+            </div>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Prefer short-lived credentials and role-based access over static long-lived keys wherever possible.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Technical Stack -->
-    <section id="stack" class="section reveal">
+    <!-- 03 / Interactive Incident & FinOps Playbook Simulator -->
+    <section id="playbooks" class="section reveal">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">03 / CAPABILITY MATRIX</span>
-          <h2>Core DevOps & Full-Stack Fluency</h2>
+          <span class="section-tag">03 / FIELD PLAYBOOKS</span>
+          <h2>How I Triage Incidents & Cloud Waste</h2>
+          <p class="section-desc">Click a scenario to walk through my diagnostic order and prevention habit.</p>
+        </div>
+
+        <div class="pipeline-flow" id="playbookTabs">
+          <button class="pipe-node active" data-play="502">
+            <span class="pipe-step">INCIDENT 01</span>
+            <strong>502 / Timeout Spike</strong>
+            <span>LB · App · MySQL</span>
+          </button>
+          <span class="pipe-arrow">→</span>
+          <button class="pipe-node" data-play="drift">
+            <span class="pipe-step">INCIDENT 02</span>
+            <strong>Config / Image Drift</strong>
+            <span>CI/CD · Linux · K8s</span>
+          </button>
+          <span class="pipe-arrow">→</span>
+          <button class="pipe-node" data-play="nat">
+            <span class="pipe-step">FINOPS 03</span>
+            <strong>NAT & Egress Cost</strong>
+            <span>AWS · GCP · S3/GCS</span>
+          </button>
+          <span class="pipe-arrow">→</span>
+          <button class="pipe-node" data-play="sql">
+            <span class="pipe-step">DB OPS 04</span>
+            <strong>MySQL Lock / Lag</strong>
+            <span>Indexes · Connections</span>
+          </button>
+        </div>
+
+        <div class="glass-card pipeline-detail" id="playbookDetail">
+          <div class="detail-top">
+            <span class="badge-pill">Scenario 01 • Latency & Gateway Errors</span>
+            <h3>Isolating Edge vs. Application vs. MySQL Bottlenecks</h3>
+          </div>
+          <p><strong>Triage sequence:</strong> Check load balancer/ingress 5xx metrics and health checks first → inspect container/PHP-FPM/Laravel error and slow logs → check MySQL active threads, locks, and slow queries before blindly scaling instances.</p>
+          <div class="chip-group">
+            <span>Nginx / ELB Logs</span><span>Laravel Logs</span><span>MySQL Processlist</span><span>Health Probes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / Technical Stack -->
+    <section id="stack" class="section section-alt reveal">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">04 / CAPABILITIES</span>
+          <h2>Technical Stack</h2>
         </div>
         <div class="bento-grid">
           <div class="glass-card">
             <div class="card-icon">☁️</div>
-            <h3>AWS Cloud & Networking</h3>
-            <p class="card-sub">Multi-AZ topology, IAM & cloud primitives</p>
+            <h3>AWS & GCP Cloud</h3>
+            <p class="card-sub">Core cloud networking, compute, storage & IAM</p>
             <div class="chip-group">
-              <span>VPC & CIDR</span><span>EC2</span><span>RDS</span><span>IAM</span><span>S3</span><span>ELB</span><span>ECR</span><span>CloudWatch</span>
+              <span>AWS VPC</span><span>EC2</span><span>RDS</span><span>IAM</span><span>S3</span><span>ELB / ECR</span><span>GCP Basics</span><span>CloudWatch</span>
             </div>
           </div>
 
           <div class="glass-card">
             <div class="card-icon">⚙️</div>
-            <h3>IaC & Linux Automation</h3>
-            <p class="card-sub">Declarative infrastructure & host hardening</p>
+            <h3>IaC & Linux Ops</h3>
+            <p class="card-sub">Automated provisioning, hardening & shell tooling</p>
             <div class="chip-group">
               <span>Terraform</span><span>Ansible</span><span>Bash</span><span>Linux Admin</span><span>systemd</span><span>SSH & Firewall</span>
             </div>
@@ -259,7 +311,7 @@
           <div class="glass-card">
             <div class="card-icon">🐳</div>
             <h3>Containers & CI/CD</h3>
-            <p class="card-sub">Reproducible images, clusters & pipelines</p>
+            <p class="card-sub">Build pipelines, container images & orchestration</p>
             <div class="chip-group">
               <span>Docker</span><span>Kubernetes</span><span>GitLab CI/CD</span><span>GitHub Actions</span><span>Git</span>
             </div>
@@ -268,21 +320,21 @@
           <div class="glass-card highlight-border">
             <div class="card-icon">🧩</div>
             <h3>Laravel, Vue.js & MySQL</h3>
-            <p class="card-sub">Secondary application & database strengths</p>
+            <p class="card-sub">Strong secondary application & database layer</p>
             <div class="chip-group">
-              <span>Laravel</span><span>Vue.js</span><span>MySQL Tuning</span><span>PHP</span><span>REST APIs</span><span>SQL Diagnostics</span>
+              <span>Laravel</span><span>Vue.js</span><span>MySQL Tuning</span><span>PHP</span><span>REST APIs</span><span>Query Plans</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Experience -->
-    <section id="experience" class="section section-alt reveal">
+    <!-- 05 / Experience -->
+    <section id="experience" class="section reveal">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">04 / CAREER TRACK RECORD</span>
-          <h2>Work Experience</h2>
+          <span class="section-tag">05 / EXPERIENCE</span>
+          <h2>Career Timeline</h2>
         </div>
         <div class="timeline">
           <div class="timeline-card">
@@ -294,10 +346,10 @@
               <span class="period">Jan 2026 – Nov 2026</span>
             </div>
             <ul>
-              <li>Owned AWS cloud infrastructure and CI/CD pipelines for <strong>Tixstock</strong> and <strong>TX Trade</strong>, B2B live-events ticketing and travel platforms.</li>
-              <li>Provisioned VPC, EC2, RDS, and IAM resources using <strong>Terraform</strong>, and automated Linux host configuration with <strong>Ansible</strong> and <strong>Bash</strong>.</li>
-              <li>Containerized services with <strong>Docker</strong> and built automated test and release workflows in <strong>GitLab CI/CD</strong>.</li>
-              <li>Resolved cross-layer production issues across Linux hosts, pipelines, <strong>Laravel</strong>/web services, and <strong>MySQL</strong> queries.</li>
+              <li>Owned AWS infrastructure and CI/CD pipelines for <strong>Tixstock</strong> and <strong>TX Trade</strong> (B2B live-events ticketing and travel supply platforms).</li>
+              <li>Provisioned VPC, EC2, RDS, and IAM with <strong>Terraform</strong>; automated Linux server configuration with <strong>Ansible</strong> and <strong>Bash</strong>.</li>
+              <li>Packaged services with <strong>Docker</strong> and built automated test/release pipelines in <strong>GitLab CI/CD</strong>.</li>
+              <li>Debugged cross-layer issues across Linux hosts, CI/CD pipelines, <strong>Laravel</strong> services, and <strong>MySQL</strong>.</li>
             </ul>
           </div>
 
@@ -310,9 +362,9 @@
               <span class="period">Jun 2019 – May 2025</span>
             </div>
             <ul>
-              <li>Architected high-volume REST APIs and payment flows for <strong>ZAPP Wallet</strong>, <strong>Pay4U</strong>, and <strong>UPayMe</strong> using <strong>Laravel</strong> and <strong>MySQL</strong>.</li>
-              <li>Owned AWS environments and automated deployments, cutting manual release friction across backend services.</li>
-              <li>Led MySQL schema design, query optimization, and technical reviews within a 5–6 engineer backend group.</li>
+              <li>Built high-volume REST APIs and payment flows for <strong>ZAPP Wallet</strong>, <strong>Pay4U</strong>, and <strong>UPayMe</strong> using <strong>Laravel</strong> and <strong>MySQL</strong>.</li>
+              <li>Took ownership of AWS infrastructure and automated release workflows across backend services.</li>
+              <li>Led MySQL schema design, query optimization, and code reviews across a 5–6 engineer backend group.</li>
             </ul>
           </div>
 
@@ -338,20 +390,20 @@
               <span class="period">May 2016 – Nov 2017</span>
             </div>
             <ul>
-              <li>Built PHP/MySQL web applications, API integrations, and structured relational data models.</li>
+              <li>Delivered PHP/MySQL web applications, API integrations, and structured database schemas.</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Projects & DevOps Labs with Architecture Drawer -->
-    <section id="projects" class="section reveal">
+    <!-- 06 / Projects & DevOps Labs -->
+    <section id="projects" class="section section-alt reveal">
       <div class="container">
         <div class="section-head section-head-flex">
           <div>
-            <span class="section-tag">05 / LABS & PRODUCTION</span>
-            <h2>DevOps Repositories & Systems</h2>
+            <span class="section-tag">06 / REPOSITORIES & SYSTEMS</span>
+            <h2>DevOps Labs & Production Work</h2>
           </div>
           <div class="filter-bar" id="filterBar">
             <button class="filter-btn active" data-filter="all">All (8)</button>
@@ -362,13 +414,12 @@
         </div>
 
         <div class="projects-grid" id="projectsGrid">
-          <!-- 5 DevOps Demo Projects -->
           <article class="glass-card project-card" data-category="devops">
             <div class="project-header">
               <span class="badge-pill">Terraform • AWS VPC</span>
               <h3>aws-vpc-terraform-demo</h3>
             </div>
-            <p>Modular Terraform configuration creating a multi-AZ VPC, public/private subnets, NAT gateway, route tables, and security groups.</p>
+            <p>Modular Terraform setup creating a multi-AZ VPC, public/private subnets, NAT gateway, route tables, and security groups.</p>
             <div class="chip-group">
               <span>Terraform</span><span>AWS VPC</span><span>CIDR</span><span>IaC</span>
             </div>
@@ -438,7 +489,6 @@
             </div>
           </article>
 
-          <!-- Production Systems -->
           <article class="glass-card project-card" data-category="production">
             <div class="project-header">
               <span class="badge-pill">Production Cloud & CI/CD</span>
@@ -470,12 +520,12 @@
 
           <article class="glass-card project-card" data-category="fullstack">
             <div class="project-header">
-              <span class="badge-pill">Laravel • MySQL • Web UI</span>
+              <span class="badge-pill">Laravel • Vue.js • MySQL</span>
               <h3>Loan & EMI Management App</h3>
             </div>
-            <p>Web application for managing loan schedules, EMI calculations, and structured amortization tables with Laravel and MySQL.</p>
+            <p>Web application for managing loan schedules, EMI calculations, and structured amortization tables with Laravel, Vue/web UI, and MySQL.</p>
             <div class="chip-group">
-              <span>Laravel</span><span>MySQL</span><span>PHP</span><span>Web UI</span>
+              <span>Laravel</span><span>Vue.js</span><span>MySQL</span><span>PHP</span>
             </div>
             <div class="card-footer">
               <a href="https://github.com/ppsudipta/emi" target="_blank" rel="noopener">github.com/ppsudipta/emi ↗</a>
@@ -483,7 +533,6 @@
           </article>
         </div>
 
-        <!-- Lab Design Notes Panel -->
         <div class="glass-card lab-drawer" id="labDrawer" aria-live="polite">
           <div class="lab-drawer-head">
             <div>
@@ -497,12 +546,12 @@
       </div>
     </section>
 
-    <!-- Education & Publications -->
-    <section id="education" class="section section-alt reveal">
+    <!-- 07 / Education & Publications -->
+    <section id="education" class="section reveal">
       <div class="container two-col">
         <div>
           <div class="section-head">
-            <span class="section-tag">06 / CREDENTIALS</span>
+            <span class="section-tag">07 / CREDENTIALS</span>
             <h2>Education & Training</h2>
           </div>
           <div class="stack-list">
@@ -515,7 +564,7 @@
               <p>Sikkim Manipal University</p>
             </div>
             <div class="glass-card compact">
-              <h3>AWS Cloud & DevOps Training</h3>
+              <h3>Cloud & DevOps Training</h3>
               <p>AWS re/Start Program • AWS Educate (Cloud 101, ML Foundations, Intro to GenAI)</p>
             </div>
           </div>
@@ -523,7 +572,7 @@
 
         <div>
           <div class="section-head">
-            <span class="section-tag">07 / RESEARCH</span>
+            <span class="section-tag">08 / RESEARCH</span>
             <h2>Publications</h2>
           </div>
           <div class="stack-list">
@@ -545,12 +594,12 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section reveal">
+    <section id="contact" class="section section-alt reveal">
       <div class="container">
         <div class="cta-banner">
-          <span class="section-tag">08 / CONNECT</span>
-          <h2>Let's Build Resilient Infrastructure</h2>
-          <p>Open to DevOps Engineer, Cloud Infrastructure Engineer, and Forward Deployed / Full-Stack-Aware SRE roles.</p>
+          <span class="section-tag">09 / CONNECT</span>
+          <h2>Let's Build Resilient Cloud Systems</h2>
+          <p>Open to DevOps Engineer, Cloud Engineer (AWS / GCP), and Forward Deployed / Full-Stack-Aware Infrastructure roles.</p>
           <div class="hero-actions center">
             <button type="button" class="btn btn-primary" id="copyEmailBtn" data-email="ppsudipta@gmail.com">
               📋 Copy Email: ppsudipta@gmail.com
@@ -572,7 +621,6 @@
   </footer>
 
   <script>
-    // 1. Scroll progress & reveal
     const progressEl = document.getElementById('scrollProgress');
     window.addEventListener('scroll', () => {
       const scrolled = window.scrollY;
@@ -587,16 +635,14 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 2. Mobile menu
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
 
-    // 3. Typewriter
     const roles = [
-      'AWS Cloud & Terraform IaC',
-      'Docker, Kubernetes & GitLab CI/CD',
-      'Ansible & Linux Production Systems',
+      'AWS & GCP Infrastructure',
+      'Terraform, Ansible & GitLab CI/CD',
+      'Docker, Kubernetes & Linux Ops',
       'DevOps + Laravel · Vue.js · MySQL'
     ];
     let roleIdx = 0, charIdx = roles[0].length, deleting = true;
@@ -626,31 +672,30 @@
     }
     setTimeout(tickTypewriter, 2200);
 
-    // 4. Terminal tabs
     const termOutputs = {
-      stack: `<code>
-        <span class="t-prompt">$</span> cat /etc/sudipta/profile.yaml<br/>
-        <span class="t-out">core: [AWS, Terraform, Ansible, Docker, K8s, Linux, CI/CD]</span><br/>
-        <span class="t-out">secondary: [Laravel, Vue.js, MySQL, REST APIs]</span><br/>
-        <span class="t-green">status: ready-for-production-ownership</span>
+      multicloud: `<code>
+        <span class="t-prompt">$</span> cloud-map --compare aws gcp<br/>
+        <span class="t-out">network: VPC/Subnets/NAT ↔ VPC/Subnets/Cloud NAT</span><br/>
+        <span class="t-out">compute+k8s: EC2/EKS ↔ Compute Engine/GKE</span><br/>
+        <span class="t-green">✓ Portable IaC & container workflows across clouds</span>
       </code>`,
       terraform: `<code>
         <span class="t-prompt">$</span> terraform plan -out=prod.tfplan<br/>
-        <span class="t-out">module.vpc: Multi-AZ public/private subnets + NAT</span><br/>
-        <span class="t-out">aws_security_group.rds: Restricted to app tier</span><br/>
+        <span class="t-out">module.network: Multi-AZ private tiers + NAT</span><br/>
+        <span class="t-out">module.iam: Least-privilege service access</span><br/>
         <span class="t-green">Plan: 14 to add, 0 to change, 0 to destroy.</span>
       </code>`,
-      kubectl: `<code>
-        <span class="t-prompt">$</span> kubectl rollout status deploy/api -n prod<br/>
-        <span class="t-out">Waiting for deployment "api" rollout to finish: 2 of 3 updated...</span><br/>
-        <span class="t-out">Readiness & liveness probes passing on all pods</span><br/>
-        <span class="t-green">deployment "api" successfully rolled out</span>
+      finops: `<code>
+        <span class="t-prompt">$</span> ops-check --waste nat-egress,idle-nodes<br/>
+        <span class="t-out">check: avoid chatty cross-AZ & NAT data spikes</span><br/>
+        <span class="t-out">check: right-size compute + lifecycle rules on S3/GCS</span><br/>
+        <span class="t-green">✓ Cost-aware architecture from day one</span>
       </code>`,
       app: `<code>
-        <span class="t-prompt">$</span> mysql -e "SHOW GLOBAL STATUS LIKE 'Threads_connected';"<br/>
-        <span class="t-out">app_stack: Laravel API + Vue.js SPA + MySQL</span><br/>
-        <span class="t-out">triage: slow-query index check + pool sizing</span><br/>
-        <span class="t-green">✓ Zero-mystery full-stack root-cause debugging</span>
+        <span class="t-prompt">$</span> trace-stack --ui vue --api laravel --db mysql<br/>
+        <span class="t-out">layers: Vue frontend → Laravel API → MySQL</span><br/>
+        <span class="t-out">focus: slow queries, index plans, pool saturation</span><br/>
+        <span class="t-green">✓ End-to-end debugging from UI to SQL</span>
       </code>`
     };
     const terminalOutput = document.getElementById('terminalOutput');
@@ -662,61 +707,72 @@
       });
     });
 
-    // 5. Pipeline layer inspector
-    const pipelineStages = {
-      git: {
-        badge: 'Layer 01 • Continuous Integration',
-        title: 'Automated Validation Before Release',
-        desc: 'Run static checks, syntax validation on YAML and Terraform, test suites, and frontend/backend asset builds in GitLab CI/CD so broken changes never reach live environments.',
-        chips: ['.gitlab-ci.yml', 'GitHub Actions', 'terraform validate', 'CI Gates']
+    const lensRows = document.querySelectorAll('.provider-row');
+    document.querySelectorAll('#cloudLensBar .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cloudLensBar .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const lens = btn.dataset.lens;
+        lensRows.forEach(row => {
+          row.classList.remove('dimmed', 'highlighted');
+          if (lens === 'aws') {
+            if (row.classList.contains('aws-row')) row.classList.add('highlighted');
+            else row.classList.add('dimmed');
+          } else if (lens === 'gcp') {
+            if (row.classList.contains('gcp-row')) row.classList.add('highlighted');
+            else row.classList.add('dimmed');
+          }
+        });
+      });
+    });
+
+    const playbooks = {
+      '502': {
+        badge: 'Scenario 01 • Latency & Gateway Errors',
+        title: 'Isolating Edge vs. Application vs. MySQL Bottlenecks',
+        desc: 'Check load balancer/ingress 5xx metrics and health checks first → inspect container/PHP-FPM/Laravel error and slow logs → check MySQL active threads, locks, and slow queries before blindly scaling instances.',
+        chips: ['Nginx / ELB Logs', 'Laravel Logs', 'MySQL Processlist', 'Health Probes']
       },
-      build: {
-        badge: 'Layer 02 • Immutable Artifacts',
-        title: 'Dockerized Services & Built Assets',
-        desc: 'Package PHP/Laravel services, Vue.js frontend bundles, and web servers with deterministic builds and version tags so staging and production run identical artifacts.',
-        chips: ['Docker', 'Vue.js + Laravel', 'Multi-Stage Builds', 'Registry Tags']
+      drift: {
+        badge: 'Scenario 02 • Configuration & Release Drift',
+        title: 'Eliminating "Works on One Server" Drift',
+        desc: 'Replace ad-hoc SSH fixes with versioned Terraform + Ansible baselines and immutable Docker images built and verified in GitLab CI/CD.',
+        chips: ['Terraform', 'Ansible', 'Docker', 'GitLab CI/CD']
       },
-      iac: {
-        badge: 'Layer 03 • IaC & Host Configuration',
-        title: 'Terraform Provisioning + Ansible Baselines',
-        desc: 'Define cloud networks and permissions declaratively in Terraform while keeping Linux OS packages, SSH rules, and systemd services idempotent with Ansible.',
-        chips: ['Terraform', 'Ansible', 'Bash', 'Linux Hardening']
+      nat: {
+        badge: 'Scenario 03 • Cloud FinOps & Egress',
+        title: 'Controlling NAT Gateway, Egress & Storage Spend',
+        desc: 'Keep traffic local where possible, avoid unnecessary NAT hops for internal/registry calls, and apply lifecycle/retention policies to object storage.',
+        chips: ['NAT / Egress', 'S3 / GCS Lifecycle', 'Right-Sizing', 'FinOps']
       },
-      runtime: {
-        badge: 'Layer 04 • Cloud & Container Runtime',
-        title: 'AWS Topologies & Kubernetes Workloads',
-        desc: 'Isolate private subnets, configure load balancers, and manage rolling deployments with health probes across AWS and Kubernetes.',
-        chips: ['AWS VPC', 'EC2 / ELB', 'Kubernetes', 'Rolling Updates']
-      },
-      data: {
-        badge: 'Layer 05 • Database & Observability',
-        title: 'MySQL Performance, Backups & Triage',
-        desc: 'Pair CloudWatch metrics and host/app logs with MySQL query diagnostics, index tuning, and verified S3 backups to keep stateful systems fast and recoverable.',
-        chips: ['MySQL', 'CloudWatch', 'S3 Backups', 'Root-Cause Triage']
+      sql: {
+        badge: 'Scenario 04 • Database Reliability',
+        title: 'Catching Slow Queries, Locks & Connection Exhaustion',
+        desc: 'Inspect execution plans, add targeted indexes, tune connection pooling, and keep verified backups ready before peak traffic hits.',
+        chips: ['MySQL Indexes', 'Slow Query Log', 'Connection Pool', 'Verified Backups']
       }
     };
-    const detailBox = document.getElementById('pipelineDetail');
-    document.querySelectorAll('.pipe-node').forEach(node => {
+    const playDetail = document.getElementById('playbookDetail');
+    document.querySelectorAll('#playbookTabs .pipe-node').forEach(node => {
       node.addEventListener('click', () => {
-        document.querySelectorAll('.pipe-node').forEach(n => n.classList.remove('active'));
+        document.querySelectorAll('#playbookTabs .pipe-node').forEach(n => n.classList.remove('active'));
         node.classList.add('active');
-        const info = pipelineStages[node.dataset.stage];
-        detailBox.innerHTML = `
+        const p = playbooks[node.dataset.play];
+        playDetail.innerHTML = `
           <div class="detail-top">
-            <span class="badge-pill">${info.badge}</span>
-            <h3>${info.title}</h3>
+            <span class="badge-pill">${p.badge}</span>
+            <h3>${p.title}</h3>
           </div>
-          <p>${info.desc}</p>
-          <div class="chip-group">${info.chips.map(c => `<span>${c}</span>`).join('')}</div>
+          <p>${p.desc}</p>
+          <div class="chip-group">${p.chips.map(c => `<span>${c}</span>`).join('')}</div>
         `;
       });
     });
 
-    // 6. Project filtering
     const cards = document.querySelectorAll('#projectsGrid .project-card');
-    document.querySelectorAll('.filter-btn').forEach(btn => {
+    document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('#filterBar .filter-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         const filter = btn.dataset.filter;
         cards.forEach(card => {
@@ -726,7 +782,6 @@
       });
     });
 
-    // 7. Lab design notes drawer
     const labNotes = {
       vpc: {
         badge: 'aws-vpc-terraform-demo • Networking',
@@ -736,7 +791,7 @@
       docker: {
         badge: 'docker-laravel-mysql-cicd • Containers & App Stack',
         title: 'Reproducible PHP/Laravel + MySQL Container Pipelines',
-        desc: 'Eliminates "works on my machine" drift between local development, CI test runners, and containerized app/database services.'
+        desc: 'Eliminates environment drift across local setups, CI test runners, and containerized application + database services.'
       },
       ansible: {
         badge: 'ansible-linux-baseline • Configuration Drift',
@@ -751,7 +806,7 @@
       mysql: {
         badge: 'mysql-backup-triage-toolkit • Database Reliability',
         title: 'Verified Backups + Slow Query & Connection Triage',
-        desc: 'A backup isn’t reliable until restore/verification is practiced; combining S3 retention scripts with slow-query triage catches bottlenecks before outages.'
+        desc: 'Pairs automated backup and retention scripts with slow-query and connection diagnostics so database issues are caught early.'
       }
     };
     const drawer = document.getElementById('labDrawer');
@@ -771,7 +826,6 @@
     });
     document.getElementById('closeDrawer').addEventListener('click', () => drawer.classList.remove('open'));
 
-    // 8. Copy email helper
     async function copyEmail(btnEl) {
       const email = 'ppsudipta@gmail.com';
       try {
@@ -788,7 +842,6 @@
     const copyBtn = document.getElementById('copyEmailBtn');
     copyBtn.addEventListener('click', () => copyEmail(copyBtn));
 
-    // 9. Command Palette (Cmd/Ctrl + K)
     const backdrop = document.getElementById('cmdkBackdrop');
     const cmdkInput = document.getElementById('cmdkInput');
     const cmdkItems = Array.from(document.querySelectorAll('#cmdkList li'));
