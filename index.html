@@ -4,19 +4,23 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sudipta Patra — DevOps, AWS & GCP Cloud Engineer</title>
-  <meta name="description" content="Sudipta Patra — DevOps & Cloud Engineer specializing in AWS, GCP, Terraform, Ansible, Docker, Kubernetes, Linux, and CI/CD, with Laravel, Vue.js & MySQL engineering roots." />
+  <meta name="description" content="Sudipta Patra — DevOps & Cloud Engineer specializing in AWS, GCP, Terraform, Ansible, Docker, Kubernetes, Argo CD, Prometheus, Grafana & CI/CD, with Laravel, Vue.js & MySQL engineering roots." />
   <link rel="canonical" href="https://ppsudipta.github.io/" />
   <meta property="og:title" content="Sudipta Patra — DevOps, AWS & GCP Cloud Engineer" />
-  <meta property="og:description" content="9+ years in IT with 6+ years across Linux, AWS, GCP, Terraform, Ansible, Docker, Kubernetes & CI/CD, plus Laravel, Vue.js & MySQL." />
+  <meta property="og:description" content="9+ years in IT across Linux, AWS, GCP, Terraform, Ansible, Docker, Kubernetes, Argo CD, Prometheus/Grafana & CI/CD, plus Laravel, Vue.js & MySQL." />
   <meta property="og:url" content="https://ppsudipta.github.io/" />
   <meta property="og:type" content="website" />
   <link rel="stylesheet" href="style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Devicon Official Cloud & DevOps Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
+  <!-- Subtle Live Matrix Stream Canvas -->
+  <canvas id="matrixCanvas" aria-hidden="true"></canvas>
   <div class="bg-grid"></div>
   <div class="bg-glow"></div>
 
@@ -25,13 +29,14 @@
     <div class="cmdk-modal" role="dialog" aria-label="Quick Navigation">
       <div class="cmdk-input-wrap">
         <span class="cmdk-prefix">>_</span>
-        <input type="text" id="cmdkInput" placeholder="Jump to section, cloud matrix, lab, or action... (Esc)" autocomplete="off" />
+        <input type="text" id="cmdkInput" placeholder="Jump to live architecture, cloud matrix, labs, or action... (Esc)" autocomplete="off" />
       </div>
       <ul class="cmdk-list" id="cmdkList">
-        <li><button type="button" data-jump="#cloud-matrix"><span>02 / AWS & GCP Equivalents</span><code>#cloud-matrix</code></button></li>
-        <li><button type="button" data-jump="#playbooks"><span>03 / Incident & Cost Playbooks</span><code>#playbooks</code></button></li>
-        <li><button type="button" data-jump="#stack"><span>04 / DevOps Core & Laravel · Vue.js · MySQL</span><code>#stack</code></button></li>
-        <li><button type="button" data-jump="#projects"><span>05 / DevOps Labs & Platforms</span><code>#projects</code></button></li>
+        <li><button type="button" data-jump="#architecture"><span>01 / Live AWS & GitOps Architecture Flow</span><code>#architecture</code></button></li>
+        <li><button type="button" data-jump="#cloud-matrix"><span>02 / AWS & GCP Service Equivalents</span><code>#cloud-matrix</code></button></li>
+        <li><button type="button" data-jump="#playbooks"><span>03 / Incident & FinOps Triage Playbooks</span><code>#playbooks</code></button></li>
+        <li><button type="button" data-jump="#stack"><span>04 / DevOps, Argo CD, Monitoring & App Stack</span><code>#stack</code></button></li>
+        <li><button type="button" data-jump="#projects"><span>05 / DevOps Labs & Production Work</span><code>#projects</code></button></li>
         <li><button type="button" data-action="copy-email"><span>Copy Email (ppsudipta@gmail.com)</span><code>clipboard</code></button></li>
         <li><button type="button" data-ext="https://github.com/ppsudipta"><span>Open GitHub (@ppsudipta)</span><code>↗</code></button></li>
       </ul>
@@ -46,7 +51,7 @@
         <span>ppsudipta</span><span class="brand-accent">.github.io</span>
       </a>
       <nav class="nav-links" id="navLinks">
-        <a href="#about">About</a>
+        <a href="#architecture">Live Topology</a>
         <a href="#cloud-matrix">AWS & GCP</a>
         <a href="#playbooks">Playbooks</a>
         <a href="#stack">Stack</a>
@@ -69,15 +74,28 @@
           </div>
           <h1>Sudipta Patra</h1>
           <p class="hero-role">
-            DevOps & Cloud Engineer • <span class="typewriter" id="typewriter">AWS & GCP Infrastructure</span><span class="cursor">|</span>
+            DevOps & Cloud Engineer • <span class="typewriter" id="typewriter">AWS, Kubernetes & Argo CD</span><span class="cursor">|</span>
           </p>
           <p class="hero-summary">
-            I design repeatable cloud infrastructure, automated CI/CD pipelines, and resilient Linux & container platforms across <strong>AWS</strong> and <strong>GCP</strong>. With 9+ years in IT and strong secondary mastery in <strong>Laravel</strong>, <strong>Vue.js</strong>, and <strong>MySQL</strong>, I bridge application code, database queries, and cloud operations without blind spots.
+            I engineer repeatable cloud infrastructure, GitOps CI/CD pipelines, and observable Linux & Kubernetes platforms across <strong>AWS</strong> and <strong>GCP</strong>. With 9+ years in IT and deep engineering roots in <strong>Laravel</strong>, <strong>Vue.js</strong>, and <strong>MySQL</strong>, I connect ingress routing, container orchestration, and database query plans into one cohesive system.
           </p>
 
+          <!-- Live DevOps Tool Icon Strip -->
+          <div class="tool-ribbon" aria-label="Core DevOps Toolchain">
+            <span class="tool-badge"><i class="devicon-amazonwebservices-plain-wordmark"></i> AWS</span>
+            <span class="tool-badge"><i class="devicon-googlecloud-plain"></i> GCP</span>
+            <span class="tool-badge"><i class="devicon-terraform-plain"></i> Terraform</span>
+            <span class="tool-badge"><i class="devicon-kubernetes-plain"></i> Kubernetes</span>
+            <span class="tool-badge"><i class="devicon-argocd-plain"></i> Argo CD</span>
+            <span class="tool-badge"><i class="devicon-docker-plain"></i> Docker</span>
+            <span class="tool-badge"><i class="devicon-ansible-plain"></i> Ansible</span>
+            <span class="tool-badge"><i class="devicon-prometheus-original"></i> Prometheus</span>
+            <span class="tool-badge"><i class="devicon-grafana-plain"></i> Grafana</span>
+          </div>
+
           <div class="hero-actions">
-            <a href="#cloud-matrix" class="btn btn-primary">Explore AWS & GCP Matrix</a>
-            <a href="#projects" class="btn btn-outline">View DevOps Labs</a>
+            <a href="#architecture" class="btn btn-primary">Inspect Live Architecture</a>
+            <a href="#projects" class="btn btn-outline">Explore DevOps Labs</a>
             <a href="https://www.linkedin.com/in/ppsudipta/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
             <a href="https://github.com/ppsudipta" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
           </div>
@@ -85,15 +103,15 @@
           <div class="metrics-bar">
             <div class="metric">
               <span class="metric-val">9+ yrs</span>
-              <span class="metric-label">IT & Systems</span>
+              <span class="metric-label">IT & Production Ops</span>
             </div>
             <div class="metric">
-              <span class="metric-val">AWS + GCP</span>
-              <span class="metric-label">Cloud Mental Model</span>
+              <span class="metric-val">IaC + GitOps</span>
+              <span class="metric-label">Terraform · GitLab · Argo CD</span>
             </div>
             <div class="metric">
-              <span class="metric-val">IaC + CI/CD</span>
-              <span class="metric-label">Terraform · Ansible · GitLab</span>
+              <span class="metric-val">Observability</span>
+              <span class="metric-label">Prometheus · Grafana · CW</span>
             </div>
             <div class="metric">
               <span class="metric-val">Full-Stack</span>
@@ -110,7 +128,7 @@
           <div class="card-identity">
             <h2>Sudipta Patra</h2>
             <p class="card-title">DevOps & Cloud Engineer</p>
-            <p class="card-loc">📍 India</p>
+            <p class="card-loc">📍 Kolkata, India</p>
           </div>
 
           <div class="terminal-snippet">
@@ -118,20 +136,20 @@
               <div class="terminal-dots">
                 <span></span><span></span><span></span>
               </div>
-              <span class="terminal-title">sudipta@cloud-ops:~</span>
+              <span class="terminal-title">sudipta@eks-prod:~</span>
             </div>
             <div class="terminal-tabs">
-              <button class="term-tab active" data-cmd="multicloud">aws-gcp</button>
+              <button class="term-tab active" data-cmd="gitops">argocd-sync</button>
               <button class="term-tab" data-cmd="terraform">terraform</button>
-              <button class="term-tab" data-cmd="finops">finops-check</button>
-              <button class="term-tab" data-cmd="app">laravel-vue-sql</button>
+              <button class="term-tab" data-cmd="observability">prom-grafana</button>
+              <button class="term-tab" data-cmd="app">laravel-sql</button>
             </div>
             <div class="terminal-output" id="terminalOutput">
               <code>
-                <span class="t-prompt">$</span> cloud-map --compare aws gcp<br/>
-                <span class="t-out">network: VPC/Subnets/NAT ↔ VPC/Subnets/Cloud NAT</span><br/>
-                <span class="t-out">compute+k8s: EC2/EKS ↔ Compute Engine/GKE</span><br/>
-                <span class="t-green">✓ Portable IaC & container workflows across clouds</span>
+                <span class="t-prompt">$</span> argocd app get tixstock-api --refresh<br/>
+                <span class="t-out">Sync Status: Synced (rev: a84f21c)</span><br/>
+                <span class="t-out">Health: Healthy • Replicas: 4/4 Ready</span><br/>
+                <span class="t-green">✓ Zero-drift GitOps rollout verified</span>
               </code>
             </div>
           </div>
@@ -139,36 +157,195 @@
       </div>
     </section>
 
-    <!-- 01 / Engineering Philosophy -->
-    <section id="about" class="section reveal">
+    <!-- 01 / LIVE ANIMATED SYSTEM DESIGN & PACKET FLOW -->
+    <section id="architecture" class="section reveal">
       <div class="container">
-        <div class="section-head">
-          <span class="section-tag">01 / HOW I WORK</span>
-          <h2>Production Reliability Without Guesswork</h2>
-          <p class="section-desc">Good DevOps isn't just stitching tools together—it's making failure boring, recovery fast, and deployments predictable.</p>
-        </div>
-        <div class="about-grid">
-          <div class="glass-card">
-            <h3>Cloud-Native Automation & Infrastructure as Code</h3>
-            <p>
-              Across my work at <strong>WL Digital (Tixstock)</strong> and hands-on cloud engineering, I focus on provisioning clean networks, automating server baselines, packaging containers, and wiring CI/CD guardrails so environments don't drift into snowflake servers.
-            </p>
-            <ul class="check-list">
-              <li>Versioned infrastructure via <strong>Terraform</strong> and idempotent host setup via <strong>Ansible</strong> & <strong>Bash</strong></li>
-              <li>Repeatable builds and release gates in <strong>GitLab CI/CD</strong> and <strong>Docker</strong></li>
-              <li>Clear separation of public ingress, private app tiers, and managed/self-hosted databases</li>
-            </ul>
+        <div class="section-head section-head-flex">
+          <div>
+            <span class="section-tag">01 / LIVE SYSTEM ARCHITECTURE</span>
+            <h2>Animated AWS Network, GitOps & Telemetry Flow</h2>
+            <p class="section-desc">Switch live packet streams below or click any node to inspect security boundaries, CI/CD triggers, and monitoring hooks.</p>
           </div>
-          <div class="glass-card highlight-border">
-            <h3>Why Laravel, Vue.js & MySQL Make Me Faster in Ops</h3>
-            <p>
-              Real-world outages rarely live in a single box. Having spent years building and scaling <strong>Laravel</strong> APIs, <strong>Vue.js</strong> frontends, and <strong>MySQL</strong> schemas on high-traffic platforms, I don't hand-wave app or database errors—I read the stack trace, check the SQL plan, and fix the bottleneck.
-            </p>
-            <ul class="check-list">
-              <li>Diagnose API timeouts, queue backlogs, and Vue/Nginx build/asset issues</li>
-              <li>Spot slow MySQL queries, missing composite indexes, and connection pool pressure</li>
-              <li>Collaborate smoothly with backend and frontend developers during launches</li>
-            </ul>
+          <div class="filter-bar" id="flowModeBar">
+            <button class="filter-btn active" data-flow="traffic">⚡ Ingress Traffic Flow</button>
+            <button class="filter-btn" data-flow="gitops">🔄 GitLab + Argo CD GitOps</button>
+            <button class="filter-btn" data-flow="monitoring">📊 Prometheus & Grafana</button>
+          </div>
+        </div>
+
+        <div class="arch-wrapper glass-card">
+          <div class="arch-status-bar">
+            <span class="live-indicator"><span class="pulse"></span> LIVE STREAM: <strong id="flowStatusLabel">HTTPS Ingress → WAF/ALB → Private EKS/Laravel → Multi-AZ RDS</strong></span>
+            <span class="arch-hint">Click any node box to inspect</span>
+          </div>
+
+          <!-- Interactive Animated SVG Architecture Diagram -->
+          <div class="svg-scroll-container">
+            <svg id="archSvg" viewBox="0 0 1040 420" class="arch-svg" role="img" aria-label="Interactive AWS Multi-Tier Network, GitOps CI/CD, and Observability Architecture">
+              <defs>
+                <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+                <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+                </marker>
+                <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+                </marker>
+                <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- VPC Outer Boundary -->
+              <rect x="255" y="18" width="765" height="285" rx="14" fill="rgba(15, 23, 42, 0.45)" stroke="rgba(56, 189, 248, 0.35)" stroke-dasharray="6 4" />
+              <text x="272" y="40" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">AWS VPC (10.0.0.0/16) • MULTI-AZ ISOLATED TOPOLOGY</text>
+
+              <!-- Subnet Zones inside VPC -->
+              <rect x="272" y="54" width="215" height="232" rx="10" fill="rgba(52, 211, 153, 0.04)" stroke="rgba(52, 211, 153, 0.25)" />
+              <text x="284" y="73" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">PUBLIC SUBNETS (AZ-A/B)</text>
+
+              <rect x="506" y="54" width="255" height="232" rx="10" fill="rgba(56, 189, 248, 0.05)" stroke="rgba(56, 189, 248, 0.28)" />
+              <text x="518" y="73" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">PRIVATE APP TIER (EKS / EC2)</text>
+
+              <rect x="780" y="54" width="224" height="232" rx="10" fill="rgba(129, 140, 248, 0.05)" stroke="rgba(129, 140, 248, 0.28)" />
+              <text x="792" y="73" fill="#818cf8" font-family="JetBrains Mono, monospace" font-size="10">ISOLATED DATA TIER</text>
+
+              <!-- Observability & Security Mesh Bottom Bar -->
+              <rect x="255" y="318" width="765" height="84" rx="12" fill="rgba(15, 23, 42, 0.65)" stroke="rgba(167, 139, 250, 0.3)" />
+              <text x="272" y="338" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">OBSERVABILITY, TELEMETRY & ZERO-TRUST SECURITY MESH</text>
+
+              <!-- CONNECTION PATHS (Animated Matrix Data Streams) -->
+              <!-- Traffic Flow Paths -->
+              <g class="flow-group" data-group="traffic">
+                <path d="M 195 112 L 290 112" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <path d="M 465 112 L 525 112" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <path d="M 740 112 L 798 112" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <path d="M 632 152 L 632 192" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <path d="M 740 228 L 798 228" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <!-- Egress via NAT -->
+                <path d="M 525 228 L 465 228" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
+              </g>
+
+              <!-- GitOps CI/CD Flow Paths -->
+              <g class="flow-group" data-group="gitops">
+                <path d="M 115 152 L 115 192" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
+                <path d="M 115 268 L 115 318" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
+                <path d="M 215 358 L 575 358 L 575 268" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
+              </g>
+
+              <!-- Monitoring Scrape Paths -->
+              <g class="flow-group" data-group="monitoring">
+                <path d="M 632 268 L 632 345" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
+                <path d="M 890 268 L 890 345" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
+                <path d="M 380 268 L 380 345" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
+                <path d="M 695 368 L 760 368" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
+              </g>
+
+              <!-- NODES -->
+              <!-- Left Column: Edge & GitOps Pipeline -->
+              <g class="arch-node" data-node="edge">
+                <rect x="20" y="76" width="175" height="74" rx="10" class="node-box" />
+                <text x="34" y="100" class="node-tag">EDGE & DNS</text>
+                <text x="34" y="120" class="node-title">Route 53 + AWS WAF</text>
+                <text x="34" y="137" class="node-sub">TLS 1.3 · DDoS Shield</text>
+              </g>
+
+              <g class="arch-node" data-node="cicd">
+                <rect x="20" y="192" width="195" height="76" rx="10" class="node-box" />
+                <text x="34" y="215" class="node-tag">CI PIPELINE</text>
+                <text x="34" y="235" class="node-title">GitLab CI + Docker</text>
+                <text x="34" y="252" class="node-sub">Build · Trivy Scan · ECR</text>
+              </g>
+
+              <g class="arch-node" data-node="argocd">
+                <rect x="20" y="318" width="195" height="84" rx="10" class="node-box node-gitops" />
+                <text x="34" y="342" class="node-tag">GITOPS CD ENGINE</text>
+                <text x="34" y="362" class="node-title">Argo CD + Terraform</text>
+                <text x="34" y="380" class="node-sub">Auto-Sync · Drift Self-Heal</text>
+              </g>
+
+              <!-- Public Subnet Nodes -->
+              <g class="arch-node" data-node="alb">
+                <rect x="290" y="84" width="175" height="66" rx="9" class="node-box" />
+                <text x="303" y="105" class="node-tag">INGRESS</text>
+                <text x="303" y="124" class="node-title">Application LB (ALB)</text>
+                <text x="303" y="140" class="node-sub">Path Routing · Health Checks</text>
+              </g>
+
+              <g class="arch-node" data-node="nat">
+                <rect x="290" y="192" width="175" height="74" rx="9" class="node-box" />
+                <text x="303" y="214" class="node-tag">EGRESS & ACCESS</text>
+                <text x="303" y="233" class="node-title">NAT GW + SSM Bastion</text>
+                <text x="303" y="250" class="node-sub">Controlled Outbound · Zero SSH</text>
+              </g>
+
+              <!-- Private App Tier Nodes -->
+              <g class="arch-node" data-node="eks">
+                <rect x="525" y="84" width="215" height="68" rx="9" class="node-box" />
+                <text x="538" y="105" class="node-tag">ORCHESTRATION</text>
+                <text x="538" y="124" class="node-title">Kubernetes (EKS / GKE)</text>
+                <text x="538" y="141" class="node-sub">HPA Autoscaling · Liveness Probes</text>
+              </g>
+
+              <g class="arch-node" data-node="app">
+                <rect x="525" y="192" width="215" height="74" rx="9" class="node-box" />
+                <text x="538" y="214" class="node-tag">WORKLOAD PODS</text>
+                <text x="538" y="233" class="node-title">Laravel API + Vue + Redis</text>
+                <text x="538" y="250" class="node-sub">PHP-FPM · Nginx · Queue Workers</text>
+              </g>
+
+              <!-- Isolated Data Tier Nodes -->
+              <g class="arch-node" data-node="rds">
+                <rect x="798" y="84" width="190" height="68" rx="9" class="node-box" />
+                <text x="811" y="105" class="node-tag">RELATIONAL DB</text>
+                <text x="811" y="124" class="node-title">Multi-AZ RDS MySQL</text>
+                <text x="811" y="141" class="node-sub">Read Replica · Automated Snapshots</text>
+              </g>
+
+              <g class="arch-node" data-node="storage">
+                <rect x="798" y="192" width="190" height="74" rx="9" class="node-box" />
+                <text x="811" y="214" class="node-tag">OBJECT & CACHE</text>
+                <text x="811" y="233" class="node-title">S3 / GCS + ElastiCache</text>
+                <text x="811" y="250" class="node-sub">KMS Encrypted · VPC Endpoints</text>
+              </g>
+
+              <!-- Observability & Security Bottom Nodes -->
+              <g class="arch-node" data-node="prometheus">
+                <rect x="275" y="346" width="205" height="46" rx="8" class="node-box" />
+                <text x="288" y="366" class="node-title" font-size="12">Prometheus + Node Exporter</text>
+                <text x="288" y="382" class="node-sub">Pod, CPU, Latency & Queue Metrics</text>
+              </g>
+
+              <g class="arch-node" data-node="grafana">
+                <rect x="498" y="346" width="195" height="46" rx="8" class="node-box" />
+                <text x="511" y="366" class="node-title" font-size="12">Grafana + Alertmanager</text>
+                <text x="511" y="382" class="node-sub">SLO Dashboards · Pager/Slack Alerts</text>
+              </g>
+
+              <g class="arch-node" data-node="security">
+                <rect x="712" y="346" width="290" height="46" rx="8" class="node-box" />
+                <text x="725" y="366" class="node-title" font-size="12">IAM IRSA · Secrets Manager · Flow Logs</text>
+                <text x="725" y="382" class="node-sub">Least-Privilege Roles · CloudWatch Logs</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Live Node Inspector Panel -->
+          <div class="node-inspector" id="nodeInspector">
+            <div class="inspector-meta">
+              <span class="badge-pill" id="inspTag">ORCHESTRATION & RUNTIME</span>
+              <h3 id="inspTitle">Kubernetes (EKS / GKE) + Laravel Workload Pods</h3>
+            </div>
+            <p id="inspDesc">Private-subnet worker nodes run stateless PHP-FPM/Nginx and queue worker containers behind readiness/liveness probes, pulling images from ECR via VPC endpoints to eliminate unnecessary NAT gateway data transfer fees.</p>
+            <div class="inspector-links">
+              <a href="#projects" class="inspect-link" id="inspLabLink">→ Related Lab: k8s-workload-resilience-demo</a>
+              <a href="#playbooks" class="inspect-link" id="inspPlayLink">→ Triage Playbook: 502 / Timeout Spike</a>
+            </div>
           </div>
         </div>
       </div>
@@ -181,7 +358,7 @@
           <div>
             <span class="section-tag">02 / MULTI-CLOUD FLUENCY</span>
             <h2>AWS & GCP Service Equivalents</h2>
-            <p class="section-desc">Toggle a cloud lens to highlight AWS or GCP primitives side-by-side.</p>
+            <p class="section-desc">Toggle a cloud lens to compare AWS and GCP primitives across networking, Kubernetes, storage, and IAM.</p>
           </div>
           <div class="filter-bar" id="cloudLensBar">
             <button class="filter-btn active" data-lens="side-by-side">Side-by-Side</button>
@@ -192,43 +369,43 @@
 
         <div class="cloud-grid" id="cloudGrid">
           <div class="glass-card cloud-card" data-provider="both">
-            <span class="badge-pill">Networking</span>
+            <span class="badge-pill">Networking & Perimeter</span>
             <h3>Virtual Network & Egress</h3>
             <div class="cloud-pair">
               <div class="provider-row aws-row"><strong>AWS:</strong> VPC, Public/Private Subnets, NAT Gateway, Security Groups</div>
-              <div class="provider-row gcp-row"><strong>GCP:</strong> VPC (Global), Subnet CIDR per Region, Cloud NAT, Firewall Rules</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> VPC (Global), Regional Subnets, Cloud NAT, Firewall Rules</div>
             </div>
-            <p class="cloud-note"><strong>Ops takeaway:</strong> Keep databases and internal workloads private; control blast radius with explicit least-privilege rules.</p>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Isolate databases in private subnets and route container registry/S3 traffic over private VPC endpoints.</p>
           </div>
 
           <div class="glass-card cloud-card" data-provider="both">
-            <span class="badge-pill">Compute & Containers</span>
-            <h3>VMs, Containers & Kubernetes</h3>
+            <span class="badge-pill">Compute, Containers & GitOps</span>
+            <h3>VMs, Kubernetes & Registries</h3>
             <div class="cloud-pair">
-              <div class="provider-row aws-row"><strong>AWS:</strong> EC2, ECS / EKS, ECR, ALB / NLB</div>
+              <div class="provider-row aws-row"><strong>AWS:</strong> EC2, ECS / EKS, ECR, Application Load Balancer (ALB)</div>
               <div class="provider-row gcp-row"><strong>GCP:</strong> Compute Engine, GKE, Artifact Registry, Cloud Load Balancing</div>
             </div>
-            <p class="cloud-note"><strong>Ops takeaway:</strong> Containerize apps cleanly with health probes so moving between VMs, ECS, EKS, or GKE stays straightforward.</p>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Standardize Helm/Kustomize manifests with Argo CD so cluster rollouts behave identically on EKS or GKE.</p>
           </div>
 
           <div class="glass-card cloud-card" data-provider="both">
             <span class="badge-pill">Storage & Relational DB</span>
-            <h3>Object Storage & Managed SQL</h3>
+            <h3>Object Storage & Managed MySQL</h3>
             <div class="cloud-pair">
-              <div class="provider-row aws-row"><strong>AWS:</strong> Amazon S3, Amazon RDS (MySQL)</div>
-              <div class="provider-row gcp-row"><strong>GCP:</strong> Cloud Storage, Cloud SQL for MySQL</div>
+              <div class="provider-row aws-row"><strong>AWS:</strong> Amazon S3, Multi-AZ Amazon RDS (MySQL), ElastiCache</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> Cloud Storage (GCS), Cloud SQL for MySQL, Memorystore</div>
             </div>
-            <p class="cloud-note"><strong>Ops takeaway:</strong> Automate backups, verify restores, tune indexes, and watch IOPS/connections before traffic spikes.</p>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Enforce automated backups, test point-in-time restores, and index high-frequency SQL queries before scaling CPU.</p>
           </div>
 
           <div class="glass-card cloud-card" data-provider="both">
-            <span class="badge-pill">Identity & Observability</span>
-            <h3>IAM, Secrets & Telemetry</h3>
+            <span class="badge-pill">Identity & Telemetry</span>
+            <h3>IAM, Secrets & Observability</h3>
             <div class="cloud-pair">
-              <div class="provider-row aws-row"><strong>AWS:</strong> IAM Roles/Policies, KMS / Secrets Manager, CloudWatch</div>
-              <div class="provider-row gcp-row"><strong>GCP:</strong> IAM Roles/Service Accounts, Cloud KMS / Secret Manager, Cloud Monitoring & Logging</div>
+              <div class="provider-row aws-row"><strong>AWS:</strong> IAM Roles (IRSA), Secrets Manager, CloudWatch + Prometheus/Grafana</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> Service Accounts (Workload Identity), Secret Manager, Cloud Monitoring</div>
             </div>
-            <p class="cloud-note"><strong>Ops takeaway:</strong> Prefer short-lived credentials and role-based access over static long-lived keys wherever possible.</p>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Eliminate static access keys using pod-level workload identity and centralize metrics into Grafana.</p>
           </div>
         </div>
       </div>
@@ -239,33 +416,33 @@
       <div class="container">
         <div class="section-head">
           <span class="section-tag">03 / FIELD PLAYBOOKS</span>
-          <h2>How I Triage Incidents & Cloud Waste</h2>
-          <p class="section-desc">Click a scenario to walk through my diagnostic order and prevention habit.</p>
+          <h2>How I Triage Incidents, GitOps Drift & Cloud Waste</h2>
+          <p class="section-desc">Select a production scenario to view my diagnostic sequence, preventive controls, and linked lab repo.</p>
         </div>
 
         <div class="pipeline-flow" id="playbookTabs">
           <button class="pipe-node active" data-play="502">
             <span class="pipe-step">INCIDENT 01</span>
             <strong>502 / Timeout Spike</strong>
-            <span>LB · App · MySQL</span>
+            <span>ALB · Pods · MySQL</span>
           </button>
           <span class="pipe-arrow">→</span>
           <button class="pipe-node" data-play="drift">
-            <span class="pipe-step">INCIDENT 02</span>
-            <strong>Config / Image Drift</strong>
-            <span>CI/CD · Linux · K8s</span>
+            <span class="pipe-step">GITOPS 02</span>
+            <strong>Config / Pod Drift</strong>
+            <span>Argo CD · Terraform · K8s</span>
           </button>
           <span class="pipe-arrow">→</span>
           <button class="pipe-node" data-play="nat">
             <span class="pipe-step">FINOPS 03</span>
-            <strong>NAT & Egress Cost</strong>
-            <span>AWS · GCP · S3/GCS</span>
+            <strong>NAT & Egress Spike</strong>
+            <span>VPC Endpoints · S3/ECR</span>
           </button>
           <span class="pipe-arrow">→</span>
           <button class="pipe-node" data-play="sql">
             <span class="pipe-step">DB OPS 04</span>
             <strong>MySQL Lock / Lag</strong>
-            <span>Indexes · Connections</span>
+            <span>EXPLAIN · Indexes · Pool</span>
           </button>
         </div>
 
@@ -274,55 +451,77 @@
             <span class="badge-pill">Scenario 01 • Latency & Gateway Errors</span>
             <h3>Isolating Edge vs. Application vs. MySQL Bottlenecks</h3>
           </div>
-          <p><strong>Triage sequence:</strong> Check load balancer/ingress 5xx metrics and health checks first → inspect container/PHP-FPM/Laravel error and slow logs → check MySQL active threads, locks, and slow queries before blindly scaling instances.</p>
-          <div class="chip-group">
-            <span>Nginx / ELB Logs</span><span>Laravel Logs</span><span>MySQL Processlist</span><span>Health Probes</span>
+          <p><strong>Triage sequence:</strong> Inspect ALB/Ingress 5xx target metrics and Grafana latency percentiles first → check PHP-FPM worker saturation and Laravel logs → inspect MySQL active threads, row locks, and slow query logs before blindly scaling nodes.</p>
+          <div class="detail-bottom">
+            <div class="chip-group">
+              <span>Grafana / CloudWatch</span><span>ALB Target Health</span><span>Laravel Logs</span><span>MySQL Processlist</span>
+            </div>
+            <a href="#projects" class="inspect-link">→ See Lab: mysql-backup-triage-toolkit</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04 / Technical Stack -->
+    <!-- 04 / Technical Stack with Official Devicons -->
     <section id="stack" class="section section-alt reveal">
       <div class="container">
         <div class="section-head">
           <span class="section-tag">04 / CAPABILITIES</span>
-          <h2>Technical Stack</h2>
+          <h2>Connected DevOps, Observability & App Stack</h2>
         </div>
         <div class="bento-grid">
           <div class="glass-card">
-            <div class="card-icon">☁️</div>
-            <h3>AWS & GCP Cloud</h3>
-            <p class="card-sub">Core cloud networking, compute, storage & IAM</p>
+            <div class="stack-icons">
+              <i class="devicon-amazonwebservices-plain-wordmark" title="AWS"></i>
+              <i class="devicon-googlecloud-plain" title="GCP"></i>
+              <i class="devicon-terraform-plain" title="Terraform"></i>
+              <i class="devicon-ansible-plain" title="Ansible"></i>
+            </div>
+            <h3>Cloud & Infrastructure as Code</h3>
+            <p class="card-sub">Multi-AZ VPC architecture, IAM hardening & automated provisioning</p>
             <div class="chip-group">
-              <span>AWS VPC</span><span>EC2</span><span>RDS</span><span>IAM</span><span>S3</span><span>ELB / ECR</span><span>GCP Basics</span><span>CloudWatch</span>
+              <span>AWS VPC / EC2 / RDS</span><span>S3 / IAM / ALB</span><span>GCP VPC / GKE</span><span>Terraform</span><span>Ansible</span><span>Linux / Bash</span>
             </div>
           </div>
 
           <div class="glass-card">
-            <div class="card-icon">⚙️</div>
-            <h3>IaC & Linux Ops</h3>
-            <p class="card-sub">Automated provisioning, hardening & shell tooling</p>
+            <div class="stack-icons">
+              <i class="devicon-kubernetes-plain" title="Kubernetes"></i>
+              <i class="devicon-argocd-plain" title="Argo CD"></i>
+              <i class="devicon-docker-plain" title="Docker"></i>
+              <i class="devicon-gitlab-plain" title="GitLab CI/CD"></i>
+            </div>
+            <h3>Kubernetes, GitOps & CI/CD</h3>
+            <p class="card-sub">Container pipelines, declarative sync & resilient rollouts</p>
             <div class="chip-group">
-              <span>Terraform</span><span>Ansible</span><span>Bash</span><span>Linux Admin</span><span>systemd</span><span>SSH & Firewall</span>
+              <span>Docker</span><span>Kubernetes</span><span>Argo CD</span><span>Helm</span><span>GitLab CI/CD</span><span>GitHub Actions</span>
             </div>
           </div>
 
           <div class="glass-card">
-            <div class="card-icon">🐳</div>
-            <h3>Containers & CI/CD</h3>
-            <p class="card-sub">Build pipelines, container images & orchestration</p>
+            <div class="stack-icons">
+              <i class="devicon-prometheus-original" title="Prometheus"></i>
+              <i class="devicon-grafana-plain" title="Grafana"></i>
+              <i class="devicon-linux-plain" title="Linux Telemetry"></i>
+            </div>
+            <h3>Monitoring & Observability</h3>
+            <p class="card-sub">Metrics scraping, alerting & log correlation</p>
             <div class="chip-group">
-              <span>Docker</span><span>Kubernetes</span><span>GitLab CI/CD</span><span>GitHub Actions</span><span>Git</span>
+              <span>Prometheus</span><span>Grafana</span><span>Alertmanager</span><span>AWS CloudWatch</span><span>VPC Flow Logs</span><span>Node Exporter</span>
             </div>
           </div>
 
           <div class="glass-card highlight-border">
-            <div class="card-icon">🧩</div>
+            <div class="stack-icons">
+              <i class="devicon-laravel-original" title="Laravel"></i>
+              <i class="devicon-vuejs-plain" title="Vue.js"></i>
+              <i class="devicon-mysql-plain" title="MySQL"></i>
+              <i class="devicon-redis-plain" title="Redis"></i>
+            </div>
             <h3>Laravel, Vue.js & MySQL</h3>
-            <p class="card-sub">Strong secondary application & database layer</p>
+            <p class="card-sub">Full-stack runtime fluency for deep root-cause debugging</p>
             <div class="chip-group">
-              <span>Laravel</span><span>Vue.js</span><span>MySQL Tuning</span><span>PHP</span><span>REST APIs</span><span>Query Plans</span>
+              <span>Laravel</span><span>Vue.js</span><span>MySQL Tuning</span><span>Redis Queues</span><span>PHP-FPM / Nginx</span><span>REST APIs</span>
             </div>
           </div>
         </div>
@@ -347,9 +546,9 @@
             </div>
             <ul>
               <li>Owned AWS infrastructure and CI/CD pipelines for <strong>Tixstock</strong> and <strong>TX Trade</strong> (B2B live-events ticketing and travel supply platforms).</li>
-              <li>Provisioned VPC, EC2, RDS, and IAM with <strong>Terraform</strong>; automated Linux server configuration with <strong>Ansible</strong> and <strong>Bash</strong>.</li>
-              <li>Packaged services with <strong>Docker</strong> and built automated test/release pipelines in <strong>GitLab CI/CD</strong>.</li>
-              <li>Debugged cross-layer issues across Linux hosts, CI/CD pipelines, <strong>Laravel</strong> services, and <strong>MySQL</strong>.</li>
+              <li>Provisioned VPC, EC2, RDS, and IAM with <strong>Terraform</strong>; automated Linux server baselines and hardening with <strong>Ansible</strong> and <strong>Bash</strong>.</li>
+              <li>Packaged services with <strong>Docker</strong> and built automated test, security-scan, and release pipelines in <strong>GitLab CI/CD</strong>.</li>
+              <li>Diagnosed cross-layer bottlenecks across Linux hosts, CI/CD runners, <strong>Laravel</strong> APIs, and <strong>MySQL</strong>.</li>
             </ul>
           </div>
 
@@ -363,8 +562,8 @@
             </div>
             <ul>
               <li>Built high-volume REST APIs and payment flows for <strong>ZAPP Wallet</strong>, <strong>Pay4U</strong>, and <strong>UPayMe</strong> using <strong>Laravel</strong> and <strong>MySQL</strong>.</li>
-              <li>Took ownership of AWS infrastructure and automated release workflows across backend services.</li>
-              <li>Led MySQL schema design, query optimization, and code reviews across a 5–6 engineer backend group.</li>
+              <li>Managed AWS cloud infrastructure, deployment automation, and release reliability across backend services.</li>
+              <li>Led MySQL schema design, query optimization, and code reviews across a 5–6 engineer backend team.</li>
             </ul>
           </div>
 
@@ -461,12 +660,12 @@
 
           <article class="glass-card project-card" data-category="devops">
             <div class="project-header">
-              <span class="badge-pill">Kubernetes • Resilience</span>
+              <span class="badge-pill">Kubernetes • GitOps & Probes</span>
               <h3>k8s-workload-resilience-demo</h3>
             </div>
-            <p>Kubernetes manifests for Deployments, rolling updates, readiness/liveness probes, ConfigMaps, and Services.</p>
+            <p>Kubernetes manifests for Deployments, rolling updates, readiness/liveness probes, ConfigMaps, and Services ready for Argo CD sync.</p>
             <div class="chip-group">
-              <span>Kubernetes</span><span>kubectl</span><span>Deployments</span><span>Probes</span>
+              <span>Kubernetes</span><span>Argo CD</span><span>Deployments</span><span>Probes</span>
             </div>
             <div class="card-footer">
               <a href="https://github.com/ppsudipta/k8s-workload-resilience-demo" target="_blank" rel="noopener">Repository ↗</a>
@@ -552,7 +751,7 @@
         <div>
           <div class="section-head">
             <span class="section-tag">07 / CREDENTIALS</span>
-            <h2>Education & Training</h2>
+            <h2>Education & Cloud Training</h2>
           </div>
           <div class="stack-list">
             <div class="glass-card compact">
@@ -598,7 +797,7 @@
       <div class="container">
         <div class="cta-banner">
           <span class="section-tag">09 / CONNECT</span>
-          <h2>Let's Build Resilient Cloud Systems</h2>
+          <h2>Let's Build Resilient, Observable Cloud Systems</h2>
           <p>Open to DevOps Engineer, Cloud Engineer (AWS / GCP), and Forward Deployed / Full-Stack-Aware Infrastructure roles.</p>
           <div class="hero-actions center">
             <button type="button" class="btn btn-primary" id="copyEmailBtn" data-email="ppsudipta@gmail.com">
@@ -621,6 +820,40 @@
   </footer>
 
   <script>
+    // 1. Subtle Matrix Code Stream Background
+    const canvas = document.getElementById('matrixCanvas');
+    const ctx = canvas.getContext('2d');
+    let columns = [];
+    const chars = '01アイウエオカキクケコAWSVPCK8S';
+
+    function resizeMatrix() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colCount = Math.floor(canvas.width / 26);
+      columns = Array(colCount).fill(1).map(() => Math.random() * -40);
+    }
+    resizeMatrix();
+    window.addEventListener('resize', resizeMatrix);
+
+    function drawMatrix() {
+      ctx.fillStyle = 'rgba(6, 9, 17, 0.14)';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = 'rgba(52, 211, 153, 0.22)';
+      ctx.font = '12px "JetBrains Mono", monospace';
+      columns.forEach((y, idx) => {
+        const text = chars[Math.floor(Math.random() * chars.length)];
+        const x = idx * 26;
+        ctx.fillText(text, x, y * 20);
+        if (y * 20 > canvas.height && Math.random() > 0.985) {
+          columns[idx] = 0;
+        }
+        columns[idx] += 0.45;
+      });
+      requestAnimationFrame(drawMatrix);
+    }
+    drawMatrix();
+
+    // 2. Scroll Progress & Reveal
     const progressEl = document.getElementById('scrollProgress');
     window.addEventListener('scroll', () => {
       const scrolled = window.scrollY;
@@ -635,14 +868,16 @@
     }, { threshold: 0.1 });
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
+    // Mobile Nav
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
     menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
 
+    // 3. Hero Typewriter
     const roles = [
-      'AWS & GCP Infrastructure',
+      'AWS, Kubernetes & Argo CD',
       'Terraform, Ansible & GitLab CI/CD',
-      'Docker, Kubernetes & Linux Ops',
+      'Prometheus, Grafana & Linux Ops',
       'DevOps + Laravel · Vue.js · MySQL'
     ];
     let roleIdx = 0, charIdx = roles[0].length, deleting = true;
@@ -672,29 +907,30 @@
     }
     setTimeout(tickTypewriter, 2200);
 
+    // 4. Interactive Hero Terminal
     const termOutputs = {
-      multicloud: `<code>
-        <span class="t-prompt">$</span> cloud-map --compare aws gcp<br/>
-        <span class="t-out">network: VPC/Subnets/NAT ↔ VPC/Subnets/Cloud NAT</span><br/>
-        <span class="t-out">compute+k8s: EC2/EKS ↔ Compute Engine/GKE</span><br/>
-        <span class="t-green">✓ Portable IaC & container workflows across clouds</span>
+      gitops: `<code>
+        <span class="t-prompt">$</span> argocd app get tixstock-api --refresh<br/>
+        <span class="t-out">Sync Status: Synced (rev: a84f21c)</span><br/>
+        <span class="t-out">Health: Healthy • Replicas: 4/4 Ready</span><br/>
+        <span class="t-green">✓ Zero-drift GitOps rollout verified</span>
       </code>`,
       terraform: `<code>
         <span class="t-prompt">$</span> terraform plan -out=prod.tfplan<br/>
-        <span class="t-out">module.network: Multi-AZ private tiers + NAT</span><br/>
-        <span class="t-out">module.iam: Least-privilege service access</span><br/>
+        <span class="t-out">module.vpc: Multi-AZ private tiers + Endpoints</span><br/>
+        <span class="t-out">module.iam: IRSA least-privilege pod roles</span><br/>
         <span class="t-green">Plan: 14 to add, 0 to change, 0 to destroy.</span>
       </code>`,
-      finops: `<code>
-        <span class="t-prompt">$</span> ops-check --waste nat-egress,idle-nodes<br/>
-        <span class="t-out">check: avoid chatty cross-AZ & NAT data spikes</span><br/>
-        <span class="t-out">check: right-size compute + lifecycle rules on S3/GCS</span><br/>
-        <span class="t-green">✓ Cost-aware architecture from day one</span>
+      observability: `<code>
+        <span class="t-prompt">$</span> promtool query instant 'up{job="k8s-pods"}'<br/>
+        <span class="t-out">p95_latency: 42ms • error_rate: 0.01%</span><br/>
+        <span class="t-out">alertmanager: 0 firing alerts</span><br/>
+        <span class="t-green">✓ Grafana SLO dashboards green</span>
       </code>`,
       app: `<code>
         <span class="t-prompt">$</span> trace-stack --ui vue --api laravel --db mysql<br/>
-        <span class="t-out">layers: Vue frontend → Laravel API → MySQL</span><br/>
-        <span class="t-out">focus: slow queries, index plans, pool saturation</span><br/>
+        <span class="t-out">layers: Vue UI → Laravel API → RDS MySQL</span><br/>
+        <span class="t-out">focus: slow queries, index plans, pool limits</span><br/>
         <span class="t-green">✓ End-to-end debugging from UI to SQL</span>
       </code>`
     };
@@ -707,6 +943,145 @@
       });
     });
 
+    // 5. Interactive Live Architecture SVG & Node Inspector
+    const flowLabels = {
+      traffic: 'HTTPS Ingress → WAF/ALB → Private EKS/Laravel → Multi-AZ RDS',
+      gitops: 'Git Push → GitLab CI Docker Build → Argo CD Auto-Sync → EKS Rollout',
+      monitoring: 'Prometheus Scrapes Pods/Nodes/DB → Grafana Dashboards & Alerts'
+    };
+    const flowStatusLabel = document.getElementById('flowStatusLabel');
+    const flowGroups = document.querySelectorAll('.flow-group');
+
+    function setFlowMode(mode) {
+      flowStatusLabel.textContent = flowLabels[mode];
+      flowGroups.forEach(g => {
+        if (g.dataset.group === mode) {
+          g.classList.remove('dimmed-flow');
+          g.classList.add('active-flow');
+        } else {
+          g.classList.add('dimmed-flow');
+          g.classList.remove('active-flow');
+        }
+      });
+    }
+    setFlowMode('traffic');
+
+    document.querySelectorAll('#flowModeBar .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#flowModeBar .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setFlowMode(btn.dataset.flow);
+      });
+    });
+
+    const nodeDetails = {
+      edge: {
+        tag: 'EDGE & PERIMETER SECURITY',
+        title: 'Route 53 DNS + AWS WAF & Shield',
+        desc: 'Terminates TLS 1.3 at the edge, blocks SQLi/XSS payloads and rate-limit abuse via WAF rules before traffic ever reaches compute instances.',
+        lab: '→ Related Lab: aws-vpc-terraform-demo',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      cicd: {
+        tag: 'CONTINUOUS INTEGRATION',
+        title: 'GitLab CI/CD + Immutable Docker Builds',
+        desc: 'Runs automated PHPUnit/lint checks, builds multi-stage Alpine PHP-FPM/Nginx images, scans vulnerabilities, and pushes tagged artifacts to Amazon ECR.',
+        lab: '→ Related Lab: docker-laravel-mysql-cicd',
+        play: '→ Triage Playbook: Config / Pod Drift'
+      },
+      argocd: {
+        tag: 'DECLARATIVE GITOPS CD',
+        title: 'Argo CD + Terraform Infrastructure as Code',
+        desc: 'Continuously reconciles Kubernetes manifests against Git state. Any manual cluster drift is flagged immediately and self-healed to match desired state.',
+        lab: '→ Related Lab: k8s-workload-resilience-demo',
+        play: '→ Triage Playbook: Config / Pod Drift'
+      },
+      alb: {
+        tag: 'PUBLIC INGRESS TIER',
+        title: 'Application Load Balancer (ALB) across AZ-A & AZ-B',
+        desc: 'Distributes HTTPS traffic across healthy private pods using path-based routing and graceful connection draining during rolling deployments.',
+        lab: '→ Related Lab: aws-vpc-terraform-demo',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      nat: {
+        tag: 'EGRESS & ZERO-TRUST ACCESS',
+        title: 'NAT Gateway + AWS SSM Session Manager',
+        desc: 'Allows private pods controlled outbound access without exposing inbound ports, while replacing open port-22 SSH bastions with audited IAM SSM sessions.',
+        lab: '→ Related Lab: ansible-linux-baseline',
+        play: '→ Triage Playbook: NAT & Egress Spike'
+      },
+      eks: {
+        tag: 'CONTAINER ORCHESTRATION',
+        title: 'Kubernetes (EKS / GKE) with HPA & Health Probes',
+        desc: 'Scales pods automatically on CPU/custom queue metrics while readiness and liveness probes ensure zero-downtime rollouts.',
+        lab: '→ Related Lab: k8s-workload-resilience-demo',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      app: {
+        tag: 'APPLICATION RUNTIME LAYER',
+        title: 'Laravel API + Vue.js Assets + Redis Queues',
+        desc: 'Stateless Laravel PHP-FPM workers handle REST requests while background Horizon/Redis workers process asynchronous jobs cleanly.',
+        lab: '→ Related Lab: docker-laravel-mysql-cicd',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      rds: {
+        tag: 'ISOLATED DATA TIER',
+        title: 'Multi-AZ Amazon RDS MySQL + Read Replicas',
+        desc: 'Locked inside isolated private subnets with zero internet route, automated encrypted snapshots, and query-plan tuning for high-concurrency transactions.',
+        lab: '→ Related Lab: mysql-backup-triage-toolkit',
+        play: '→ Triage Playbook: MySQL Lock / Lag'
+      },
+      storage: {
+        tag: 'STORAGE, CACHE & VPC ENDPOINTS',
+        title: 'Amazon S3 / GCS + ElastiCache + Gateway Endpoints',
+        desc: 'Uses S3/ECR VPC endpoints so backup uploads and container image pulls stay on the AWS backbone rather than paying NAT Gateway per-GB charges.',
+        lab: '→ Related Lab: mysql-backup-triage-toolkit',
+        play: '→ Triage Playbook: NAT & Egress Spike'
+      },
+      prometheus: {
+        tag: 'METRICS COLLECTION',
+        title: 'Prometheus + Node Exporter + MySQL Exporter',
+        desc: 'Scrapes Kubernetes pod health, Linux kernel metrics, PHP-FPM queue depth, and MySQL InnoDB buffer/lock metrics at 15s intervals.',
+        lab: '→ Related Lab: k8s-workload-resilience-demo',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      grafana: {
+        tag: 'VISUALIZATION & ALERTING',
+        title: 'Grafana SLO Dashboards + Alertmanager',
+        desc: 'Correlates traffic spikes with pod CPU, memory, and database query latency, routing actionable alerts before users notice degradation.',
+        lab: '→ Related Lab: mysql-backup-triage-toolkit',
+        play: '→ Triage Playbook: MySQL Lock / Lag'
+      },
+      security: {
+        tag: 'IDENTITY & AUDIT',
+        title: 'IAM IRSA + Secrets Manager + VPC Flow Logs',
+        desc: 'Binds short-lived IAM roles directly to Kubernetes ServiceAccounts and streams VPC Flow Logs for network anomaly auditing.',
+        lab: '→ Related Lab: ansible-linux-baseline',
+        play: '→ Triage Playbook: Config / Pod Drift'
+      }
+    };
+
+    const inspTag = document.getElementById('inspTag');
+    const inspTitle = document.getElementById('inspTitle');
+    const inspDesc = document.getElementById('inspDesc');
+    const inspLabLink = document.getElementById('inspLabLink');
+    const inspPlayLink = document.getElementById('inspPlayLink');
+
+    document.querySelectorAll('.arch-node').forEach(node => {
+      node.addEventListener('click', () => {
+        document.querySelectorAll('.arch-node').forEach(n => n.classList.remove('selected-node'));
+        node.classList.add('selected-node');
+        const info = nodeDetails[node.dataset.node];
+        if (!info) return;
+        inspTag.textContent = info.tag;
+        inspTitle.textContent = info.title;
+        inspDesc.textContent = info.desc;
+        inspLabLink.textContent = info.lab;
+        inspPlayLink.textContent = info.play;
+      });
+    });
+
+    // 6. AWS & GCP Lens Switcher
     const lensRows = document.querySelectorAll('.provider-row');
     document.querySelectorAll('#cloudLensBar .filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -726,30 +1101,35 @@
       });
     });
 
+    // 7. Interactive Incident & FinOps Playbooks
     const playbooks = {
       '502': {
         badge: 'Scenario 01 • Latency & Gateway Errors',
         title: 'Isolating Edge vs. Application vs. MySQL Bottlenecks',
-        desc: 'Check load balancer/ingress 5xx metrics and health checks first → inspect container/PHP-FPM/Laravel error and slow logs → check MySQL active threads, locks, and slow queries before blindly scaling instances.',
-        chips: ['Nginx / ELB Logs', 'Laravel Logs', 'MySQL Processlist', 'Health Probes']
+        desc: 'Inspect ALB/Ingress 5xx target metrics and Grafana latency percentiles first → check PHP-FPM worker saturation and Laravel logs → inspect MySQL active threads, row locks, and slow query logs before blindly scaling nodes.',
+        chips: ['Grafana / CloudWatch', 'ALB Target Health', 'Laravel Logs', 'MySQL Processlist'],
+        link: '→ See Lab: mysql-backup-triage-toolkit'
       },
       drift: {
-        badge: 'Scenario 02 • Configuration & Release Drift',
-        title: 'Eliminating "Works on One Server" Drift',
-        desc: 'Replace ad-hoc SSH fixes with versioned Terraform + Ansible baselines and immutable Docker images built and verified in GitLab CI/CD.',
-        chips: ['Terraform', 'Ansible', 'Docker', 'GitLab CI/CD']
+        badge: 'Scenario 02 • GitOps & Configuration Drift',
+        title: 'Eliminating "Works on One Server" Drift with Argo CD & Ansible',
+        desc: 'Eliminate ad-hoc kubectl/SSH edits by enforcing Terraform state locks, idempotent Ansible host baselines, and Argo CD automated sync with self-heal enabled.',
+        chips: ['Argo CD Sync', 'Terraform', 'Ansible', 'Immutable Docker'],
+        link: '→ See Lab: k8s-workload-resilience-demo'
       },
       nat: {
         badge: 'Scenario 03 • Cloud FinOps & Egress',
-        title: 'Controlling NAT Gateway, Egress & Storage Spend',
-        desc: 'Keep traffic local where possible, avoid unnecessary NAT hops for internal/registry calls, and apply lifecycle/retention policies to object storage.',
-        chips: ['NAT / Egress', 'S3 / GCS Lifecycle', 'Right-Sizing', 'FinOps']
+        title: 'Cutting NAT Gateway & Cross-AZ Transfer Waste',
+        desc: 'Attach S3/GCS and ECR VPC endpoints so container image pulls and database backup uploads stay on private cloud backbones instead of traversing paid NAT Gateways.',
+        chips: ['VPC Endpoints', 'S3 / GCS Lifecycle', 'ECR Pulls', 'FinOps'],
+        link: '→ See Lab: aws-vpc-terraform-demo'
       },
       sql: {
         badge: 'Scenario 04 • Database Reliability',
         title: 'Catching Slow Queries, Locks & Connection Exhaustion',
-        desc: 'Inspect execution plans, add targeted indexes, tune connection pooling, and keep verified backups ready before peak traffic hits.',
-        chips: ['MySQL Indexes', 'Slow Query Log', 'Connection Pool', 'Verified Backups']
+        desc: 'Analyze EXPLAIN plans, add composite indexes, cap PHP-FPM/worker connection pools, and verify automated S3 backup restores before peak traffic events.',
+        chips: ['MySQL EXPLAIN', 'Composite Indexes', 'Connection Pool', 'Verified Backups'],
+        link: '→ See Lab: mysql-backup-triage-toolkit'
       }
     };
     const playDetail = document.getElementById('playbookDetail');
@@ -764,11 +1144,15 @@
             <h3>${p.title}</h3>
           </div>
           <p>${p.desc}</p>
-          <div class="chip-group">${p.chips.map(c => `<span>${c}</span>`).join('')}</div>
+          <div class="detail-bottom">
+            <div class="chip-group">${p.chips.map(c => `<span>${c}</span>`).join('')}</div>
+            <a href="#projects" class="inspect-link">${p.link}</a>
+          </div>
         `;
       });
     });
 
+    // 8. Project Filters & Lab Notes Drawer
     const cards = document.querySelectorAll('#projectsGrid .project-card');
     document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -799,14 +1183,14 @@
         desc: 'Re-running playbooks converges drifting Linux nodes back to a known SSH, firewall, sysctl, and systemd baseline without manual server edits.'
       },
       k8s: {
-        badge: 'k8s-workload-resilience-demo • Orchestration',
+        badge: 'k8s-workload-resilience-demo • Orchestration & Argo CD',
         title: 'Safe Rollouts Backed by Liveness & Readiness Probes',
-        desc: 'Prevents traffic from hitting unready pods during rollouts and restarts wedged containers automatically when health checks fail.'
+        desc: 'Prevents traffic from hitting unready pods during Argo CD/rolling updates and restarts wedged containers automatically when health checks fail.'
       },
       mysql: {
         badge: 'mysql-backup-triage-toolkit • Database Reliability',
         title: 'Verified Backups + Slow Query & Connection Triage',
-        desc: 'Pairs automated backup and retention scripts with slow-query and connection diagnostics so database issues are caught early.'
+        desc: 'Pairs automated S3 backup and retention scripts with slow-query and connection diagnostics so database bottlenecks are caught early.'
       }
     };
     const drawer = document.getElementById('labDrawer');
@@ -826,6 +1210,7 @@
     });
     document.getElementById('closeDrawer').addEventListener('click', () => drawer.classList.remove('open'));
 
+    // 9. Copy Email & Command Palette
     async function copyEmail(btnEl) {
       const email = 'ppsudipta@gmail.com';
       try {
