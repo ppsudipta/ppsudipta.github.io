@@ -1759,3 +1759,76 @@ footer {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Small-screen responsive refinements */
+@media (max-width: 600px) {
+  html { scroll-padding-top: 76px; }
+  .container { padding-left: 16px; padding-right: 16px; }
+  .nav-inner { height: 62px; }
+  .brand { gap: 5px; font-size: clamp(0.78rem, 3.5vw, 0.98rem); min-width: 0; }
+  .brand-accent { overflow-wrap: anywhere; }
+  .menu-toggle { flex: 0 0 auto; min-width: 44px; min-height: 44px; }
+  .nav-links { top: 62px; max-height: calc(100dvh - 62px); overflow-y: auto; gap: 12px; padding: 16px; }
+  .nav-links a, .nav-links button { min-height: 40px; display: inline-flex; align-items: center; }
+  .hero { padding: 42px 0 36px; }
+  .hero-grid { gap: 26px; }
+  .hero h1 { font-size: clamp(2rem, 9vw, 2.5rem); line-height: 1.12; overflow-wrap: anywhere; }
+  .status-pill { max-width: 100%; white-space: normal; align-items: flex-start; font-size: 0.68rem; }
+  .hero-role { font-size: 1rem; }
+  .hero-summary { font-size: 0.94rem; }
+  .hero-actions { display: grid; grid-template-columns: 1fr; }
+  .hero-actions .btn { width: 100%; justify-content: center; min-height: 44px; text-align: center; }
+  .metrics-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 24px; padding-top: 18px; }
+  .metric { min-width: 0; }
+  .metric-val { font-size: clamp(0.88rem, 4vw, 1.05rem); overflow-wrap: anywhere; }
+  .metric-label { font-size: 0.7rem; }
+  .hero-card { padding: 20px 14px; }
+  .terminal-snippet { padding: 10px; font-size: 0.68rem; }
+  .terminal-title { font-size: 0.62rem; }
+  .term-tab { min-height: 34px; }
+  .section { padding: 48px 0; }
+  .section-head { margin-bottom: 22px; }
+  .section-head h2 { font-size: clamp(1.45rem, 6vw, 1.8rem); line-height: 1.2; }
+  .section-tag { font-size: 0.68rem; }
+  .section-desc { font-size: 0.88rem; }
+  .glass-card { padding: 18px; }
+  .arch-wrapper { padding: 12px; }
+  .arch-status-bar { align-items: flex-start; font-size: 0.68rem; }
+  .live-indicator { align-items: flex-start; flex-wrap: wrap; }
+  .filter-bar { width: 100%; }
+  .filter-btn { min-height: 40px; }
+  .visual-gallery-grid, .cloud-grid, .projects-grid, .two-col, .bp-details-grid { grid-template-columns: minmax(0, 1fr); }
+  .visual-card { padding: 14px; }
+  .k8s-live-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gitops-live-stages { flex-wrap: wrap; }
+  .g-stage { min-width: 72px; }
+  .db-sync-visual { flex-wrap: wrap; }
+  .db-node { min-width: 0; }
+  .iac-bar-row span { width: min(38%, 125px); overflow-wrap: anywhere; }
+  .timeline-card { padding: 18px; }
+  .cta-banner { padding: 32px 18px; }
+  .cta-banner h2 { font-size: 1.55rem; }
+  .footer-inner { align-items: flex-start; flex-direction: column; }
+  .cmdk-backdrop { padding-top: 8vh; }
+  .cmdk-list button { gap: 10px; }
+  .cmdk-list button code { display: none; }
+}
+
+/* Keep long technical labels and grid children from forcing page overflow. */
+.hero-grid > *, .section .container > *, .glass-card, .project-card,
+.visual-card, .timeline-card, .bp-pane, .bp-details-grid > * {
+  min-width: 0;
+}
+
+img, canvas, video { max-width: 100%; }
+
+@media (max-width: 380px) {
+  .container { padding-left: 12px; padding-right: 12px; }
+  .metrics-bar { grid-template-columns: 1fr 1fr; gap: 9px; }
+  .metric-val { font-size: 0.84rem; }
+  .hero h1 { font-size: 1.9rem; }
+  .terminal-tabs { gap: 4px; }
+  .term-tab { font-size: 0.61rem; padding: 3px 5px; }
+  .glass-card { padding: 14px; }
+}
