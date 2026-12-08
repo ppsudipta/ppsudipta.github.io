@@ -19,7 +19,7 @@
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
-  <!-- Subtle Live Matrix Stream Canvas -->
+  <!-- Live Matrix Code Stream Background -->
   <canvas id="matrixCanvas" aria-hidden="true"></canvas>
   <div class="bg-grid"></div>
   <div class="bg-glow"></div>
@@ -29,14 +29,15 @@
     <div class="cmdk-modal" role="dialog" aria-label="Quick Navigation">
       <div class="cmdk-input-wrap">
         <span class="cmdk-prefix">>_</span>
-        <input type="text" id="cmdkInput" placeholder="Jump to live architecture, cloud matrix, labs, or action... (Esc)" autocomplete="off" />
+        <input type="text" id="cmdkInput" placeholder="Jump to live architecture, live visuals, labs, or action... (Esc)" autocomplete="off" />
       </div>
       <ul class="cmdk-list" id="cmdkList">
-        <li><button type="button" data-jump="#architecture"><span>01 / Live AWS & GitOps Architecture Flow</span><code>#architecture</code></button></li>
-        <li><button type="button" data-jump="#cloud-matrix"><span>02 / AWS & GCP Service Equivalents</span><code>#cloud-matrix</code></button></li>
-        <li><button type="button" data-jump="#playbooks"><span>03 / Incident & FinOps Triage Playbooks</span><code>#playbooks</code></button></li>
-        <li><button type="button" data-jump="#stack"><span>04 / DevOps, Argo CD, Monitoring & App Stack</span><code>#stack</code></button></li>
-        <li><button type="button" data-jump="#projects"><span>05 / DevOps Labs & Production Work</span><code>#projects</code></button></li>
+        <li><button type="button" data-jump="#architecture"><span>01 / Live AWS & GitOps Packet Flow</span><code>#architecture</code></button></li>
+        <li><button type="button" data-jump="#visual-gallery"><span>02 / Live DevOps Telemetry & Blueprints (6 Live Visuals)</span><code>#visual-gallery</code></button></li>
+        <li><button type="button" data-jump="#cloud-matrix"><span>03 / AWS & GCP Service Equivalents</span><code>#cloud-matrix</code></button></li>
+        <li><button type="button" data-jump="#playbooks"><span>04 / Incident & FinOps Triage Playbooks</span><code>#playbooks</code></button></li>
+        <li><button type="button" data-jump="#stack"><span>05 / DevOps, Argo CD, Monitoring & App Stack</span><code>#stack</code></button></li>
+        <li><button type="button" data-jump="#projects"><span>06 / DevOps Labs & Production Work</span><code>#projects</code></button></li>
         <li><button type="button" data-action="copy-email"><span>Copy Email (ppsudipta@gmail.com)</span><code>clipboard</code></button></li>
         <li><button type="button" data-ext="https://github.com/ppsudipta"><span>Open GitHub (@ppsudipta)</span><code>↗</code></button></li>
       </ul>
@@ -52,10 +53,10 @@
       </a>
       <nav class="nav-links" id="navLinks">
         <a href="#architecture">Live Topology</a>
+        <a href="#visual-gallery">Live Visuals</a>
         <a href="#cloud-matrix">AWS & GCP</a>
         <a href="#playbooks">Playbooks</a>
         <a href="#stack">Stack</a>
-        <a href="#experience">Experience</a>
         <a href="#projects">Labs</a>
         <button type="button" class="cmdk-trigger" id="cmdkOpen" title="Command Palette">⌘K</button>
         <a href="#contact" class="nav-cta">Connect</a>
@@ -95,7 +96,7 @@
 
           <div class="hero-actions">
             <a href="#architecture" class="btn btn-primary">Inspect Live Architecture</a>
-            <a href="#projects" class="btn btn-outline">Explore DevOps Labs</a>
+            <a href="#visual-gallery" class="btn btn-outline">Live DevOps Visuals</a>
             <a href="https://www.linkedin.com/in/ppsudipta/" target="_blank" rel="noopener" class="btn btn-outline">LinkedIn ↗</a>
             <a href="https://github.com/ppsudipta" target="_blank" rel="noopener" class="btn btn-outline">GitHub ↗</a>
           </div>
@@ -179,7 +180,6 @@
             <span class="arch-hint">Click any node box to inspect</span>
           </div>
 
-          <!-- Interactive Animated SVG Architecture Diagram -->
           <div class="svg-scroll-container">
             <svg id="archSvg" viewBox="0 0 1040 420" class="arch-svg" role="img" aria-label="Interactive AWS Multi-Tier Network, GitOps CI/CD, and Observability Architecture">
               <defs>
@@ -219,26 +219,22 @@
               <rect x="255" y="318" width="765" height="84" rx="12" fill="rgba(15, 23, 42, 0.65)" stroke="rgba(167, 139, 250, 0.3)" />
               <text x="272" y="338" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">OBSERVABILITY, TELEMETRY & ZERO-TRUST SECURITY MESH</text>
 
-              <!-- CONNECTION PATHS (Animated Matrix Data Streams) -->
-              <!-- Traffic Flow Paths -->
+              <!-- CONNECTION PATHS -->
               <g class="flow-group" data-group="traffic">
                 <path d="M 195 112 L 290 112" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
                 <path d="M 465 112 L 525 112" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
                 <path d="M 740 112 L 798 112" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
                 <path d="M 632 152 L 632 192" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
                 <path d="M 740 228 L 798 228" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
-                <!-- Egress via NAT -->
                 <path d="M 525 228 L 465 228" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
               </g>
 
-              <!-- GitOps CI/CD Flow Paths -->
               <g class="flow-group" data-group="gitops">
                 <path d="M 115 152 L 115 192" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
                 <path d="M 115 268 L 115 318" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
                 <path d="M 215 358 L 575 358 L 575 268" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
               </g>
 
-              <!-- Monitoring Scrape Paths -->
               <g class="flow-group" data-group="monitoring">
                 <path d="M 632 268 L 632 345" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
                 <path d="M 890 268 L 890 345" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
@@ -247,7 +243,6 @@
               </g>
 
               <!-- NODES -->
-              <!-- Left Column: Edge & GitOps Pipeline -->
               <g class="arch-node" data-node="edge">
                 <rect x="20" y="76" width="175" height="74" rx="10" class="node-box" />
                 <text x="34" y="100" class="node-tag">EDGE & DNS</text>
@@ -269,7 +264,6 @@
                 <text x="34" y="380" class="node-sub">Auto-Sync · Drift Self-Heal</text>
               </g>
 
-              <!-- Public Subnet Nodes -->
               <g class="arch-node" data-node="alb">
                 <rect x="290" y="84" width="175" height="66" rx="9" class="node-box" />
                 <text x="303" y="105" class="node-tag">INGRESS</text>
@@ -284,7 +278,6 @@
                 <text x="303" y="250" class="node-sub">Controlled Outbound · Zero SSH</text>
               </g>
 
-              <!-- Private App Tier Nodes -->
               <g class="arch-node" data-node="eks">
                 <rect x="525" y="84" width="215" height="68" rx="9" class="node-box" />
                 <text x="538" y="105" class="node-tag">ORCHESTRATION</text>
@@ -299,7 +292,6 @@
                 <text x="538" y="250" class="node-sub">PHP-FPM · Nginx · Queue Workers</text>
               </g>
 
-              <!-- Isolated Data Tier Nodes -->
               <g class="arch-node" data-node="rds">
                 <rect x="798" y="84" width="190" height="68" rx="9" class="node-box" />
                 <text x="811" y="105" class="node-tag">RELATIONAL DB</text>
@@ -314,7 +306,6 @@
                 <text x="811" y="250" class="node-sub">KMS Encrypted · VPC Endpoints</text>
               </g>
 
-              <!-- Observability & Security Bottom Nodes -->
               <g class="arch-node" data-node="prometheus">
                 <rect x="275" y="346" width="205" height="46" rx="8" class="node-box" />
                 <text x="288" y="366" class="node-title" font-size="12">Prometheus + Node Exporter</text>
@@ -351,12 +342,252 @@
       </div>
     </section>
 
-    <!-- 02 / Interactive AWS <-> GCP Architecture Translator -->
-    <section id="cloud-matrix" class="section section-alt reveal">
+    <!-- 02 / LIVE DEVOPS VISUALS & SYSTEM BLUEPRINT GALLERY (6 LIVE VISUALS) -->
+    <section id="visual-gallery" class="section section-alt reveal">
       <div class="container">
         <div class="section-head section-head-flex">
           <div>
-            <span class="section-tag">02 / MULTI-CLOUD FLUENCY</span>
+            <span class="section-tag">02 / LIVE VISUALS & BLUEPRINTS</span>
+            <h2>Live Cluster Telemetry & Architecture Blueprints</h2>
+            <p class="section-desc">Real-time animated infrastructure visuals, live cluster simulations, and zoomable high-level cloud architecture diagrams.</p>
+          </div>
+          <div class="live-pill-badge">
+            <span class="pulse"></span> REAL-TIME RENDER • 60 FPS
+          </div>
+        </div>
+
+        <div class="visual-gallery-grid">
+          <!-- Card 1: Featured High-Res AWS Architecture Blueprint (Included in ZIP as aws-architecture.png) -->
+          <article class="glass-card visual-card featured-visual" data-lightbox="aws-architecture.png" data-caption="AWS Multi-Tier Network & DevOps Pipeline Architecture — S. Patra DevOps Labs">
+            <div class="visual-frame blueprint-frame">
+              <img src="aws-architecture.png"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                   alt="AWS Multi-Tier Network & DevOps Pipeline Architecture"
+                   class="visual-img" />
+              <div class="blueprint-fallback" style="display:none;">
+                <span class="badge-pill">SYSTEM DESIGN BLUEPRINT</span>
+                <h4>AWS Multi-Tier VPC & CI/CD Topology</h4>
+                <p>Ensure <code>aws-architecture.png</code> is in your repo root next to <code>index.html</code>.</p>
+              </div>
+              <div class="visual-overlay">
+                <span class="zoom-badge">🔍 Click to Inspect Full High-Res Blueprint</span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">High-Level Architecture Blueprint</span>
+                <h3>AWS Multi-Tier VPC & DevOps Pipeline</h3>
+              </div>
+              <p>End-to-end topology showing GitLab CI/Docker builds, Terraform/Ansible IaC, Route 53 + WAF + ALB ingress, Multi-AZ EKS/Laravel private tiers, and Prometheus/Grafana observability.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Live Animated Kubernetes Pod & Node Grid -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-kubernetes-plain"></i> eks-prod-ap-south-1</span>
+                <span class="hud-green">● 12/12 PODS HEALTHY</span>
+              </div>
+              <div class="k8s-live-grid" id="k8sLiveGrid"></div>
+              <div class="hud-bottom">
+                <span>Argo CD: <strong>Synced</strong></span>
+                <span>HPA: <strong>Active (38% CPU)</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Live Cluster Snapshot</span>
+                <h3>Kubernetes Self-Healing & Pod Heartbeat</h3>
+              </div>
+              <p>Real-time pod health matrix showing rolling readiness checks, Argo CD drift reconciliation, and auto-scaling across availability zones.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Live Animated Grafana / Prometheus Telemetry Waveform -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-grafana-plain"></i> grafana-slo-monitor</span>
+                <span class="hud-cyan" id="liveLatencyReadout">p95: 38ms</span>
+              </div>
+              <canvas id="telemetryCanvas" width="460" height="145"></canvas>
+              <div class="hud-bottom">
+                <span>Prometheus Scrape: <strong>15s</strong></span>
+                <span>5xx Rate: <strong>0.00%</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Live Observability Stream</span>
+                <h3>Prometheus & Grafana Latency Telemetry</h3>
+              </div>
+              <p>Continuous metric stream tracking ALB ingress throughput, PHP-FPM worker latency, and MySQL query response times.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Live GitOps Matrix Pipeline Stream -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-argocd-plain"></i> gitops-sync-daemon</span>
+                <span class="hud-green">REV: a84f21c</span>
+              </div>
+              <div class="gitops-live-stages">
+                <div class="g-stage active">
+                  <i class="devicon-gitlab-plain"></i>
+                  <span>GitLab CI</span>
+                  <small>Test & Build</small>
+                </div>
+                <div class="g-beam"><span></span></div>
+                <div class="g-stage active">
+                  <i class="devicon-docker-plain"></i>
+                  <span>ECR Scan</span>
+                  <small>0 CVEs</small>
+                </div>
+                <div class="g-beam"><span></span></div>
+                <div class="g-stage active">
+                  <i class="devicon-argocd-plain"></i>
+                  <span>Argo CD</span>
+                  <small>Synced</small>
+                </div>
+                <div class="g-beam"><span></span></div>
+                <div class="g-stage active">
+                  <i class="devicon-kubernetes-plain"></i>
+                  <span>EKS Rollout</span>
+                  <small>Zero-Downtime</small>
+                </div>
+              </div>
+              <div class="hud-bottom">
+                <span>Terraform State: <strong>Locked (S3)</strong></span>
+                <span>Drift: <strong>0 Detected</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Live CI/CD Pipeline</span>
+                <h3>Declarative GitOps Delivery Stream</h3>
+              </div>
+              <p>Automated artifact promotion from Git commit to vulnerability-scanned Docker image and Argo CD cluster convergence.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Live VPC Packet Router & Firewall Matrix -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-amazonwebservices-plain-wordmark"></i> vpc-flow-logs-live</span>
+                <span class="hud-green" id="livePpsReadout">1,420 req/s</span>
+              </div>
+              <div class="vpc-packet-matrix" id="vpcPacketMatrix">
+                <div class="pkt-row"><span class="pkt-allow">ALLOW</span><code>443/TCP  0.0.0.0/0 → ALB-AZ1 (10.0.1.14)</code><span class="pkt-ms">2ms</span></div>
+                <div class="pkt-row"><span class="pkt-allow">ALLOW</span><code>9000/TCP ALB-SG → EKS-Pod (10.0.10.42)</code><span class="pkt-ms">4ms</span></div>
+                <div class="pkt-row"><span class="pkt-allow">ALLOW</span><code>3306/TCP EKS-SG → RDS-Priv (10.0.20.8)</code><span class="pkt-ms">1ms</span></div>
+                <div class="pkt-row"><span class="pkt-deny">BLOCK</span><code>22/TCP   185.220.x.x → Bastion-SG (DROP)</code><span class="pkt-ms">WAF</span></div>
+              </div>
+              <div class="hud-bottom">
+                <span>Security Groups: <strong>Stateful</strong></span>
+                <span>NACLs: <strong>Enforced</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Live Network Telemetry</span>
+                <h3>AWS VPC Flow Logs & Security Group Stream</h3>
+              </div>
+              <p>Live packet inspection showing least-privilege tier isolation from public ALB ingress down to private RDS port 3306 while dropping unauthorized probes.</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Live Multi-AZ RDS MySQL & Redis Replication Pulse -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-mysql-plain"></i> rds-mysql-multi-az</span>
+                <span class="hud-cyan" id="liveReplicaLag">Replica Lag: 0.4ms</span>
+              </div>
+              <div class="db-sync-visual">
+                <div class="db-node primary-db">
+                  <i class="devicon-mysql-plain"></i>
+                  <strong>RDS Primary (AZ-A)</strong>
+                  <span>Writes + InnoDB Pool</span>
+                </div>
+                <div class="db-sync-pipe">
+                  <div class="sync-pulse-dot"></div>
+                  <small>Sync Replication</small>
+                </div>
+                <div class="db-node replica-db">
+                  <i class="devicon-redis-plain"></i>
+                  <strong>Read Replica + Redis</strong>
+                  <span>SELECT + Queue Cache</span>
+                </div>
+              </div>
+              <div class="hud-bottom">
+                <span>S3 Snapshot: <strong>Verified (02:00 UTC)</strong></span>
+                <span>Connections: <strong>48 / 250</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Live Data Tier Sync</span>
+                <h3>Multi-AZ MySQL Replication & Redis Cache</h3>
+              </div>
+              <p>Synchronous standby failover paired with read-replica query offloading, Redis queue workers, and encrypted S3 backup verification.</p>
+            </div>
+          </article>
+
+          <!-- Card 7: Live Terraform & Ansible Drift-Free Convergence Loop -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-terraform-plain"></i> iac-reconcile-loop</span>
+                <span class="hud-green">DRIFT: 0 RESOURCES</span>
+              </div>
+              <div class="iac-live-bars">
+                <div class="iac-bar-row">
+                  <span>Terraform VPC/EKS</span>
+                  <div class="iac-track"><div class="iac-fill" style="width: 100%"></div></div>
+                  <code>100%</code>
+                </div>
+                <div class="iac-bar-row">
+                  <span>Ansible CIS Hardening</span>
+                  <div class="iac-track"><div class="iac-fill" style="width: 100%"></div></div>
+                  <code>100%</code>
+                </div>
+                <div class="iac-bar-row">
+                  <span>K8s Readiness Probes</span>
+                  <div class="iac-track"><div class="iac-fill" style="width: 100%"></div></div>
+                  <code>12/12</code>
+                </div>
+                <div class="iac-bar-row">
+                  <span>Prometheus Targets</span>
+                  <div class="iac-track"><div class="iac-fill" style="width: 100%"></div></div>
+                  <code>UP</code>
+                </div>
+              </div>
+              <div class="hud-bottom">
+                <span>State Backend: <strong>S3 + DynamoDB Lock</strong></span>
+                <span>Idempotent: <strong>Verified</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Live IaC Convergence</span>
+                <h3>Terraform + Ansible Infrastructure State</h3>
+              </div>
+              <p>Continuous state verification ensuring cloud networking, Linux sysctl/SSH hardening, and Kubernetes manifests remain identical across environments.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / Interactive AWS <-> GCP Architecture Translator -->
+    <section id="cloud-matrix" class="section reveal">
+      <div class="container">
+        <div class="section-head section-head-flex">
+          <div>
+            <span class="section-tag">03 / MULTI-CLOUD FLUENCY</span>
             <h2>AWS & GCP Service Equivalents</h2>
             <p class="section-desc">Toggle a cloud lens to compare AWS and GCP primitives across networking, Kubernetes, storage, and IAM.</p>
           </div>
@@ -411,11 +642,11 @@
       </div>
     </section>
 
-    <!-- 03 / Interactive Incident & FinOps Playbook Simulator -->
-    <section id="playbooks" class="section reveal">
+    <!-- 04 / Interactive Incident & FinOps Playbook Simulator -->
+    <section id="playbooks" class="section section-alt reveal">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">03 / FIELD PLAYBOOKS</span>
+          <span class="section-tag">04 / FIELD PLAYBOOKS</span>
           <h2>How I Triage Incidents, GitOps Drift & Cloud Waste</h2>
           <p class="section-desc">Select a production scenario to view my diagnostic sequence, preventive controls, and linked lab repo.</p>
         </div>
@@ -462,11 +693,11 @@
       </div>
     </section>
 
-    <!-- 04 / Technical Stack with Official Devicons -->
-    <section id="stack" class="section section-alt reveal">
+    <!-- 05 / Technical Stack with Official Devicons -->
+    <section id="stack" class="section reveal">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">04 / CAPABILITIES</span>
+          <span class="section-tag">05 / CAPABILITIES</span>
           <h2>Connected DevOps, Observability & App Stack</h2>
         </div>
         <div class="bento-grid">
@@ -528,11 +759,11 @@
       </div>
     </section>
 
-    <!-- 05 / Experience -->
-    <section id="experience" class="section reveal">
+    <!-- 06 / Experience -->
+    <section id="experience" class="section section-alt reveal">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">05 / EXPERIENCE</span>
+          <span class="section-tag">06 / EXPERIENCE</span>
           <h2>Career Timeline</h2>
         </div>
         <div class="timeline">
@@ -596,12 +827,12 @@
       </div>
     </section>
 
-    <!-- 06 / Projects & DevOps Labs -->
-    <section id="projects" class="section section-alt reveal">
+    <!-- 07 / Projects & DevOps Labs -->
+    <section id="projects" class="section reveal">
       <div class="container">
         <div class="section-head section-head-flex">
           <div>
-            <span class="section-tag">06 / REPOSITORIES & SYSTEMS</span>
+            <span class="section-tag">07 / REPOSITORIES & SYSTEMS</span>
             <h2>DevOps Labs & Production Work</h2>
           </div>
           <div class="filter-bar" id="filterBar">
@@ -745,12 +976,12 @@
       </div>
     </section>
 
-    <!-- 07 / Education & Publications -->
-    <section id="education" class="section reveal">
+    <!-- 08 / Education & Publications -->
+    <section id="education" class="section section-alt reveal">
       <div class="container two-col">
         <div>
           <div class="section-head">
-            <span class="section-tag">07 / CREDENTIALS</span>
+            <span class="section-tag">08 / CREDENTIALS</span>
             <h2>Education & Cloud Training</h2>
           </div>
           <div class="stack-list">
@@ -771,7 +1002,7 @@
 
         <div>
           <div class="section-head">
-            <span class="section-tag">08 / RESEARCH</span>
+            <span class="section-tag">09 / RESEARCH</span>
             <h2>Publications</h2>
           </div>
           <div class="stack-list">
@@ -793,10 +1024,10 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section section-alt reveal">
+    <section id="contact" class="section reveal">
       <div class="container">
         <div class="cta-banner">
-          <span class="section-tag">09 / CONNECT</span>
+          <span class="section-tag">10 / CONNECT</span>
           <h2>Let's Build Resilient, Observable Cloud Systems</h2>
           <p>Open to DevOps Engineer, Cloud Engineer (AWS / GCP), and Forward Deployed / Full-Stack-Aware Infrastructure roles.</p>
           <div class="hero-actions center">
@@ -811,6 +1042,17 @@
       </div>
     </section>
   </main>
+
+  <!-- Fullscreen Blueprint Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" aria-hidden="true">
+    <div class="lightbox-modal">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">Architecture Blueprint</span>
+        <button type="button" class="close-drawer" id="closeLightbox">✕ Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Expanded Architecture Blueprint" />
+    </div>
+  </div>
 
   <footer>
     <div class="container footer-inner">
@@ -1081,7 +1323,107 @@
       });
     });
 
-    // 6. AWS & GCP Lens Switcher
+    // 6. Live Kubernetes Pod Heartbeat Grid
+    const k8sGrid = document.getElementById('k8sLiveGrid');
+    const podNames = [
+      'api-7d9f', 'api-8b2c', 'api-4e1a', 'api-9c3d',
+      'vue-5a1f', 'vue-6d8e', 'wrk-2b4a', 'wrk-3f7c',
+      'ing-1a9d', 'ing-4c2e', 'prom-01', 'argo-01'
+    ];
+    if (k8sGrid) {
+      k8sGrid.innerHTML = podNames
+        .map(name => `<div class="k8s-pod"><span>${name}</span><span class="pod-dot"></span></div>`)
+        .join('');
+      const podEls = Array.from(k8sGrid.querySelectorAll('.k8s-pod'));
+      setInterval(() => {
+        podEls.forEach(p => p.classList.remove('pod-pulse'));
+        for (let i = 0; i < 3; i++) {
+          const rand = podEls[Math.floor(Math.random() * podEls.length)];
+          if (rand) rand.classList.add('pod-pulse');
+        }
+      }, 950);
+    }
+
+    // 7. Live Grafana / Prometheus Telemetry Waveform + Live Readouts
+    const teleCanvas = document.getElementById('telemetryCanvas');
+    const latencyReadout = document.getElementById('liveLatencyReadout');
+    const ppsReadout = document.getElementById('livePpsReadout');
+    const replicaLagEl = document.getElementById('liveReplicaLag');
+    if (teleCanvas) {
+      const tCtx = teleCanvas.getContext('2d');
+      let points = Array.from({ length: 42 }, () => 36 + Math.random() * 14);
+
+      function renderTelemetry() {
+        const w = teleCanvas.width;
+        const h = teleCanvas.height;
+        tCtx.clearRect(0, 0, w, h);
+
+        tCtx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+        tCtx.lineWidth = 1;
+        for (let y = 25; y < h; y += 35) {
+          tCtx.beginPath();
+          tCtx.moveTo(0, y);
+          tCtx.lineTo(w, y);
+          tCtx.stroke();
+        }
+
+        const nextVal = Math.max(24, Math.min(68, points[points.length - 1] + (Math.random() - 0.48) * 9));
+        points.push(nextVal);
+        points.shift();
+        if (latencyReadout) latencyReadout.textContent = `p95: ${Math.round(nextVal)}ms`;
+        if (ppsReadout) ppsReadout.textContent = `${1340 + Math.floor(Math.random() * 180)} req/s`;
+        if (replicaLagEl) replicaLagEl.textContent = `Replica Lag: ${(0.2 + Math.random() * 0.5).toFixed(1)}ms`;
+
+        const stepX = w / (points.length - 1);
+        tCtx.beginPath();
+        points.forEach((val, idx) => {
+          const x = idx * stepX;
+          const y = h - (val / 85) * h;
+          if (idx === 0) tCtx.moveTo(x, y);
+          else tCtx.lineTo(x, y);
+        });
+        tCtx.strokeStyle = '#38bdf8';
+        tCtx.lineWidth = 2.2;
+        tCtx.stroke();
+
+        tCtx.lineTo(w, h);
+        tCtx.lineTo(0, h);
+        tCtx.closePath();
+        const grad = tCtx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+        tCtx.fillStyle = grad;
+        tCtx.fill();
+      }
+      renderTelemetry();
+      setInterval(renderTelemetry, 900);
+    }
+
+    // 8. Fullscreen Lightbox for Architecture Blueprint
+    const lbBackdrop = document.getElementById('lightboxBackdrop');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('[data-lightbox]').forEach(card => {
+      card.addEventListener('click', () => {
+        const src = card.getAttribute('data-lightbox');
+        lbImg.src = src;
+        lbCaption.textContent = card.getAttribute('data-caption') || 'Architecture Blueprint';
+        lbBackdrop.classList.add('open');
+        lbBackdrop.setAttribute('aria-hidden', 'false');
+      });
+    });
+    document.getElementById('closeLightbox')?.addEventListener('click', () => {
+      lbBackdrop.classList.remove('open');
+      lbBackdrop.setAttribute('aria-hidden', 'true');
+    });
+    lbBackdrop?.addEventListener('click', (e) => {
+      if (e.target === lbBackdrop) {
+        lbBackdrop.classList.remove('open');
+        lbBackdrop.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // 9. AWS & GCP Lens Switcher
     const lensRows = document.querySelectorAll('.provider-row');
     document.querySelectorAll('#cloudLensBar .filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1101,7 +1443,7 @@
       });
     });
 
-    // 7. Interactive Incident & FinOps Playbooks
+    // 10. Interactive Incident & FinOps Playbooks
     const playbooks = {
       '502': {
         badge: 'Scenario 01 • Latency & Gateway Errors',
@@ -1152,7 +1494,7 @@
       });
     });
 
-    // 8. Project Filters & Lab Notes Drawer
+    // 11. Project Filters & Lab Notes Drawer
     const cards = document.querySelectorAll('#projectsGrid .project-card');
     document.querySelectorAll('#filterBar .filter-btn').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1210,7 +1552,7 @@
     });
     document.getElementById('closeDrawer').addEventListener('click', () => drawer.classList.remove('open'));
 
-    // 9. Copy Email & Command Palette
+    // 12. Copy Email & Command Palette
     async function copyEmail(btnEl) {
       const email = 'ppsudipta@gmail.com';
       try {
