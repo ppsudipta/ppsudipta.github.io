@@ -1,0 +1,10 @@
+---
+- name: Harden Private EC2 App Tier & Configure Nginx
+  hosts: tag_Role_app_tier
+  become: true
+  tasks:
+    - name: Install Nginx and CloudWatch Agent
+      apt:
+        name: [nginx, amazon-cloudwatch-agent]
+        state: present
+        update_cache: yes

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .k8s-box { fill: #161b22; stroke: #388bfd; stroke-width: 2; stroke-dasharray: 6 4; }
+      .node-ci { fill: #1f242c; stroke: #39c5cf; stroke-width: 1.5; rx: 8; }
+      .node-k8s { fill: #1f242c; stroke: #58a6ff; stroke-width: 1.5; rx: 8; }
+      .node-data { fill: #1f242c; stroke: #3fb950; stroke-width: 1.5; rx: 8; }
+      .title { fill: #f0f6fc; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; }
+      .sub { fill: #8b949e; font-family: monospace; font-size: 10px; }
+      .zone-lbl { fill: #58a6ff; font-family: monospace; font-size: 11px; font-weight: bold; }
+      .flow-ci { fill: none; stroke: #39c5cf; stroke-width: 2.5; stroke-dasharray: 8 6; animation: dash 1.1s linear infinite; }
+      .flow-live { fill: none; stroke: #3fb950; stroke-width: 2.5; stroke-dasharray: 8 6; animation: dash 0.9s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -28; } }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="380" rx="12"/>
+  <rect class="k8s-box" x="260" y="25" width="635" height="330" rx="12"/>
+  <text class="zone-lbl" x="278" y="48">Kubernetes Cluster — cal2-app Namespace (Helm v3 Managed)</text>
+  <rect class="node-ci" x="25" y="55" width="185" height="65"/>
+  <text class="title" x="40" y="82">GitLab CI/CD</text>
+  <text class="sub" x="40" y="100">PHPUnit + Multi-Stage Build</text>
+  <rect class="node-ci" x="25" y="155" width="185" height="65"/>
+  <text class="title" x="40" y="182">Amazon ECR</text>
+  <text class="sub" x="40" y="200">us-east-1 / cal2-app:v1.4</text>
+  <rect class="node-ci" x="25" y="255" width="185" height="65"/>
+  <text class="title" x="40" y="282">Helm Chart Release</text>
+  <text class="sub" x="40" y="300">Zero-Downtime RollingSync</text>
+  <rect class="node-k8s" x="290" y="155" width="165" height="75"/>
+  <text class="title" x="305" y="185">Nginx Ingress</text>
+  <text class="sub" x="305" y="205">TLS + ClusterIP Service</text>
+  <rect class="node-k8s" x="505" y="75" width="175" height="65"/>
+  <text class="title" x="520" y="102">Laravel Pod #1</text>
+  <text class="sub" x="520" y="120">PHP-FPM + Nginx [Ready]</text>
+  <rect class="node-k8s" x="505" y="160" width="175" height="65"/>
+  <text class="title" x="520" y="187">Laravel Pod #2</text>
+  <text class="sub" x="520" y="205">PHP-FPM + Nginx [Ready]</text>
+  <rect class="node-k8s" x="505" y="245" width="175" height="65"/>
+  <text class="title" x="520" y="272">Queue Worker Pod</text>
+  <text class="sub" x="520" y="290">Laravel Horizon Jobs</text>
+  <rect class="node-data" x="725" y="100" width="150" height="75"/>
+  <text class="title" x="740" y="130">MySQL StatefulSet</text>
+  <text class="sub" x="740" y="150">EBS PersistentVolume</text>
+  <rect class="node-data" x="725" y="215" width="150" height="75"/>
+  <text class="title" x="740" y="245">Redis Cache Pod</text>
+  <text class="sub" x="740" y="265">Sessions &amp; Queues</text>
+  <path class="flow-ci" d="M 117 120 L 117 155"/>
+  <path class="flow-ci" d="M 117 220 L 117 255"/>
+  <path class="flow-ci" d="M 210 287 L 480 287 L 480 107 L 505 107"/>
+  <path class="flow-live" d="M 455 192 L 505 192"/>
+  <path class="flow-live" d="M 455 180 L 480 180 L 480 115 L 505 115"/>
+  <path class="flow-live" d="M 680 107 L 702 107 L 702 137 L 725 137"/>
+  <path class="flow-live" d="M 680 192 L 702 192 L 702 252 L 725 252"/>
+  <path class="flow-live" d="M 680 277 L 725 265"/>
+</svg>

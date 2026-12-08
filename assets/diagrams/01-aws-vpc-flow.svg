@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .vpc-box { fill: #161b22; stroke: #30363d; stroke-width: 2; stroke-dasharray: 6 4; }
+      .node { fill: #1f242c; stroke: #58a6ff; stroke-width: 1.5; rx: 8; }
+      .node-iac { fill: #1f242c; stroke: #a371f7; stroke-width: 1.5; rx: 8; }
+      .node-db { fill: #1f242c; stroke: #3fb950; stroke-width: 1.5; rx: 8; }
+      .title { fill: #f0f6fc; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; }
+      .sub { fill: #8b949e; font-family: monospace; font-size: 10px; }
+      .zone-lbl { fill: #8b949e; font-family: monospace; font-size: 11px; font-weight: bold; }
+      .flow-iac { fill: none; stroke: #a371f7; stroke-width: 2.5; stroke-dasharray: 8 6; animation: dash 1.2s linear infinite; }
+      .flow-traffic { fill: none; stroke: #3fb950; stroke-width: 2.5; stroke-dasharray: 8 6; animation: dash 1s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -28; } }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="380" rx="12"/>
+  <rect class="vpc-box" x="250" y="25" width="645" height="330" rx="12"/>
+  <text class="zone-lbl" x="268" y="48">AWS VPC (192.168.0.0/18) — Multi-AZ Architecture</text>
+  <rect class="node-iac" x="25" y="55" width="175" height="65"/>
+  <text class="title" x="40" y="82">Terraform CLI</text>
+  <text class="sub" x="40" y="100">S3 State + DynamoDB</text>
+  <rect class="node-iac" x="25" y="155" width="175" height="65"/>
+  <text class="title" x="40" y="182">Ansible Playbooks</text>
+  <text class="sub" x="40" y="200">SSM Dynamic Inventory</text>
+  <rect class="node" x="25" y="265" width="175" height="65"/>
+  <text class="title" x="40" y="292">HTTPS Client Traffic</text>
+  <text class="sub" x="40" y="310">TLS 1.3 / Port 443</text>
+  <rect class="node" x="280" y="165" width="165" height="75"/>
+  <text class="title" x="295" y="195">IGW + Public ALB</text>
+  <text class="sub" x="295" y="215">192.168.1.0/26 (NACL)</text>
+  <rect class="node" x="505" y="110" width="170" height="80"/>
+  <text class="title" x="520" y="140">Private EC2 Cluster</text>
+  <text class="sub" x="520" y="160">Nginx + App (SG: 8080)</text>
+  <rect class="node" x="505" y="235" width="170" height="75"/>
+  <text class="title" x="520" y="265">NAT Gateway</text>
+  <text class="sub" x="520" y="285">Outbound OS Patches</text>
+  <rect class="node-db" x="720" y="110" width="155" height="80"/>
+  <text class="title" x="735" y="140">RDS MySQL Multi-AZ</text>
+  <text class="sub" x="735" y="160">Encrypted / Port 3306</text>
+  <rect class="node-iac" x="720" y="235" width="155" height="75"/>
+  <text class="title" x="735" y="265">CloudWatch Agent</text>
+  <text class="sub" x="735" y="285">Metrics &amp; VPC Flow Logs</text>
+  <path class="flow-iac" d="M 200 87 L 280 87 L 280 165"/>
+  <path class="flow-iac" d="M 200 187 L 360 187 L 360 140 L 505 140"/>
+  <path class="flow-traffic" d="M 200 297 L 250 297 L 250 202 L 280 202"/>
+  <path class="flow-traffic" d="M 445 195 L 475 195 L 475 150 L 505 150"/>
+  <path class="flow-traffic" d="M 675 150 L 720 150"/>
+  <path class="flow-iac" d="M 590 190 L 590 235"/>
+  <path class="flow-iac" d="M 675 272 L 720 272"/>
+</svg>

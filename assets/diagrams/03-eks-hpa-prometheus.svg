@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .eks-box { fill: #161b22; stroke: #f0883e; stroke-width: 2; stroke-dasharray: 6 4; }
+      .node-eks { fill: #1f242c; stroke: #f0883e; stroke-width: 1.5; rx: 8; }
+      .node-mon { fill: #1f242c; stroke: #d29922; stroke-width: 1.5; rx: 8; }
+      .node-pod { fill: #1f242c; stroke: #3fb950; stroke-width: 1.5; rx: 8; }
+      .title { fill: #f0f6fc; font-family: system-ui, -apple-system, sans-serif; font-size: 13px; font-weight: 600; }
+      .sub { fill: #8b949e; font-family: monospace; font-size: 10px; }
+      .zone-lbl { fill: #f0883e; font-family: monospace; font-size: 11px; font-weight: bold; }
+      .flow-scale { fill: none; stroke: #f0883e; stroke-width: 2.5; stroke-dasharray: 8 6; animation: dash 0.8s linear infinite; }
+      .flow-scrape { fill: none; stroke: #d29922; stroke-width: 2; stroke-dasharray: 5 5; animation: dash 1.4s linear infinite; }
+      @keyframes dash { to { stroke-dashoffset: -28; } }
+    </style>
+  </defs>
+  <rect class="bg" width="920" height="380" rx="12"/>
+  <rect class="eks-box" x="25" y="25" width="870" height="330" rx="12"/>
+  <text class="zone-lbl" x="45" y="48">AWS EKS Auto-Scaling &amp; Observability Control Loop (Terraform + Helm)</text>
+  <rect class="node-eks" x="45" y="95" width="170" height="75"/>
+  <text class="title" x="60" y="125">Traffic Surge (ALB)</text>
+  <text class="sub" x="60" y="145">2,400 req/s (CPU &gt; 70%)</text>
+  <rect class="node-eks" x="45" y="220" width="170" height="85"/>
+  <text class="title" x="60" y="250">HPA Controller</text>
+  <text class="sub" x="60" y="270">Metrics Server API</text>
+  <text class="sub" x="60" y="286">Scale: 2 -&gt; 6 Replicas</text>
+  <rect class="node-pod" x="285" y="75" width="175" height="60"/>
+  <text class="title" x="300" y="100">App Pod Replica 1-2</text>
+  <text class="sub" x="300" y="118">Baseline Active</text>
+  <rect class="node-pod" x="285" y="155" width="175" height="60"/>
+  <text class="title" x="300" y="180">App Pod Replica 3-4</text>
+  <text class="sub" x="300" y="198">HPA Burst Provisioned</text>
+  <rect class="node-pod" x="285" y="235" width="175" height="60"/>
+  <text class="title" x="300" y="260">App Pod Replica 5-6</text>
+  <text class="sub" x="300" y="278">HPA Burst Provisioned</text>
+  <rect class="node-mon" x="525" y="135" width="165" height="85"/>
+  <text class="title" x="540" y="165">Prometheus Server</text>
+  <text class="sub" x="540" y="185">Scrapes /metrics (15s)</text>
+  <text class="sub" x="540" y="201">kube-prometheus-stack</text>
+  <rect class="node-mon" x="730" y="80" width="145" height="75"/>
+  <text class="title" x="745" y="110">Grafana UI</text>
+  <text class="sub" x="745" y="130">Live Latency &amp; CPU</text>
+  <rect class="node-mon" x="730" y="205" width="145" height="75"/>
+  <text class="title" x="745" y="235">Alertmanager</text>
+  <text class="sub" x="745" y="255">Slack / Webhook SLA</text>
+  <path class="flow-scale" d="M 130 170 L 130 220"/>
+  <path class="flow-scale" d="M 215 132 L 285 105"/>
+  <path class="flow-scale" d="M 215 262 L 285 185"/>
+  <path class="flow-scale" d="M 215 275 L 285 265"/>
+  <path class="flow-scrape" d="M 460 105 L 495 105 L 495 165 L 525 165"/>
+  <path class="flow-scrape" d="M 460 185 L 525 185"/>
+  <path class="flow-scrape" d="M 460 265 L 495 265 L 495 200 L 525 200"/>
+  <path class="flow-scrape" d="M 690 160 L 730 118"/>
+  <path class="flow-scrape" d="M 690 195 L 730 242"/>
+</svg>
