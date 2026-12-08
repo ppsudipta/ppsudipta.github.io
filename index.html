@@ -6,7 +6,7 @@
   <title>Sudipta Patra — DevOps & Cloud Infrastructure Engineer</title>
   <meta name="description" content="Sudipta Patra — DevOps and Cloud Infrastructure Engineer with AWS, Terraform, Linux, Ansible, Docker and GitLab CI/CD experience, backed by Laravel, REST API and MySQL engineering. Kubernetes is presented as hands-on lab experience." />
   <link rel="canonical" href="https://ppsudipta.github.io/" />
-  <meta property="og:title" content="Sudipta Patra — DevOps, AWS & GCP Cloud Engineer" />
+  <meta property="og:title" content="Sudipta Patra — DevOps & Cloud Infrastructure Engineer" />
   <meta property="og:description" content="9+ years in IT across Linux, AWS infrastructure, Terraform, Ansible, Docker and GitLab CI/CD, plus Laravel, REST APIs and MySQL. Kubernetes is demonstrated in independent technical labs." />
   <meta property="og:url" content="https://ppsudipta.github.io/" />
   <meta property="og:type" content="website" />
@@ -35,7 +35,7 @@
         <li><button type="button" data-jump="#architecture"><span>01 / Live AWS & GitOps Packet Flow</span><code>#architecture</code></button></li>
         <li><button type="button" data-jump="#aws-live-flows"><span>01B / Interactive System & AWS Live Flow Architectures</span><code>#aws-live-flows</code></button></li>
         <li><button type="button" data-jump="#visual-gallery"><span>02 / Live DevOps Telemetry & Blueprints (6 Live Visuals)</span><code>#visual-gallery</code></button></li>
-        <li><button type="button" data-jump="#cloud-matrix"><span>03 / AWS & GCP Service Equivalents</span><code>#cloud-matrix</code></button></li>
+        <li><button type="button" data-jump="#cloud-matrix"><span>03 / Cloud Service Reference Matrix</span><code>#cloud-matrix</code></button></li>
         <li><button type="button" data-jump="#playbooks"><span>04 / Incident & FinOps Triage Playbooks</span><code>#playbooks</code></button></li>
         <li><button type="button" data-jump="#stack"><span>05 / DevOps, Argo CD, Monitoring & App Stack</span><code>#stack</code></button></li>
         <li><button type="button" data-jump="#projects"><span>06 / DevOps Labs & Production Work</span><code>#projects</code></button></li>
@@ -56,7 +56,7 @@
         <a href="#architecture">Live Topology</a>
         <a href="#aws-live-flows">AWS Blueprints</a>
         <a href="#visual-gallery">Live Visuals</a>
-        <a href="#cloud-matrix">AWS & GCP</a>
+        <a href="#cloud-matrix">Cloud Reference</a>
         <a href="#playbooks">Playbooks</a>
         <a href="#stack">Stack</a>
         <a href="#projects">Labs</a>
@@ -165,9 +165,9 @@
       <div class="container">
         <div class="section-head section-head-flex">
           <div>
-            <span class="section-tag">01 / LIVE SYSTEM ARCHITECTURE</span>
-            <h2>Animated AWS Network, GitOps & Telemetry Flow</h2>
-            <p class="section-desc">Switch live packet streams below or click any node to inspect security boundaries, CI/CD triggers, and monitoring hooks.</p>
+            <span class="section-tag">01 / REFERENCE SYSTEM ARCHITECTURE</span>
+            <h2>Illustrative AWS Network, Delivery & Telemetry Flow</h2>
+            <p class="section-desc">Explore a reference design for network boundaries, delivery flow and monitoring concepts. The animation is illustrative; it is not connected to live infrastructure.</p>
           </div>
           <div class="filter-bar" id="flowModeBar">
             <button class="filter-btn active" data-flow="traffic">⚡ Ingress Traffic Flow</button>
@@ -283,7 +283,7 @@
               <g class="arch-node" data-node="eks">
                 <rect x="525" y="84" width="215" height="68" rx="9" class="node-box" />
                 <text x="538" y="105" class="node-tag">ORCHESTRATION</text>
-                <text x="538" y="124" class="node-title">Kubernetes (EKS / GKE)</text>
+                <text x="538" y="124" class="node-title">Kubernetes workload reference</text>
                 <text x="538" y="141" class="node-sub">HPA Autoscaling · Liveness Probes</text>
               </g>
 
@@ -310,13 +310,13 @@
 
               <g class="arch-node" data-node="prometheus">
                 <rect x="275" y="346" width="205" height="46" rx="8" class="node-box" />
-                <text x="288" y="366" class="node-title" font-size="12">Prometheus + Node Exporter</text>
+                <text x="288" y="366" class="node-title" font-size="12">Metrics collection reference</text>
                 <text x="288" y="382" class="node-sub">Pod, CPU, Latency & Queue Metrics</text>
               </g>
 
               <g class="arch-node" data-node="grafana">
                 <rect x="498" y="346" width="195" height="46" rx="8" class="node-box" />
-                <text x="511" y="366" class="node-title" font-size="12">Grafana + Alertmanager</text>
+                <text x="511" y="366" class="node-title" font-size="12">Dashboard and alerting reference</text>
                 <text x="511" y="382" class="node-sub">SLO Dashboards · Pager/Slack Alerts</text>
               </g>
 
@@ -332,7 +332,7 @@
           <div class="node-inspector" id="nodeInspector">
             <div class="inspector-meta">
               <span class="badge-pill" id="inspTag">ORCHESTRATION & RUNTIME</span>
-              <h3 id="inspTitle">Kubernetes (EKS / GKE) + Laravel Workload Pods</h3>
+              <h3 id="inspTitle">Kubernetes workload lab / reference design</h3>
             </div>
             <p id="inspDesc">Private-subnet worker nodes run stateless PHP-FPM/Nginx and queue worker containers behind readiness/liveness probes, pulling images from ECR via VPC endpoints to eliminate unnecessary NAT gateway data transfer fees.</p>
             <div class="inspector-links">
@@ -351,7 +351,7 @@
           <div>
             <span class="section-tag">01B / INTERACTIVE AWS BLUEPRINTS</span>
             <h2>Interactive System & AWS Live Flow Architectures</h2>
-            <p class="section-desc">Switch across four production AWS & Edge live packet topologies—complete with animated routing paths, architecture notes, and starter IaC snippets.</p>
+            <p class="section-desc">Explore four illustrative AWS and edge architecture patterns. These are design references and starter IaC concepts, not deployed production systems.</p>
           </div>
           <div class="filter-bar" id="blueprintTabs">
             <button class="filter-btn active" data-bp="vpc">01 · VPC + Terraform/Ansible</button>
@@ -596,8 +596,8 @@
               </div>
               <div class="k8s-live-grid" id="k8sLiveGrid"></div>
               <div class="hud-bottom">
-                <span>Argo CD: <strong>Synced</strong></span>
-                <span>HPA: <strong>Active (38% CPU)</strong></span>
+                <span>GitOps sync: <strong>Concept</strong></span>
+                <span>HPA: <strong>Example metric</strong></span>
               </div>
             </div>
             <div class="visual-meta">
@@ -793,8 +793,8 @@
         <div class="section-head section-head-flex">
           <div>
             <span class="section-tag">03 / MULTI-CLOUD FLUENCY</span>
-            <h2>AWS & GCP Service Equivalents</h2>
-            <p class="section-desc">Toggle a cloud lens to compare AWS and GCP primitives across networking, Kubernetes, storage, and IAM.</p>
+            <h2>Cloud Service Equivalents — Reference Guide</h2>
+            <p class="section-desc">A conceptual comparison of common cloud primitives for architecture discussions; it does not imply hands-on GCP or GKE delivery experience.</p>
           </div>
           <div class="filter-bar" id="cloudLensBar">
             <button class="filter-btn active" data-lens="side-by-side">Side-by-Side</button>
@@ -851,9 +851,9 @@
     <section id="playbooks" class="section section-alt reveal">
       <div class="container">
         <div class="section-head">
-          <span class="section-tag">04 / FIELD PLAYBOOKS</span>
-          <h2>How I Triage Incidents, GitOps Drift & Cloud Waste</h2>
-          <p class="section-desc">Select a production scenario to view my diagnostic sequence, preventive controls, and linked lab repo.</p>
+          <span class="section-tag">04 / ENGINEERING PLAYBOOKS</span>
+          <h2>Diagnostic Playbooks for Infrastructure & Application Issues</h2>
+          <p class="section-desc">Illustrative troubleshooting approaches based on infrastructure and application engineering concepts. These are reference scenarios, not claims of specific production incidents or measured outcomes.</p>
         </div>
 
         <div class="pipeline-flow" id="playbookTabs">
@@ -1240,10 +1240,10 @@
 
     // 3. Hero Typewriter
     const roles = [
-      'AWS, Kubernetes & Argo CD',
-      'Terraform, Ansible & GitLab CI/CD',
-      'Prometheus, Grafana & Linux Ops',
-      'DevOps + Laravel · Vue.js · MySQL'
+      'AWS, Terraform & Linux',
+      'Ansible, Docker & GitLab CI/CD',
+      'Kubernetes technical labs',
+      'DevOps + Laravel · REST APIs · MySQL'
     ];
     let roleIdx = 0, charIdx = roles[0].length, deleting = true;
     const typeEl = document.getElementById('typewriter');
@@ -1275,28 +1275,28 @@
     // 4. Interactive Hero Terminal
     const termOutputs = {
       gitops: `<code>
-        <span class="t-prompt">$</span> argocd app get tixstock-api --refresh<br/>
-        <span class="t-out">Sync Status: Synced (rev: a84f21c)</span><br/>
-        <span class="t-out">Health: Healthy • Replicas: 4/4 Ready</span><br/>
-        <span class="t-green">✓ Zero-drift GitOps rollout verified</span>
+        <span class="t-prompt">$</span> git diff --check<br/>
+        <span class="t-out">Review whitespace and patch integrity</span><br/>
+        <span class="t-out">Next: inspect CI results and deployment diff</span><br/>
+        <span class="t-green">✓ Example delivery check — not live telemetry</span>
       </code>`,
       terraform: `<code>
-        <span class="t-prompt">$</span> terraform plan -out=prod.tfplan<br/>
-        <span class="t-out">module.vpc: Multi-AZ private tiers + Endpoints</span><br/>
-        <span class="t-out">module.iam: IRSA least-privilege pod roles</span><br/>
-        <span class="t-green">Plan: 14 to add, 0 to change, 0 to destroy.</span>
+        <span class="t-prompt">$</span> terraform validate<br/>
+        <span class="t-out">Check configuration syntax and references</span><br/>
+        <span class="t-out">Review terraform plan before applying</span><br/>
+        <span class="t-green">✓ Example workflow — no fabricated plan output</span>
       </code>`,
       observability: `<code>
-        <span class="t-prompt">$</span> promtool query instant 'up{job="k8s-pods"}'<br/>
-        <span class="t-out">p95_latency: 42ms • error_rate: 0.01%</span><br/>
-        <span class="t-out">alertmanager: 0 firing alerts</span><br/>
-        <span class="t-green">✓ Grafana SLO dashboards green</span>
+        <span class="t-prompt">$</span> journalctl -u nginx --since "15 min ago"<br/>
+        <span class="t-out">Inspect service logs around the symptom</span><br/>
+        <span class="t-out">Correlate host, application and database signals</span><br/>
+        <span class="t-green">✓ Example diagnostic workflow</span>
       </code>`,
       app: `<code>
-        <span class="t-prompt">$</span> trace-stack --ui vue --api laravel --db mysql<br/>
-        <span class="t-out">layers: Vue UI → Laravel API → RDS MySQL</span><br/>
-        <span class="t-out">focus: slow queries, index plans, pool limits</span><br/>
-        <span class="t-green">✓ End-to-end debugging from UI to SQL</span>
+        <span class="t-prompt">$</span> mysql -e 'SHOW FULL PROCESSLIST'<br/>
+        <span class="t-out">Inspect active sessions and long-running work</span><br/>
+        <span class="t-out">Pair SQL findings with application logs</span><br/>
+        <span class="t-green">✓ Example diagnostic workflow</span>
       </code>`
     };
     const terminalOutput = document.getElementById('terminalOutput');
