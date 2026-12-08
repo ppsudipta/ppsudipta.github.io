@@ -149,10 +149,10 @@
             </div>
             <div class="terminal-output" id="terminalOutput">
               <code>
-                <span class="t-prompt">$</span> argocd app get tixstock-api --refresh<br/>
-                <span class="t-out">Sync Status: Synced (rev: a84f21c)</span><br/>
-                <span class="t-out">Health: Healthy • Replicas: 4/4 Ready</span><br/>
-                <span class="t-green">✓ Zero-drift GitOps rollout verified</span>
+                <span class="t-prompt">$</span> terraform validate<br/>
+                <span class="t-out">Validate configuration before planning</span><br/>
+                <span class="t-out">Review the proposed diff before apply</span><br/>
+                <span class="t-green">✓ Example workflow — not live production output</span>
               </code>
             </div>
           </div>
@@ -160,7 +160,7 @@
       </div>
     </section>
 
-    <!-- 01 / LIVE ANIMATED SYSTEM DESIGN & PACKET FLOW -->
+    <!-- 01 / ILLUSTRATIVE SYSTEM DESIGN & PACKET FLOW -->
     <section id="architecture" class="section reveal">
       <div class="container">
         <div class="section-head section-head-flex">
@@ -552,9 +552,9 @@
       <div class="container">
         <div class="section-head section-head-flex">
           <div>
-            <span class="section-tag">02 / LIVE VISUALS & BLUEPRINTS</span>
-            <h2>Live Cluster Telemetry & Architecture Blueprints</h2>
-            <p class="section-desc">Real-time animated infrastructure visuals, live cluster simulations, and zoomable high-level cloud architecture diagrams.</p>
+            <span class="section-tag">02 / ILLUSTRATIVE VISUALS & BLUEPRINTS</span>
+            <h2>Illustrative Cluster Visuals & Architecture Blueprints</h2>
+            <p class="section-desc">Animated reference visuals and zoomable high-level cloud architecture diagrams.</p>
           </div>
           <div class="live-pill-badge">
             <span class="pulse"></span> REAL-TIME RENDER • 60 FPS
@@ -591,8 +591,8 @@
           <article class="glass-card visual-card">
             <div class="visual-frame live-canvas-frame">
               <div class="hud-top">
-                <span><i class="devicon-kubernetes-plain"></i> eks-prod-ap-south-1</span>
-                <span class="hud-green">● 12/12 PODS HEALTHY</span>
+                <span><i class="devicon-kubernetes-plain"></i> k8s-lab-visualization</span>
+                <span class="hud-green">● ILLUSTRATIVE POD GRID</span>
               </div>
               <div class="k8s-live-grid" id="k8sLiveGrid"></div>
               <div class="hud-bottom">
