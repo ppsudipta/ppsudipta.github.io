@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+response.json
+terraform/.terraform/
+terraform/*.tfstate*
+terraform/*.tfvars
+terraform/triage.zip

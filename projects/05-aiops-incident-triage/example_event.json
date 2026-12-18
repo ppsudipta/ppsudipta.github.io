@@ -1,0 +1,4 @@
+{
+  "log_text": "INFO deployment web-demo revision 12 started\nINFO image pulled successfully\nWARNING readiness probe failed on web-demo-7f\nERROR readiness probe failed: HTTP 503\nERROR deployment web-demo progress deadline exceeded\nINFO previous revision remains available\n",
+  "use_bedrock": false
+}

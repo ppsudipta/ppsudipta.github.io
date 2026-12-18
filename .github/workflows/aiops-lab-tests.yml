@@ -1,0 +1,31 @@
+name: AIOps lab tests
+on:
+  push:
+    paths:
+      - 'projects/05-aiops-incident-triage/**'
+      - 'assets/aiops-triage.js'
+      - '.github/workflows/aiops-lab-tests.yml'
+  pull_request:
+    paths:
+      - 'projects/05-aiops-incident-triage/**'
+      - 'assets/aiops-triage.js'
+      - '.github/workflows/aiops-lab-tests.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  offline-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Python rule engine and mocked provider tests
+        working-directory: projects/05-aiops-incident-triage
+        run: python -m unittest discover -s tests -v
+      - name: Browser rule engine tests
+        run: node --test projects/05-aiops-incident-triage/tests/test_browser.js
