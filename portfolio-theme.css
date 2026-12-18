@@ -226,3 +226,27 @@ a:hover { color:#ffe1a5; }
   .triage-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media(prefers-reduced-motion:reduce) { .stage { transition:none; } }
+
+/* A restrained pointer accent for the landing area, never a custom cursor.
+   Touch, reduced-motion and keyboard-only visitors retain the static design. */
+@media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero { position:relative; isolation:isolate; }
+  .hero::after {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:26px;
+    height:26px;
+    border:1px solid rgba(239,183,91,.62);
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(239,183,91,.08),transparent 67%);
+    box-shadow:0 0 12px rgba(239,183,91,.12);
+    transform:translate3d(var(--pointer-x,-50px),var(--pointer-y,-50px),0) translate(-50%,-50%);
+    opacity:0;
+    transition:opacity .16s ease;
+    pointer-events:none;
+    z-index:1;
+  }
+  .hero[data-pointer-active]::after { opacity:.72; }
+}
