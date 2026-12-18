@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>Sudipta Patra</title>
+  <rect x="1" y="1" width="62" height="62" rx="13" fill="#171613"/>
+  <path d="M27 18H19C14 18 11 21 11 25S14 32 19 32H21C26 32 29 35 29 39S26 46 21 46H11" fill="none" stroke="#f5f0e4" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M39 46V18H46C52 18 55 21 55 26S52 34 46 34H39" fill="none" stroke="#efb75b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
