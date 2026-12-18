@@ -296,56 +296,82 @@ a:hover { color:#ffe1a5; }
   .primary:hover { box-shadow:0 3px 18px rgba(239,183,91,.13); }
 }
 
-/* Technology strip, not a mock live job or cloud activity indicator.
-   The static list remains usable without JavaScript or with reduced motion. */
-.toolkit-strip {
-  display:grid; grid-template-columns:auto minmax(0,1fr) auto;
-  gap:16px; align-items:center;
-  padding:9px 0; margin:0 0 14px;
-  border-block:1px solid var(--line); min-width:0;
-}
-.toolkit-label {
-  color:var(--accent); font:600 .73rem/1.4 var(--mono); white-space:nowrap;
-}
-.toolkit-viewport { min-width:0; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
-.toolkit-viewport:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
-.toolkit-track { display:flex; width:max-content; }
-.toolkit-items { display:flex; align-items:center; gap:26px; list-style:none; margin:0; padding:0 26px 0 0; flex:none; }
-.toolkit-items li { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:.81rem; font-weight:600; white-space:nowrap; }
-.toolkit-items i { color:var(--accent); font-size:1.06rem; line-height:1; }
-.toolkit-control {
-  font:600 .73rem/1.4 var(--mono); min-height:36px; min-width:67px;
-  color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:2px;
-  padding:5px 9px; cursor:pointer;
-}
-.toolkit-control:hover { border-color:var(--accent); color:var(--accent); }
-@media(prefers-reduced-motion:no-preference) {
-  @keyframes toolkit-scroll {
-    from { transform:translateX(0); }
-    to { transform:translateX(-50%); }
-  }
-  .toolkit-strip[data-marquee-active] .toolkit-viewport {
-    overflow:hidden;
-    mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent);
-  }
-  .toolkit-strip[data-marquee-active] .toolkit-track { animation:toolkit-scroll 36s linear infinite; }
-  .toolkit-strip[data-marquee-paused] .toolkit-track,
-  .toolkit-strip[data-marquee-offscreen] .toolkit-track,
-  .toolkit-viewport:focus-within .toolkit-track { animation-play-state:paused; }
-}
-@media(hover:hover) {
-  .toolkit-viewport:hover .toolkit-track { animation-play-state:paused; }
-}
-@media(max-width:600px) {
-  .toolkit-strip { grid-template-columns:minmax(0,1fr) auto; gap:5px 12px; padding:8px 0; }
-  .toolkit-label { grid-row:1; grid-column:1; }
-  .toolkit-control { grid-row:1; grid-column:2; min-height:44px; }
-  .toolkit-viewport { grid-row:2; grid-column:1/-1; padding:6px 0; }
-}
-@media(prefers-reduced-motion:reduce) {
-  .toolkit-control,.toolkit-items[aria-hidden="true"] { display:none!important; }
-}
 /* Clear stale pointer coordinates after moving away or resizing the viewport. */
 @media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) {
   .hero:not([data-pointer-active])::after { visibility:hidden; transform:none; }
 }
+
+/* Fixed tool nodes and a moving focus surface. No scrolling text, fake live
+   indicators, or custom cursor. The active tile links to actual evidence. */
+.toolkit-focus {
+  margin:0 0 17px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:linear-gradient(110deg,#211f19,var(--paper) 45%,#191815);
+}
+.toolkit-heading {
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:8px 15px 3px;
+}
+.toolkit-heading h2 { margin:0; color:var(--muted); font:600 .75rem/1.5 var(--mono); }
+.toolkit-control {
+  font:600 .73rem/1.4 var(--mono);
+  min-height:32px; color:var(--ink); background:transparent;
+  border:1px solid var(--line); border-radius:2px;
+  padding:5px 9px; cursor:pointer; white-space:nowrap;
+}
+.toolkit-control:hover { border-color:var(--accent); color:var(--accent); }
+.toolkit-nodes {
+  position:relative; display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:6px;
+  isolation:isolate; margin:0; padding:5px 8px 7px; overflow:hidden;
+}
+.toolkit-spotlight {
+  position:absolute; left:0; top:0; opacity:0;
+  width:var(--focus-w,0px); height:var(--focus-h,0px);
+  transform:translate3d(var(--focus-x,0px),var(--focus-y,0px),0);
+  border:1px solid rgba(239,183,91,.78); border-radius:7px;
+  background:radial-gradient(ellipse at 50% 12%,rgba(239,183,91,.28),rgba(239,183,91,.07) 75%);
+  box-shadow:inset 0 0 14px rgba(239,183,91,.11),0 0 18px rgba(239,183,91,.15);
+  pointer-events:none; z-index:0;
+}
+.toolkit-focus[data-focus-ready] .toolkit-spotlight { opacity:1; }
+.toolkit-node {
+  z-index:1; position:relative; min-width:0; min-height:61px;
+  padding:8px 5px; display:flex; align-items:center; justify-content:center;
+  flex-direction:column; gap:4px;
+  font:600 .76rem/1.35 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  color:var(--muted); background:transparent; border:0;
+  border-radius:7px; text-align:center; cursor:pointer;
+}
+.toolkit-node i { color:var(--muted); font-size:1.4rem; line-height:1; }
+.toolkit-node[aria-pressed="true"],.toolkit-node[aria-pressed="true"] i { color:var(--accent); }
+.toolkit-node:hover { color:var(--ink); }
+.toolkit-node:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+.toolkit-node:disabled { cursor:default; }
+.toolkit-detail {
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  border-top:1px solid var(--line); padding:9px 15px; min-height:43px;
+}
+.toolkit-detail p { display:flex; flex-wrap:wrap; align-items:baseline; gap:5px 11px; margin:0; font-size:.83rem; color:var(--muted); }
+.toolkit-detail strong { color:var(--accent); }
+.toolkit-detail a { color:var(--accent); flex:none; font:600 .73rem/1.45 var(--mono); }
+@media(prefers-reduced-motion:no-preference) {
+  .toolkit-focus[data-focus-ready] .toolkit-spotlight {
+    transition:transform .65s cubic-bezier(.2,.75,.25,1),width .3s ease,height .3s ease,opacity .2s ease;
+  }
+  .toolkit-node { transition:color .2s ease; }
+  .toolkit-node i { transition:transform .25s ease,color .2s ease; }
+  @keyframes toolkit-icon-focus {
+    0% { transform:translateY(2px) scale(.91); opacity:.75; }
+    60% { transform:translateY(-3px) scale(1.13); opacity:1; }
+    100% { transform:translateY(-2px) scale(1.08); opacity:1; }
+  }
+  .toolkit-node[aria-pressed="true"] i { animation:toolkit-icon-focus .5s ease-out both; }
+}
+@media(max-width:760px) {
+  .toolkit-nodes { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .toolkit-detail { align-items:flex-start; flex-wrap:wrap; gap:6px; }
+  .toolkit-detail p { gap:3px 8px; }
+  .toolkit-control { min-height:44px; }
+}
+.toolkit-nodes[data-focus-snap] .toolkit-spotlight { transition:none!important; }
