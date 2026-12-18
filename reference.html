@@ -67,23 +67,20 @@
   <!-- Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="index.html" class="brand" aria-label="Return to Sudipta Patra’s homepage">
-        <span class="brand-dot"></span>
-        <span>ppsudipta</span><span class="brand-accent">.github.io</span>
-      </a>
-      <nav class="nav-links" id="navLinks">
-        <a href="index.html">Portfolio Home</a>
-        <a href="#architecture">Live Topology</a>
-        <a href="#aws-live-flows">AWS Blueprints</a>
-        <a href="#visual-gallery">Live Visuals</a>
-        <a href="#cloud-matrix">Cloud Reference</a>
+      <a href="index.html" class="brand" aria-label="Sudipta Patra — portfolio home">Sudipta Patra</a>
+      <nav class="nav-links" id="navLinks" aria-label="Technical reference navigation">
+        <a href="index.html">Home</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#aws-live-flows">Blueprints</a>
+        <a href="#visual-gallery">Telemetry</a>
+        <a href="#cloud-matrix">Cloud</a>
         <a href="#playbooks">Playbooks</a>
         <a href="#stack">Stack</a>
         <a href="#projects">Labs</a>
-        <button type="button" class="cmdk-trigger" id="cmdkOpen" title="Command Palette">⌘K</button>
-        <a href="#contact" class="nav-cta">Connect</a>
+        <button type="button" class="cmdk-trigger" id="cmdkOpen" title="Quick navigation" aria-label="Quick navigation">⌘K</button>
+        <a href="#contact" class="nav-cta">Contact</a>
       </nav>
-      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">☰</button>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">Menu</button>
     </div>
   </header>
 
@@ -151,7 +148,7 @@
           <div class="card-identity">
             <h2>Sudipta Patra</h2>
             <p class="card-title">DevOps & Cloud Engineer</p>
-            <p class="card-loc">📍 Kolkata, India</p>
+
           </div>
 
           <div class="terminal-snippet">
@@ -1057,8 +1054,7 @@
       <div class="container">
         <div class="section-head section-head-flex">
           <div>
-            <span class="section-tag">07 / ENGINEERING PORTFOLIO</span>
-            <h2>Selected Engineering Work & Technical Labs</h2>
+            <h2>Engineering Projects &amp; Labs</h2>
             <p class="section-desc">Professional responsibilities and independent technical demonstrations are separated so the scope of each project is clear.</p>
           </div>
           <div class="filter-bar" id="filterBar">
@@ -1256,7 +1252,20 @@
     // Mobile Nav
     const menuToggle = document.getElementById('menuToggle');
     const navLinks = document.getElementById('navLinks');
-    menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+    function setNavOpen(open) {
+      navLinks.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      menuToggle.textContent = open ? 'Close' : 'Menu';
+    }
+    menuToggle.addEventListener('click', () => setNavOpen(!navLinks.classList.contains('open')));
+    navLinks.querySelectorAll('a, button').forEach(item => item.addEventListener('click', () => setNavOpen(false)));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+        setNavOpen(false);
+        menuToggle.focus();
+      }
+    });
 
     // 3. Hero Typewriter
     const roles = [
