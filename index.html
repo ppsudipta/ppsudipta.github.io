@@ -16,6 +16,8 @@
   <meta property="og:site_name" content="Sudipta Patra">
   <meta name="twitter:card" content="summary">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://ppsudipta.github.io/#website","url":"https://ppsudipta.github.io/","name":"Sudipta Patra","alternateName":"Sudipta Patra DevOps Portfolio"},{"@type":"ProfilePage","@id":"https://ppsudipta.github.io/#profile","url":"https://ppsudipta.github.io/","name":"Sudipta Patra — DevOps engineering portfolio","mainEntity":{"@id":"https://ppsudipta.github.io/#person"},"isPartOf":{"@id":"https://ppsudipta.github.io/#website"}},{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","image":"https://ppsudipta.github.io/profile.jpg","jobTitle":"Senior DevOps Engineer","description":"DevOps and backend engineering professional with 9+ years in IT.","sameAs":["https://www.linkedin.com/in/ppsudipta/","https://github.com/ppsudipta"],"knowsAbout":["AWS","Linux","Terraform","Ansible","Docker","Kubernetes","GitLab CI/CD","Laravel","MySQL"]}]}</script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
   <style>
 :root {
   color-scheme: dark;
@@ -185,7 +187,67 @@ code { font-family:var(--mono); }
 }
 @media(max-width:350px) { .workflow-track { grid-template-columns:repeat(2,minmax(0,1fr)); } .stage::after { display:none; } }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-  </style>
+  
+/* Professional work and scoped timeline share the homepage's visual language. */
+.professional-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:0 0 32px; }
+.professional-card { min-width:0; border:1px solid var(--line); border-radius:7px; background:var(--paper); padding:22px; }
+.professional-card .project-header { margin-bottom:15px; }
+.professional-card .eyebrow { display:block; margin-bottom:8px; }
+.professional-card p { color:var(--muted); font-size:.94rem; }
+.professional-card .chip-group { display:flex; flex-wrap:wrap; gap:7px; margin:19px 0; }
+.professional-card .chip-group span { font: .73rem/1.5 var(--mono); color:var(--muted); border:1px solid var(--line); background:var(--surface); padding:4px 8px; border-radius:4px; }
+.professional-card .card-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid var(--line); padding-top:13px; font-size:.86rem; color:var(--muted); }
+.casebook-subtitle { color:var(--ink); margin:30px 0 15px; }
+.timeline { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.timeline-card { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:7px; padding:23px; }
+.timeline-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:flex-start; margin-bottom:14px; }
+.timeline-meta h3 { margin:0 0 5px; }
+.timeline-meta .company { font-size:.9rem; color:var(--muted); }
+.timeline-meta .period { color:var(--accent); font:.75rem/1.5 var(--mono); }
+.timeline-card ul { margin:0; padding-left:18px; color:var(--muted); font-size:.91rem; }
+.timeline-card li { margin:0 0 8px; }
+.timeline-card strong { color:var(--ink); font-weight:650; }
+.education-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; }
+.education-head { margin-bottom:24px; }
+.education-head h2 { font-size:clamp(1.6rem,3vw,2.2rem); }
+.education-card { min-width:0; padding:19px 0; border-top:1px solid var(--line); }
+.education-card h3 { font-size:1.08rem; }
+.education-card p { color:var(--muted); font-size:.89rem; margin:0; }
+@media(max-width:1000px) {
+  .nav { min-height:64px; }
+  .nav-toggle { display:block; }
+  .nav nav { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch; background:var(--paper); padding:14px 24px 20px; border-bottom:1px solid var(--line); gap:5px; max-height:calc(100dvh - 64px); overflow-y:auto; }
+  .nav nav.open { display:flex; }
+  .nav nav a { display:block; padding:10px 0; }
+  .nav nav .contact-link { width:fit-content; padding:8px 12px; }
+}
+@media(max-width:600px) { .professional-grid, .timeline, .education-grid { grid-template-columns:1fr; gap:16px; } .timeline-card, .professional-card { padding:18px; } }
+
+
+.tech-library > .section-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:32px; align-items:end; }
+.tech-library > .section-head h2 { font-size:clamp(1.85rem,3.6vw,2.7rem); letter-spacing:-.045em; line-height:1.13; }
+.jump-button { border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:4px; padding:6px 10px; font-size:.8rem; cursor:pointer; white-space:nowrap; }
+.jump-button:hover { border-color:var(--accent); }
+.jump-button kbd { color:var(--muted); font: .71rem var(--mono); margin-left:4px; }
+.quick-jump { width:min(94vw,550px); max-height:80dvh; overflow:auto; background:var(--paper); color:var(--ink); border:1px solid #52666e; border-radius:8px; padding:20px; box-shadow:0 20px 80px #0007; }
+.quick-jump::backdrop { background:#03090cbb; }
+.jump-head { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:16px; }
+.jump-head h2 { font-size:1.25rem; }
+.quick-jump input { width:100%; min-width:0; font:inherit; font-size:.93rem; color:var(--ink); background:var(--surface); border:1px solid #52666e; padding:10px 12px; border-radius:4px; }
+.jump-links { display:grid; gap:4px; margin-top:14px; }
+.jump-links a { padding:9px 11px; color:var(--ink); background:var(--surface); font-size:.9rem; border-radius:4px; text-decoration:none; }
+.jump-links a:hover { color:var(--accent); }
+.sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media(max-width:1120px) {
+  .nav { min-height:64px; }
+  .nav-toggle { display:block; }
+  .nav nav { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch; background:var(--paper); padding:14px 24px 20px; border-bottom:1px solid var(--line); gap:5px; max-height:calc(100dvh - 64px); overflow-y:auto; }
+  .nav nav.open { display:flex; } .nav nav a { display:block; padding:10px 0; } .nav nav .contact-link { width:fit-content; padding:8px 12px; }
+  .jump-button { width:fit-content; padding:10px 14px; }
+}
+@media(max-width:600px) { .tech-library > .section-head { grid-template-columns:1fr; gap:16px; } }
+
+</style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -196,13 +258,22 @@ code { font-family:var(--mono); }
       <nav id="mainNav" aria-label="Main navigation">
         <a href="#workflow">Automation</a>
         <a href="#projects">Projects</a>
+        <a href="#reference">Architecture</a>
         <a href="#incident">Incident room</a>
         <a href="#experience">Experience</a>
         <a href="#ai">AI &amp; cloud</a>
         <a href="#contact" class="contact-link">Contact</a>
+        <button type="button" class="jump-button" id="jumpOpen" aria-label="Search website sections">Jump <kbd>⌘K</kbd></button>
       </nav>
     </div>
   </header>
+  <dialog id="quickJump" class="quick-jump" aria-labelledby="jumpTitle">
+  <div class="jump-head"><h2 id="jumpTitle">Go to a section</h2><button type="button" id="jumpClose" class="secondary" aria-label="Close quick navigation">Close</button></div>
+  <label for="jumpSearch" class="sr-only">Search sections</label>
+  <input id="jumpSearch" type="search" autocomplete="off" placeholder="Search topics, e.g. Kubernetes, AI or experience">
+  <div id="jumpResults" class="jump-links" aria-label="Sections"><a href="#workflow">Automation workbench</a><a href="#projects">Engineering projects &amp; labs</a><a href="#reference">Architecture and operations library</a><a href="#architecture">AWS network and GitOps architecture</a><a href="#aws-live-flows">System design blueprints</a><a href="#visual-gallery">Cluster and telemetry lab</a><a href="#cloud-matrix">Cloud service reference</a><a href="#playbooks">Diagnostic playbooks</a><a href="#stack">Engineering capabilities</a><a href="#incident">Incident simulator</a><a href="#experience">Professional experience</a><a href="#ai">AI, MLOps and LLMOps learning</a><a href="#education">Education and publications</a><a href="#contact">Contact</a></div>
+  <p id="jumpEmpty" hidden>No matching sections.</p>
+</dialog>
   <main class="shell" id="main">
     <section class="hero">
       <div>
@@ -248,7 +319,18 @@ terraform plan</code></pre>
       <div><strong>Platform &amp; delivery engineering</strong><span>Kubernetes · Docker · GitLab CI/CD</span></div>
       <div><strong>Reliability &amp; automation</strong><span>Incident diagnosis · MySQL · Bash · Observability</span></div>
     </div>
-    <section class="section" id="projects"><div class="section-head"><h2>Engineering casebook</h2><p>Five independent technical labs. Each case shows the decision, what it does not cover, and how to inspect the result. The linked repositories are the source of evidence.</p></div><article class="case"><div class="case-top"><p class="eyebrow">AWS · Terraform / Independent lab</p><h3>A network that can be reviewed</h3><p>How do you separate public-facing services from private workloads?</p><a href="https://github.com/ppsudipta/aws-vpc-terraform-demo" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details open><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Define public and private subnet groups and explicit route table associations. Keep the address plan and security-group boundary inspectable in code.</dd><dt>Constraint</dt><dd>Private egress needs a deliberate NAT or VPC endpoint strategy. The lab does not implement a complete production network or remote state.</dd><dt>Validation commands</dt><dd><pre><code>terraform fmt -check
+    <section class="section" id="projects"><div class="section-head"><h2>Engineering projects &amp; labs</h2><p>Professional product delivery alongside independent technical labs, with decisions, constraints and verifiable repository evidence.</p></div><div class="professional-grid"><article class="professional-card">
+            <div class="project-header"><span class="eyebrow">Professional experience • AWS & CI/CD</span><h3>Tixstock & TX Trade</h3></div>
+            <p>At WL Digital, worked on cloud infrastructure and CI/CD delivery for B2B live-event and travel-supply platforms. Scope includes Terraform-managed AWS VPC, EC2, RDS and IAM; Linux server configuration with Ansible and Bash; Docker service packaging; and GitLab CI/CD for automated testing and deployment.</p>
+            <div class="chip-group"><span>AWS</span><span>Terraform</span><span>Linux</span><span>Ansible</span><span>Docker</span><span>GitLab CI/CD</span><span>MySQL</span></div>
+            <div class="card-footer"><a href="https://tixstock.com/" target="_blank" rel="noopener">Tixstock ↗</a><a href="https://tx-trade.com/" target="_blank" rel="noopener">TX Trade ↗</a></div>
+          </article>
+<article class="professional-card">
+            <div class="project-header"><span class="eyebrow">Professional experience • Fintech APIs</span><h3>ZAPP Wallet, Pay4U & UPayMe</h3></div>
+            <p>Backend engineering for fintech and payment products at i-Serve Malaysia. Built Laravel REST APIs and payment workflows, and worked on MySQL data design and query performance. AWS infrastructure ownership and release automation formed part of the broader delivery responsibilities.</p>
+            <div class="chip-group"><span>Laravel</span><span>PHP</span><span>REST APIs</span><span>MySQL</span><span>Payment workflows</span><span>AWS</span></div>
+            <div class="card-footer"><span class="footer-tag">Professional application engineering</span></div>
+          </article></div><h3 class="casebook-subtitle">Independent engineering labs</h3><article class="case"><div class="case-top"><p class="eyebrow">AWS · Terraform / Independent lab</p><h3>A network that can be reviewed</h3><p>How do you separate public-facing services from private workloads?</p><a href="https://github.com/ppsudipta/aws-vpc-terraform-demo" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details open><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Define public and private subnet groups and explicit route table associations. Keep the address plan and security-group boundary inspectable in code.</dd><dt>Constraint</dt><dd>Private egress needs a deliberate NAT or VPC endpoint strategy. The lab does not implement a complete production network or remote state.</dd><dt>Validation commands</dt><dd><pre><code>terraform fmt -check
 terraform validate
 terraform plan</code></pre></dd></dl></details></article><article class="case"><div class="case-top"><p class="eyebrow">Kubernetes / Independent lab</p><h3>Rollouts without avoidable downtime</h3><p>How do you prevent an unhealthy revision from receiving traffic?</p><a href="https://github.com/ppsudipta/k8s-workload-resilience-demo" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use readiness probes, Deployment rolling updates with maxUnavailable: 0 and maxSurge: 1, and controller reconciliation for pod replacement.</dd><dt>Constraint</dt><dd>Extra rollout capacity must exist; probe design and dependency health still matter. Autoscaling needs usable metrics and resource requests.</dd><dt>Validation commands</dt><dd><pre><code>kubectl rollout status deployment/web-demo
 kubectl get pods -l app=web-demo
@@ -257,15 +339,910 @@ docker compose logs --tail=100
 curl -i http://localhost:8080/</code></pre></dd></dl></details></article><article class="case"><div class="case-top"><p class="eyebrow">Ansible · Linux · Bash / Independent lab</p><h3>Make configuration repeatable</h3><p>How can a server baseline be reviewed before it is changed?</p><a href="https://github.com/ppsudipta/ansible-linux-baseline" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use declarative package and host-banner tasks, preview changes with check mode, and confirm convergence with a second run.</dd><dt>Constraint</dt><dd>Check mode cannot predict every runtime effect. Real fleet changes need controlled inventories, staged rollout and access management.</dd><dt>Validation commands</dt><dd><pre><code>ansible-playbook -i inventory.ini playbook.yml --check
 bash scripts/health-check.sh</code></pre></dd></dl></details></article><article class="case"><div class="case-top"><p class="eyebrow">MySQL · Bash / Independent lab</p><h3>Backups mean recovery, not just files</h3><p>How do you build a database backup and diagnosis workflow?</p><a href="https://github.com/ppsudipta/mysql-backup-triage-toolkit" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use compressed logical dumps with a configurable retention window, and triage latency through connection, query and locking evidence.</dd><dt>Constraint</dt><dd>Retention is not off-site durability. Restore tests, protected storage and measured recovery objectives remain future extensions.</dd><dt>Validation commands</dt><dd><pre><code>bash scripts/backup-mysql.sh
 # Restore only into an isolated test database and verify data.</code></pre></dd></dl></details></article></section>
-    <section class="section" id="incident"><div class="section-head"><h2>Incident room</h2><p>A browser-based site reliability engineering (SRE) exercise. Choose a symptom, investigate the evidence, and decide how to mitigate it. All values and incidents are simulated; no live systems are connected.</p></div>
+    <section class="section tech-library" id="reference" aria-labelledby="reference-title"><div class="section-head"><h2 id="reference-title">Architecture &amp; operations library</h2><p>Explore detailed system designs and troubleshooting workflows. These are reference designs and simulated examples—not connected to live production systems.</p></div><div class="module-list"><details class="tech-module" id="architecture" open><summary><span><strong>AWS network & GitOps architecture</strong><span class="module-caption">Inspect traffic, delivery and observability flow.</span></span><span class="module-indicator" aria-hidden="true"></span></summary><div class="technical-module-content">
+      <div class="container">
+        <div class="section-head section-head-flex">
+          <div>
+            <p class="section-desc">Explore a reference design for network boundaries, delivery flow and monitoring concepts. The animation is illustrative; it is not connected to live infrastructure.</p>
+          </div>
+          <div class="filter-bar" id="flowModeBar">
+            <button class="filter-btn active" data-flow="traffic">⚡ Ingress Traffic Flow</button>
+            <button class="filter-btn" data-flow="gitops">🔄 GitLab + Argo CD GitOps</button>
+            <button class="filter-btn" data-flow="monitoring">📊 Prometheus & Grafana</button>
+          </div>
+        </div>
+
+        <div class="arch-wrapper glass-card">
+          <div class="arch-status-bar">
+            <span class="live-indicator"><span class="pulse"></span> REFERENCE FLOW: <strong id="flowStatusLabel">HTTPS Ingress → WAF/ALB → Private EKS/Laravel → Multi-AZ RDS</strong></span>
+            <span class="arch-hint">Click any node box to inspect</span>
+          </div>
+
+          <div class="svg-scroll-container">
+            <svg id="archSvg" viewBox="0 0 1040 420" class="arch-svg" role="img" aria-label="Interactive AWS Multi-Tier Network, GitOps CI/CD, and Observability Architecture">
+              <defs>
+                <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8" />
+                </marker>
+                <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399" />
+                </marker>
+                <marker id="arrowPurple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="#a78bfa" />
+                </marker>
+                <filter id="neonGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="3" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- VPC Outer Boundary -->
+              <rect x="255" y="18" width="765" height="285" rx="14" fill="rgba(15, 23, 42, 0.45)" stroke="rgba(56, 189, 248, 0.35)" stroke-dasharray="6 4" />
+              <text x="272" y="40" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">AWS VPC (10.0.0.0/16) • MULTI-AZ ISOLATED TOPOLOGY</text>
+
+              <!-- Subnet Zones inside VPC -->
+              <rect x="272" y="54" width="215" height="232" rx="10" fill="rgba(52, 211, 153, 0.04)" stroke="rgba(52, 211, 153, 0.25)" />
+              <text x="284" y="73" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="10">PUBLIC SUBNETS (AZ-A/B)</text>
+
+              <rect x="506" y="54" width="255" height="232" rx="10" fill="rgba(56, 189, 248, 0.05)" stroke="rgba(56, 189, 248, 0.28)" />
+              <text x="518" y="73" fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="10">PRIVATE APP TIER (EKS / EC2)</text>
+
+              <rect x="780" y="54" width="224" height="232" rx="10" fill="rgba(129, 140, 248, 0.05)" stroke="rgba(129, 140, 248, 0.28)" />
+              <text x="792" y="73" fill="#818cf8" font-family="JetBrains Mono, monospace" font-size="10">ISOLATED DATA TIER</text>
+
+              <!-- Observability & Security Mesh Bottom Bar -->
+              <rect x="255" y="318" width="765" height="84" rx="12" fill="rgba(15, 23, 42, 0.65)" stroke="rgba(167, 139, 250, 0.3)" />
+              <text x="272" y="338" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700">OBSERVABILITY, TELEMETRY & ZERO-TRUST SECURITY MESH</text>
+
+              <!-- CONNECTION PATHS -->
+              <g class="flow-group" data-group="traffic">
+                <path d="M 195 112 L 290 112" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <path d="M 465 112 L 525 112" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <path d="M 740 112 L 798 112" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <path d="M 632 152 L 632 192" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <path d="M 740 228 L 798 228" class="flow-line flow-cyan" marker-end="url(#arrowCyan)" />
+                <path d="M 525 228 L 465 228" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
+              </g>
+
+              <g class="flow-group" data-group="gitops">
+                <path d="M 115 152 L 115 192" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
+                <path d="M 115 268 L 115 318" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
+                <path d="M 215 358 L 575 358 L 575 268" class="flow-line flow-green" marker-end="url(#arrowGreen)" />
+              </g>
+
+              <g class="flow-group" data-group="monitoring">
+                <path d="M 632 268 L 632 345" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
+                <path d="M 890 268 L 890 345" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
+                <path d="M 380 268 L 380 345" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
+                <path d="M 695 368 L 760 368" class="flow-line flow-purple" marker-end="url(#arrowPurple)" />
+              </g>
+
+              <!-- NODES -->
+              <g class="arch-node" data-node="edge">
+                <rect x="20" y="76" width="175" height="74" rx="10" class="node-box" />
+                <text x="34" y="100" class="node-tag">EDGE & DNS</text>
+                <text x="34" y="120" class="node-title">Route 53 + AWS WAF</text>
+                <text x="34" y="137" class="node-sub">TLS 1.3 · DDoS Shield</text>
+              </g>
+
+              <g class="arch-node" data-node="cicd">
+                <rect x="20" y="192" width="195" height="76" rx="10" class="node-box" />
+                <text x="34" y="215" class="node-tag">CI PIPELINE</text>
+                <text x="34" y="235" class="node-title">GitLab CI + Docker</text>
+                <text x="34" y="252" class="node-sub">Build · Trivy Scan · ECR</text>
+              </g>
+
+              <g class="arch-node" data-node="argocd">
+                <rect x="20" y="318" width="195" height="84" rx="10" class="node-box node-gitops" />
+                <text x="34" y="342" class="node-tag">GITOPS CD ENGINE</text>
+                <text x="34" y="362" class="node-title">Argo CD + Terraform</text>
+                <text x="34" y="380" class="node-sub">Auto-Sync · Drift Self-Heal</text>
+              </g>
+
+              <g class="arch-node" data-node="alb">
+                <rect x="290" y="84" width="175" height="66" rx="9" class="node-box" />
+                <text x="303" y="105" class="node-tag">INGRESS</text>
+                <text x="303" y="124" class="node-title">Application LB (ALB)</text>
+                <text x="303" y="140" class="node-sub">Path Routing · Health Checks</text>
+              </g>
+
+              <g class="arch-node" data-node="nat">
+                <rect x="290" y="192" width="175" height="74" rx="9" class="node-box" />
+                <text x="303" y="214" class="node-tag">EGRESS & ACCESS</text>
+                <text x="303" y="233" class="node-title">NAT GW + SSM Bastion</text>
+                <text x="303" y="250" class="node-sub">Controlled Outbound · Zero SSH</text>
+              </g>
+
+              <g class="arch-node" data-node="eks">
+                <rect x="525" y="84" width="215" height="68" rx="9" class="node-box" />
+                <text x="538" y="105" class="node-tag">ORCHESTRATION</text>
+                <text x="538" y="124" class="node-title">Kubernetes workload reference</text>
+                <text x="538" y="141" class="node-sub">HPA Autoscaling · Liveness Probes</text>
+              </g>
+
+              <g class="arch-node" data-node="app">
+                <rect x="525" y="192" width="215" height="74" rx="9" class="node-box" />
+                <text x="538" y="214" class="node-tag">WORKLOAD PODS</text>
+                <text x="538" y="233" class="node-title">Laravel API + Vue + Redis</text>
+                <text x="538" y="250" class="node-sub">PHP-FPM · Nginx · Queue Workers</text>
+              </g>
+
+              <g class="arch-node" data-node="rds">
+                <rect x="798" y="84" width="190" height="68" rx="9" class="node-box" />
+                <text x="811" y="105" class="node-tag">RELATIONAL DB</text>
+                <text x="811" y="124" class="node-title">Multi-AZ RDS MySQL</text>
+                <text x="811" y="141" class="node-sub">Read Replica · Automated Snapshots</text>
+              </g>
+
+              <g class="arch-node" data-node="storage">
+                <rect x="798" y="192" width="190" height="74" rx="9" class="node-box" />
+                <text x="811" y="214" class="node-tag">OBJECT & CACHE</text>
+                <text x="811" y="233" class="node-title">S3 / GCS + ElastiCache</text>
+                <text x="811" y="250" class="node-sub">KMS Encrypted · VPC Endpoints</text>
+              </g>
+
+              <g class="arch-node" data-node="prometheus">
+                <rect x="275" y="346" width="205" height="46" rx="8" class="node-box" />
+                <text x="288" y="366" class="node-title" font-size="12">Metrics collection reference</text>
+                <text x="288" y="382" class="node-sub">Pod, CPU, Latency & Queue Metrics</text>
+              </g>
+
+              <g class="arch-node" data-node="grafana">
+                <rect x="498" y="346" width="195" height="46" rx="8" class="node-box" />
+                <text x="511" y="366" class="node-title" font-size="12">Dashboard and alerting reference</text>
+                <text x="511" y="382" class="node-sub">SLO Dashboards · Pager/Slack Alerts</text>
+              </g>
+
+              <g class="arch-node" data-node="security">
+                <rect x="712" y="346" width="290" height="46" rx="8" class="node-box" />
+                <text x="725" y="366" class="node-title" font-size="12">IAM IRSA · Secrets Manager · Flow Logs</text>
+                <text x="725" y="382" class="node-sub">Least-Privilege Roles · CloudWatch Logs</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Live Node Inspector Panel -->
+          <div class="node-inspector" id="nodeInspector">
+            <div class="inspector-meta">
+              <span class="badge-pill" id="inspTag">ORCHESTRATION & RUNTIME</span>
+              <h3 id="inspTitle">Kubernetes workload lab / reference design</h3>
+            </div>
+            <p id="inspDesc">Private-subnet worker nodes run stateless PHP-FPM/Nginx and queue worker containers behind readiness/liveness probes, pulling images from ECR via VPC endpoints to eliminate unnecessary NAT gateway data transfer fees.</p>
+            <div class="inspector-links">
+              <a href="#projects" class="inspect-link" id="inspLabLink">→ Related Lab: k8s-workload-resilience-demo</a>
+              <a href="#playbooks" class="inspect-link" id="inspPlayLink">→ Triage Playbook: 502 / Timeout Spike</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></details>
+<details class="tech-module" id="aws-live-flows"><summary><span><strong>System design blueprints</strong><span class="module-caption">Four reference patterns for AWS, Kubernetes and edge routing.</span></span><span class="module-indicator" aria-hidden="true"></span></summary><div class="technical-module-content">
+      <div class="container">
+        <div class="section-head section-head-flex">
+          <div>
+            <p class="section-desc">Explore four illustrative AWS and edge architecture patterns. These are design references and starter IaC concepts, not deployed production systems.</p>
+          </div>
+          <div class="filter-bar" id="blueprintTabs">
+            <button class="filter-btn active" data-bp="vpc">01 · VPC + Terraform/Ansible</button>
+            <button class="filter-btn" data-bp="laravel">02 · Laravel ECR + K8s/Helm</button>
+            <button class="filter-btn" data-bp="eks">03 · EKS HPA + Prometheus</button>
+            <button class="filter-btn" data-bp="edge">04 · Cloudflare Edge + DR</button>
+          </div>
+        </div>
+
+        <div class="arch-wrapper glass-card">
+          <div class="arch-status-bar">
+            <span class="live-indicator"><span class="pulse"></span> ACTIVE BLUEPRINT: <strong id="bpStatusTitle">01 · AWS Multi-AZ VPC (192.168.0.0/18) + Terraform & Ansible</strong></span>
+            <span class="arch-hint" id="bpCidrTag">CIDR: 192.168.0.0/18 • IaC + SSM</span>
+          </div>
+
+          <div class="svg-scroll-container" id="bpViewport">
+            <!-- Blueprint 1: AWS VPC + Terraform & Ansible -->
+            <div class="bp-pane active" data-bp-pane="vpc">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" class="arch-svg">
+                <rect fill="#050811" width="920" height="380" rx="12"/>
+                <rect fill="#0f172a" stroke="#334155" stroke-width="2" stroke-dasharray="6 4" x="250" y="25" width="645" height="330" rx="12"/>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" x="268" y="48">AWS VPC (192.168.0.0/18) — Multi-AZ Architecture</text>
+                <rect fill="#131c31" stroke="#a78bfa" stroke-width="1.5" rx="8" x="25" y="55" width="175" height="65"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="40" y="82">Terraform CLI</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="40" y="100">S3 State + DynamoDB</text>
+                <rect fill="#131c31" stroke="#a78bfa" stroke-width="1.5" rx="8" x="25" y="155" width="175" height="65"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="40" y="182">Ansible Playbooks</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="40" y="200">SSM Dynamic Inventory</text>
+                <rect fill="#131c31" stroke="#38bdf8" stroke-width="1.5" rx="8" x="25" y="265" width="175" height="65"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="40" y="292">HTTPS Client Traffic</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="40" y="310">TLS 1.3 / Port 443</text>
+                <rect fill="#131c31" stroke="#38bdf8" stroke-width="1.5" rx="8" x="280" y="165" width="165" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="295" y="195">IGW + Public ALB</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="295" y="215">192.168.1.0/26 (NACL)</text>
+                <rect fill="#131c31" stroke="#38bdf8" stroke-width="1.5" rx="8" x="505" y="110" width="170" height="80"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="520" y="140">Private EC2 Cluster</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="520" y="160">Nginx + App (SG: 8080)</text>
+                <rect fill="#131c31" stroke="#38bdf8" stroke-width="1.5" rx="8" x="505" y="235" width="170" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="520" y="265">NAT Gateway</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="520" y="285">Outbound OS Patches</text>
+                <rect fill="#131c31" stroke="#34d399" stroke-width="1.5" rx="8" x="720" y="110" width="155" height="80"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="735" y="140">RDS MySQL Multi-AZ</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="735" y="160">Encrypted / Port 3306</text>
+                <rect fill="#131c31" stroke="#a78bfa" stroke-width="1.5" rx="8" x="720" y="235" width="155" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="735" y="265">CloudWatch Agent</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="735" y="285">Metrics &amp; VPC Flow Logs</text>
+                <path class="flow-line flow-purple" d="M 200 87 L 280 87 L 280 165"/>
+                <path class="flow-line flow-purple" d="M 200 187 L 360 187 L 360 140 L 505 140"/>
+                <path class="flow-line flow-green" d="M 200 297 L 250 297 L 250 202 L 280 202"/>
+                <path class="flow-line flow-green" d="M 445 195 L 475 195 L 475 150 L 505 150"/>
+                <path class="flow-line flow-green" d="M 675 150 L 720 150"/>
+                <path class="flow-line flow-purple" d="M 590 190 L 590 235"/>
+                <path class="flow-line flow-purple" d="M 675 272 L 720 272"/>
+              </svg>
+            </div>
+
+            <!-- Blueprint 2: Laravel ECR + Kubernetes/Helm -->
+            <div class="bp-pane" data-bp-pane="laravel">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" class="arch-svg">
+                <rect fill="#050811" width="920" height="380" rx="12"/>
+                <rect fill="#0f172a" stroke="#38bdf8" stroke-width="2" stroke-dasharray="6 4" x="260" y="25" width="635" height="330" rx="12"/>
+                <text fill="#38bdf8" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" x="278" y="48">Kubernetes Cluster — cal2-app Namespace (Helm v3 + Amazon ECR)</text>
+                <rect fill="#131c31" stroke="#39c5cf" stroke-width="1.5" rx="8" x="25" y="55" width="185" height="65"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="40" y="82">GitLab CI/CD</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="40" y="100">PHPUnit + Multi-Stage Build</text>
+                <rect fill="#131c31" stroke="#39c5cf" stroke-width="1.5" rx="8" x="25" y="155" width="185" height="65"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="40" y="182">Amazon ECR</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="40" y="200">us-east-1 / cal2-app:v1.4</text>
+                <rect fill="#131c31" stroke="#39c5cf" stroke-width="1.5" rx="8" x="25" y="255" width="185" height="65"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="40" y="282">Helm Chart Release</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="40" y="300">Readiness-Aware RollingSync</text>
+                <rect fill="#131c31" stroke="#38bdf8" stroke-width="1.5" rx="8" x="290" y="155" width="165" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="305" y="185">Nginx Ingress</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="305" y="205">TLS + ClusterIP Service</text>
+                <rect fill="#131c31" stroke="#38bdf8" stroke-width="1.5" rx="8" x="505" y="75" width="175" height="65"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="520" y="102">Laravel Pod #1</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="520" y="120">PHP-FPM + Nginx [Ready]</text>
+                <rect fill="#131c31" stroke="#38bdf8" stroke-width="1.5" rx="8" x="505" y="160" width="175" height="65"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="520" y="187">Laravel Pod #2</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="520" y="205">PHP-FPM + Nginx [Ready]</text>
+                <rect fill="#131c31" stroke="#38bdf8" stroke-width="1.5" rx="8" x="505" y="245" width="175" height="65"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="520" y="272">Queue Worker Pod</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="520" y="290">Laravel Horizon Jobs</text>
+                <rect fill="#131c31" stroke="#34d399" stroke-width="1.5" rx="8" x="725" y="100" width="150" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="740" y="130">MySQL StatefulSet</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="740" y="150">EBS PersistentVolume</text>
+                <rect fill="#131c31" stroke="#34d399" stroke-width="1.5" rx="8" x="725" y="215" width="150" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="740" y="245">Redis Cache Pod</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="740" y="265">Sessions &amp; Queues</text>
+                <path class="flow-line flow-cyan" d="M 117 120 L 117 155"/>
+                <path class="flow-line flow-cyan" d="M 117 220 L 117 255"/>
+                <path class="flow-line flow-cyan" d="M 210 287 L 480 287 L 480 107 L 505 107"/>
+                <path class="flow-line flow-green" d="M 455 192 L 505 192"/>
+                <path class="flow-line flow-green" d="M 455 180 L 480 180 L 480 115 L 505 115"/>
+                <path class="flow-line flow-green" d="M 680 107 L 702 107 L 702 137 L 725 137"/>
+                <path class="flow-line flow-green" d="M 680 192 L 702 192 L 702 252 L 725 252"/>
+                <path class="flow-line flow-green" d="M 680 277 L 725 265"/>
+              </svg>
+            </div>
+
+            <!-- Blueprint 3: AWS EKS HPA + Prometheus/Grafana -->
+            <div class="bp-pane" data-bp-pane="eks">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" class="arch-svg">
+                <rect fill="#050811" width="920" height="380" rx="12"/>
+                <rect fill="#0f172a" stroke="#f0883e" stroke-width="2" stroke-dasharray="6 4" x="25" y="25" width="870" height="330" rx="12"/>
+                <text fill="#f0883e" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" x="45" y="48">AWS EKS Auto-Scaling &amp; Observability Control Loop (Terraform + Helm)</text>
+                <rect fill="#131c31" stroke="#f0883e" stroke-width="1.5" rx="8" x="45" y="95" width="170" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="60" y="125">Traffic Surge (ALB)</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="60" y="145">Example: 2,400 req/s</text>
+                <rect fill="#131c31" stroke="#f0883e" stroke-width="1.5" rx="8" x="45" y="220" width="170" height="85"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="60" y="250">HPA Controller</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="60" y="270">Metrics Server API</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="60" y="286">Scale: 2 -&gt; 6 Replicas</text>
+                <rect fill="#131c31" stroke="#34d399" stroke-width="1.5" rx="8" x="285" y="75" width="175" height="60"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="300" y="100">App Pod Replica 1-2</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="300" y="118">Baseline Active</text>
+                <rect fill="#131c31" stroke="#34d399" stroke-width="1.5" rx="8" x="285" y="155" width="175" height="60"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="300" y="180">App Pod Replica 3-4</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="300" y="198">HPA Burst Provisioned</text>
+                <rect fill="#131c31" stroke="#34d399" stroke-width="1.5" rx="8" x="285" y="235" width="175" height="60"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="300" y="260">App Pod Replica 5-6</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="300" y="278">HPA Burst Provisioned</text>
+                <rect fill="#131c31" stroke="#fbbf24" stroke-width="1.5" rx="8" x="525" y="135" width="165" height="85"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="540" y="165">Prometheus Server</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="540" y="185">Scrapes /metrics (15s)</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="540" y="201">kube-prometheus-stack</text>
+                <rect fill="#131c31" stroke="#fbbf24" stroke-width="1.5" rx="8" x="730" y="80" width="145" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="745" y="110">Grafana UI</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="745" y="130">Simulated latency &amp; CPU</text>
+                <rect fill="#131c31" stroke="#fbbf24" stroke-width="1.5" rx="8" x="730" y="205" width="145" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="745" y="235">Alertmanager</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="745" y="255">Slack / Webhook SLA</text>
+                <path class="flow-line flow-orange" d="M 130 170 L 130 220"/>
+                <path class="flow-line flow-orange" d="M 215 132 L 285 105"/>
+                <path class="flow-line flow-orange" d="M 215 262 L 285 185"/>
+                <path class="flow-line flow-orange" d="M 215 275 L 285 265"/>
+                <path class="flow-line flow-amber" d="M 460 105 L 495 105 L 495 165 L 525 165"/>
+                <path class="flow-line flow-amber" d="M 460 185 L 525 185"/>
+                <path class="flow-line flow-amber" d="M 460 265 L 495 265 L 495 200 L 525 200"/>
+                <path class="flow-line flow-amber" d="M 690 160 L 730 118"/>
+                <path class="flow-line flow-amber" d="M 690 195 L 730 242"/>
+              </svg>
+            </div>
+
+            <!-- Blueprint 4: Cloudflare Edge + AWS DR Failover -->
+            <div class="bp-pane" data-bp-pane="edge">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" class="arch-svg">
+                <rect fill="#050811" width="920" height="380" rx="12"/>
+                <rect fill="#0f172a" stroke="#a78bfa" stroke-width="2" stroke-dasharray="6 4" x="255" y="25" width="375" height="330" rx="12"/>
+                <text fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" x="275" y="48">Cloudflare Anycast Edge &amp; AWS Multi-Region Failover</text>
+                <rect fill="#131c31" stroke="#f78166" stroke-width="1.5" rx="8" x="25" y="145" width="175" height="85"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="40" y="175">Global End Users</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="40" y="195">Anycast Geo-DNS</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="40" y="211">HTTP/3 + TLS 1.3</text>
+                <rect fill="#131c31" stroke="#f78166" stroke-width="1.5" rx="8" x="285" y="85" width="315" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="305" y="115">Cloudflare Worker Router</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="305" y="135">Header Injection + Path Rewrite + WAF</text>
+                <rect fill="#131c31" stroke="#f78166" stroke-width="1.5" rx="8" x="285" y="215" width="315" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="305" y="245">Active Health-Check Monitor</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="305" y="265">10s Probe -&gt; Auto-Failover Zero DNS Lag</text>
+                <rect fill="#131c31" stroke="#34d399" stroke-width="1.5" rx="8" x="675" y="70" width="215" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="690" y="100">Primary: AWS EC2 + Nginx</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="690" y="120">Docker API + Laravel Backend</text>
+                <rect fill="#131c31" stroke="#34d399" stroke-width="1.5" rx="8" x="675" y="165" width="215" height="70"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="690" y="193">Static CDN: GitHub / S3</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="690" y="213">Edge Cached Assets (99.9% Hit)</text>
+                <rect fill="#131c31" stroke="#94a3b8" stroke-width="1.5" rx="8" x="675" y="255" width="215" height="75"/>
+                <text fill="#f8fafc" font-family="Inter, sans-serif" font-size="13" font-weight="600" x="690" y="285">Standby AWS DR Region</text>
+                <text fill="#94a3b8" font-family="JetBrains Mono, monospace" font-size="10" x="690" y="305">Hot Standby Failover Origin</text>
+                <path class="flow-line flow-green" d="M 200 187 L 245 187 L 245 122 L 285 122"/>
+                <path class="flow-line flow-green" d="M 600 112 L 675 107"/>
+                <path class="flow-line flow-green" d="M 600 135 L 640 135 L 640 200 L 675 200"/>
+                <path class="flow-line flow-amber" d="M 600 255 L 640 255 L 640 292 L 675 292"/>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Blueprint Summary & Starter Config Drawer -->
+          <div class="node-inspector bp-details-grid">
+            <div>
+              <span class="badge-pill" id="bpBadge">VPC · TERRAFORM · ANSIBLE</span>
+              <h3 id="bpTitle">Isolated Multi-AZ VPC (192.168.0.0/18) with SSM & RDS</h3>
+              <p id="bpDesc">Provisions segmented public (192.168.1.0/26) and private (192.168.2.0/24) tiers via Terraform with S3/DynamoDB state locking, while Ansible configures Nginx and CloudWatch agents over zero-SSH AWS SSM dynamic inventory.</p>
+            </div>
+            <pre class="bp-code-box"><code id="bpCodeSnippet">resource "aws_vpc" "main" {
+  cidr_block           = "192.168.0.0/18"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+  tags = { Name = "reference-demo-vpc" }
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div></details>
+<details class="tech-module" id="visual-gallery"><summary><span><strong>Cluster and telemetry lab</strong><span class="module-caption">Simulated pod, database and infrastructure visualizations.</span></span><span class="module-indicator" aria-hidden="true"></span></summary><div class="technical-module-content">
+      <div class="container">
+        <div class="section-head section-head-flex">
+          <div>
+            <p class="section-desc">Animated reference visuals and zoomable high-level cloud architecture diagrams.</p>
+          </div>
+          <div class="live-pill-badge">
+            SIMULATED TELEMETRY
+          </div>
+        </div>
+
+        <div class="visual-gallery-grid">
+          <!-- Card 1: Featured High-Res AWS Architecture Blueprint (Included in ZIP as aws-architecture.png) -->
+          <article class="glass-card visual-card featured-visual" tabindex="0" role="button" aria-label="Expand AWS architecture blueprint" data-lightbox="aws-architecture.png" data-caption="AWS Multi-Tier Network & DevOps Pipeline Architecture — S. Patra DevOps Labs">
+            <div class="visual-frame blueprint-frame">
+              <img src="aws-architecture.png"
+                   onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                   alt="AWS Multi-Tier Network & DevOps Pipeline Architecture"
+                   class="visual-img" />
+              <div class="blueprint-fallback" style="display:none;">
+                <span class="badge-pill">SYSTEM DESIGN BLUEPRINT</span>
+                <h4>AWS Multi-Tier VPC & CI/CD Topology</h4>
+                <p>Ensure <code>aws-architecture.png</code> is in your repo root next to <code>index.html</code>.</p>
+              </div>
+              <div class="visual-overlay">
+                <span class="zoom-badge">🔍 Click to Inspect Full High-Res Blueprint</span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">High-Level Architecture Blueprint</span>
+                <h3>AWS Multi-Tier VPC & DevOps Pipeline</h3>
+              </div>
+              <p>End-to-end topology showing GitLab CI/Docker builds, Terraform/Ansible IaC, Route 53 + WAF + ALB ingress, Multi-AZ EKS/Laravel private tiers, and Prometheus/Grafana observability.</p>
+            </div>
+          </article>
+
+          <!-- Card 2: Live Animated Kubernetes Pod & Node Grid -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-kubernetes-plain"></i> k8s-lab-visualization</span>
+                <span class="hud-green">● ILLUSTRATIVE POD GRID</span>
+              </div>
+              <div class="k8s-live-grid" id="k8sLiveGrid"></div>
+              <div class="hud-bottom">
+                <span>GitOps sync: <strong>Concept</strong></span>
+                <span>HPA: <strong>Example metric</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Simulated Cluster Snapshot</span>
+                <h3>Kubernetes Self-Healing & Pod Heartbeat</h3>
+              </div>
+              <p>Simulated pod health matrix showing rolling readiness checks, Argo CD drift reconciliation, and auto-scaling across availability zones.</p>
+            </div>
+          </article>
+
+          <!-- Card 3: Live Animated Grafana / Prometheus Telemetry Waveform -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-grafana-plain"></i> grafana-slo-monitor</span>
+                <span class="hud-cyan" id="liveLatencyReadout">p95: 38ms</span>
+              </div>
+              <canvas id="telemetryCanvas" width="460" height="145"></canvas>
+              <div class="hud-bottom">
+                <span>Prometheus Scrape: <strong>15s</strong></span>
+                <span>5xx Rate: <strong>0.00%</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Simulated Observability</span>
+                <h3>Prometheus & Grafana Latency Telemetry</h3>
+              </div>
+              <p>Continuous metric stream tracking ALB ingress throughput, PHP-FPM worker latency, and MySQL query response times.</p>
+            </div>
+          </article>
+
+          <!-- Card 4: Live GitOps Matrix Pipeline Stream -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-argocd-plain"></i> gitops-sync-daemon</span>
+                <span class="hud-green">REV: a84f21c</span>
+              </div>
+              <div class="gitops-live-stages">
+                <div class="g-stage active">
+                  <i class="devicon-gitlab-plain"></i>
+                  <span>GitLab CI</span>
+                  <small>Test & Build</small>
+                </div>
+                <div class="g-beam"><span></span></div>
+                <div class="g-stage active">
+                  <i class="devicon-docker-plain"></i>
+                  <span>ECR Scan</span>
+                  <small>0 CVEs</small>
+                </div>
+                <div class="g-beam"><span></span></div>
+                <div class="g-stage active">
+                  <i class="devicon-argocd-plain"></i>
+                  <span>Argo CD</span>
+                  <small>Synced</small>
+                </div>
+                <div class="g-beam"><span></span></div>
+                <div class="g-stage active">
+                  <i class="devicon-kubernetes-plain"></i>
+                  <span>EKS Rollout</span>
+                  <small>Rolling update</small>
+                </div>
+              </div>
+              <div class="hud-bottom">
+                <span>Terraform State: <strong>Locked (S3)</strong></span>
+                <span>Drift: <strong>0 Detected</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Illustrative CI/CD Pipeline</span>
+                <h3>Declarative GitOps Delivery Stream</h3>
+              </div>
+              <p>Automated artifact promotion from Git commit to vulnerability-scanned Docker image and Argo CD cluster convergence.</p>
+            </div>
+          </article>
+
+          <!-- Card 5: Live VPC Packet Router & Firewall Matrix -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-amazonwebservices-plain-wordmark"></i> vpc-flow-logs-live</span>
+                <span class="hud-green" id="livePpsReadout">1,420 req/s</span>
+              </div>
+              <div class="vpc-packet-matrix" id="vpcPacketMatrix">
+                <div class="pkt-row"><span class="pkt-allow">ALLOW</span><code>443/TCP  0.0.0.0/0 → ALB-AZ1 (10.0.1.14)</code><span class="pkt-ms">2ms</span></div>
+                <div class="pkt-row"><span class="pkt-allow">ALLOW</span><code>9000/TCP ALB-SG → EKS-Pod (10.0.10.42)</code><span class="pkt-ms">4ms</span></div>
+                <div class="pkt-row"><span class="pkt-allow">ALLOW</span><code>3306/TCP EKS-SG → RDS-Priv (10.0.20.8)</code><span class="pkt-ms">1ms</span></div>
+                <div class="pkt-row"><span class="pkt-deny">BLOCK</span><code>22/TCP   185.220.x.x → Bastion-SG (DROP)</code><span class="pkt-ms">WAF</span></div>
+              </div>
+              <div class="hud-bottom">
+                <span>Security Groups: <strong>Stateful</strong></span>
+                <span>NACLs: <strong>Enforced</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Live Network Telemetry</span>
+                <h3>AWS VPC Flow Logs & Security Group Stream</h3>
+              </div>
+              <p>Live packet inspection showing least-privilege tier isolation from public ALB ingress down to private RDS port 3306 while dropping unauthorized probes.</p>
+            </div>
+          </article>
+
+          <!-- Card 6: Live Multi-AZ RDS MySQL & Redis Replication Pulse -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-mysql-plain"></i> rds-mysql-multi-az</span>
+                <span class="hud-cyan" id="liveReplicaLag">Replica Lag: 0.4ms</span>
+              </div>
+              <div class="db-sync-visual">
+                <div class="db-node primary-db">
+                  <i class="devicon-mysql-plain"></i>
+                  <strong>RDS Primary (AZ-A)</strong>
+                  <span>Writes + InnoDB Pool</span>
+                </div>
+                <div class="db-sync-pipe">
+                  <div class="sync-pulse-dot"></div>
+                  <small>Sync Replication</small>
+                </div>
+                <div class="db-node replica-db">
+                  <i class="devicon-redis-plain"></i>
+                  <strong>Read Replica + Redis</strong>
+                  <span>SELECT + Queue Cache</span>
+                </div>
+              </div>
+              <div class="hud-bottom">
+                <span>S3 Snapshot: <strong>Verified (02:00 UTC)</strong></span>
+                <span>Connections: <strong>48 / 250</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Live Data Tier Sync</span>
+                <h3>Multi-AZ MySQL Replication & Redis Cache</h3>
+              </div>
+              <p>Synchronous standby failover paired with read-replica query offloading, Redis queue workers, and encrypted S3 backup verification.</p>
+            </div>
+          </article>
+
+          <!-- Card 7: Live Terraform & Ansible Drift-Free Convergence Loop -->
+          <article class="glass-card visual-card">
+            <div class="visual-frame live-canvas-frame">
+              <div class="hud-top">
+                <span><i class="devicon-terraform-plain"></i> iac-reconcile-loop</span>
+                <span class="hud-green">DRIFT: 0 RESOURCES</span>
+              </div>
+              <div class="iac-live-bars">
+                <div class="iac-bar-row">
+                  <span>Terraform VPC/EKS</span>
+                  <div class="iac-track"><div class="iac-fill" style="width: 100%"></div></div>
+                  <code>100%</code>
+                </div>
+                <div class="iac-bar-row">
+                  <span>Ansible CIS Hardening</span>
+                  <div class="iac-track"><div class="iac-fill" style="width: 100%"></div></div>
+                  <code>100%</code>
+                </div>
+                <div class="iac-bar-row">
+                  <span>K8s Readiness Probes</span>
+                  <div class="iac-track"><div class="iac-fill" style="width: 100%"></div></div>
+                  <code>12/12</code>
+                </div>
+                <div class="iac-bar-row">
+                  <span>Prometheus Targets</span>
+                  <div class="iac-track"><div class="iac-fill" style="width: 100%"></div></div>
+                  <code>UP</code>
+                </div>
+              </div>
+              <div class="hud-bottom">
+                <span>State Backend: <strong>S3 + DynamoDB Lock</strong></span>
+                <span>Idempotent: <strong>Verified</strong></span>
+              </div>
+            </div>
+            <div class="visual-meta">
+              <div class="visual-header">
+                <span class="badge-pill">Live IaC Convergence</span>
+                <h3>Terraform + Ansible Infrastructure State</h3>
+              </div>
+              <p>Continuous state verification ensuring cloud networking, Linux sysctl/SSH hardening, and Kubernetes manifests remain identical across environments.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div></details>
+<details class="tech-module" id="cloud-matrix"><summary><span><strong>Cloud service reference</strong><span class="module-caption">Compare AWS and GCP infrastructure primitives.</span></span><span class="module-indicator" aria-hidden="true"></span></summary><div class="technical-module-content">
+      <div class="container">
+        <div class="section-head section-head-flex">
+          <div>
+            <p class="section-desc">A conceptual comparison of common cloud primitives for architecture discussions; it does not imply hands-on GCP or GKE delivery experience.</p>
+          </div>
+          <div class="filter-bar" id="cloudLensBar">
+            <button class="filter-btn active" data-lens="side-by-side">Side-by-Side</button>
+            <button class="filter-btn" data-lens="aws">AWS Focus</button>
+            <button class="filter-btn" data-lens="gcp">GCP Focus</button>
+          </div>
+        </div>
+
+        <div class="cloud-grid" id="cloudGrid">
+          <div class="glass-card cloud-card" data-provider="both">
+            <span class="badge-pill">Networking & Perimeter</span>
+            <h3>Virtual Network & Egress</h3>
+            <div class="cloud-pair">
+              <div class="provider-row aws-row"><strong>AWS:</strong> VPC, Public/Private Subnets, NAT Gateway, Security Groups</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> VPC (Global), Regional Subnets, Cloud NAT, Firewall Rules</div>
+            </div>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Isolate databases in private subnets and route container registry/S3 traffic over private VPC endpoints.</p>
+          </div>
+
+          <div class="glass-card cloud-card" data-provider="both">
+            <span class="badge-pill">Compute, Containers & GitOps</span>
+            <h3>VMs, Kubernetes & Registries</h3>
+            <div class="cloud-pair">
+              <div class="provider-row aws-row"><strong>AWS:</strong> EC2, ECS / EKS, ECR, Application Load Balancer (ALB)</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> Compute Engine, GKE, Artifact Registry, Cloud Load Balancing</div>
+            </div>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Standardize Helm/Kustomize manifests with Argo CD so cluster rollouts behave identically on EKS or GKE.</p>
+          </div>
+
+          <div class="glass-card cloud-card" data-provider="both">
+            <span class="badge-pill">Storage & Relational DB</span>
+            <h3>Object Storage & Managed MySQL</h3>
+            <div class="cloud-pair">
+              <div class="provider-row aws-row"><strong>AWS:</strong> Amazon S3, Multi-AZ Amazon RDS (MySQL), ElastiCache</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> Cloud Storage (GCS), Cloud SQL for MySQL, Memorystore</div>
+            </div>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Enforce automated backups, test point-in-time restores, and index high-frequency SQL queries before scaling CPU.</p>
+          </div>
+
+          <div class="glass-card cloud-card" data-provider="both">
+            <span class="badge-pill">Identity & Telemetry</span>
+            <h3>IAM, Secrets & Observability</h3>
+            <div class="cloud-pair">
+              <div class="provider-row aws-row"><strong>AWS:</strong> IAM Roles (IRSA), Secrets Manager, CloudWatch + Prometheus/Grafana</div>
+              <div class="provider-row gcp-row"><strong>GCP:</strong> Service Accounts (Workload Identity), Secret Manager, Cloud Monitoring</div>
+            </div>
+            <p class="cloud-note"><strong>Ops takeaway:</strong> Eliminate static access keys using pod-level workload identity and centralize metrics into Grafana.</p>
+          </div>
+        </div>
+      </div>
+    </div></details>
+<details class="tech-module" id="playbooks"><summary><span><strong>Diagnostic playbooks</strong><span class="module-caption">Investigate gateway errors, drift, egress costs and database contention.</span></span><span class="module-indicator" aria-hidden="true"></span></summary><div class="technical-module-content">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-desc">Illustrative troubleshooting approaches based on infrastructure and application engineering concepts. These are reference scenarios, not claims of specific production incidents or measured outcomes.</p>
+        </div>
+
+        <div class="pipeline-flow" id="playbookTabs">
+          <button class="pipe-node active" data-play="502">
+            <span class="pipe-step">INCIDENT 01</span>
+            <strong>502 / Timeout Spike</strong>
+            <span>ALB · Pods · MySQL</span>
+          </button>
+          <span class="pipe-arrow">→</span>
+          <button class="pipe-node" data-play="drift">
+            <span class="pipe-step">GITOPS 02</span>
+            <strong>Config / Pod Drift</strong>
+            <span>Argo CD · Terraform · K8s</span>
+          </button>
+          <span class="pipe-arrow">→</span>
+          <button class="pipe-node" data-play="nat">
+            <span class="pipe-step">FINOPS 03</span>
+            <strong>NAT & Egress Spike</strong>
+            <span>VPC Endpoints · S3/ECR</span>
+          </button>
+          <span class="pipe-arrow">→</span>
+          <button class="pipe-node" data-play="sql">
+            <span class="pipe-step">DB OPS 04</span>
+            <strong>MySQL Lock / Lag</strong>
+            <span>EXPLAIN · Indexes · Pool</span>
+          </button>
+        </div>
+
+        <div class="glass-card pipeline-detail" id="playbookDetail">
+          <div class="detail-top">
+            <span class="badge-pill">Scenario 01 • Latency & Gateway Errors</span>
+            <h3>Isolating Edge vs. Application vs. MySQL Bottlenecks</h3>
+          </div>
+          <p><strong>Triage sequence:</strong> Inspect ALB/Ingress 5xx target metrics and Grafana latency percentiles first → check PHP-FPM worker saturation and Laravel logs → inspect MySQL active threads, row locks, and slow query logs before blindly scaling nodes.</p>
+          <div class="detail-bottom">
+            <div class="chip-group">
+              <span>Grafana / CloudWatch</span><span>ALB Target Health</span><span>Laravel Logs</span><span>MySQL Processlist</span>
+            </div>
+            <a href="#projects" class="inspect-link">→ See Lab: mysql-backup-triage-toolkit</a>
+          </div>
+        </div>
+      </div>
+    </div></details>
+<details class="tech-module" id="stack"><summary><span><strong>Engineering capabilities</strong><span class="module-caption">Infrastructure, CI/CD, observability and application engineering.</span></span><span class="module-indicator" aria-hidden="true"></span></summary><div class="technical-module-content">
+      <div class="container">
+        <div class="section-head">
+          </div>
+        <div class="bento-grid">
+          <div class="glass-card">
+            <div class="stack-icons">
+              <i class="devicon-amazonwebservices-plain-wordmark" title="AWS"></i>
+              <i class="devicon-googlecloud-plain" title="GCP"></i>
+              <i class="devicon-terraform-plain" title="Terraform"></i>
+              <i class="devicon-ansible-plain" title="Ansible"></i>
+            </div>
+            <h3>Cloud & Infrastructure as Code</h3>
+            <p class="card-sub">Multi-AZ VPC architecture, IAM hardening & automated provisioning</p>
+            <div class="chip-group">
+              <span>AWS VPC / EC2 / RDS</span><span>S3 / IAM / ALB</span><span>GCP VPC / GKE</span><span>Terraform</span><span>Ansible</span><span>Linux / Bash</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="stack-icons">
+              <i class="devicon-kubernetes-plain" title="Kubernetes"></i>
+              <i class="devicon-argocd-plain" title="Argo CD"></i>
+              <i class="devicon-docker-plain" title="Docker"></i>
+              <i class="devicon-gitlab-plain" title="GitLab CI/CD"></i>
+            </div>
+            <h3>Kubernetes, GitOps & CI/CD</h3>
+            <p class="card-sub">Container pipelines, declarative sync & resilient rollouts</p>
+            <div class="chip-group">
+              <span>Docker</span><span>Kubernetes</span><span>Argo CD</span><span>Helm</span><span>GitLab CI/CD</span><span>GitHub Actions</span>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="stack-icons">
+              <i class="devicon-prometheus-original" title="Prometheus"></i>
+              <i class="devicon-grafana-plain" title="Grafana"></i>
+              <i class="devicon-linux-plain" title="Linux Telemetry"></i>
+            </div>
+            <h3>Monitoring & Observability</h3>
+            <p class="card-sub">Metrics scraping, alerting & log correlation</p>
+            <div class="chip-group">
+              <span>Prometheus</span><span>Grafana</span><span>Alertmanager</span><span>AWS CloudWatch</span><span>VPC Flow Logs</span><span>Node Exporter</span>
+            </div>
+          </div>
+
+          <div class="glass-card highlight-border">
+            <div class="stack-icons">
+              <i class="devicon-laravel-original" title="Laravel"></i>
+              <i class="devicon-vuejs-plain" title="Vue.js"></i>
+              <i class="devicon-mysql-plain" title="MySQL"></i>
+              <i class="devicon-redis-plain" title="Redis"></i>
+            </div>
+            <h3>Laravel, Vue.js & MySQL</h3>
+            <p class="card-sub">Full-stack runtime fluency for deep root-cause debugging</p>
+            <div class="chip-group">
+              <span>Laravel</span><span>Vue.js</span><span>MySQL Tuning</span><span>Redis Queues</span><span>PHP-FPM / Nginx</span><span>REST APIs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div></details></div><!-- Fullscreen Blueprint Lightbox Modal -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" aria-hidden="true">
+    <div class="lightbox-modal">
+      <div class="lightbox-bar">
+        <span id="lightboxCaption">Architecture Blueprint</span>
+        <button type="button" class="close-drawer" id="closeLightbox">✕ Close</button>
+      </div>
+      <img id="lightboxImg" src="" alt="Expanded Architecture Blueprint" />
+    </div>
+  </div></section>
+<section class="section" id="incident"><div class="section-head"><h2>Incident room</h2><p>A browser-based site reliability engineering (SRE) exercise. Choose a symptom, investigate the evidence, and decide how to mitigate it. All values and incidents are simulated; no live systems are connected.</p></div>
       <div class="exercise"><div class="exercise-head"><h3>Investigate before changing anything.</h3><label for="scenario">Scenario<select id="scenario"><option value="0">Kubernetes rollout</option><option value="1">Database latency</option><option value="2">Private subnet connectivity</option></select></label></div><div class="exercise-content"><p id="symptom">The error rate rises shortly after a new release.</p><div class="metrics" id="metrics"></div><h3 style="font-size:1rem">What would you check first?</h3><div class="choice-list" id="choices"></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div class="exercise-evidence" id="evidence" hidden><h3>Investigation result</h3><p id="finding"></p><strong>Mitigation plan</strong><p id="mitigation"></p><pre class="console"><code id="commands"></code></pre><strong>Recovery validation</strong><p id="check"></p></div><div class="exercise-footer"><span>Guided simulation · No actual commands are executed.</span><button class="secondary" type="button" id="reset">Reset scenario</button></div><noscript><p>The interactive exercise requires JavaScript. The five engineering case studies remain available above.</p></noscript></div></div>
     </section>
-    <section class="section" id="experience"><div class="section-head"><h2>Professional experience</h2><p>My background connects the application layer and the infrastructure it runs on. Professional work is separate from the technical labs above.</p></div><div class="history-grid"><article class="history-item"><div class="year">2026</div><h3>DevOps Engineer · WL Digital</h3><p>Tixstock and TX Trade: AWS infrastructure, Terraform, Ansible, Docker, GitLab CI/CD and cross-layer troubleshooting.</p></article><article class="history-item"><div class="year">Jun 2019 – May 2025</div><h3>Senior PHP Developer · i-Serve Malaysia</h3><p>Fintech and payment APIs, Laravel, MySQL, AWS infrastructure and release automation for ZAPP Wallet, Pay4U and UPayMe.</p></article><article class="history-item"><div class="year">Dec 2017 – May 2019</div><h3>Senior PHP Developer · Techexactly</h3><p>Web application releases, AWS EC2 and S3 setups, developer and QA mentoring.</p></article><article class="history-item"><div class="year">May 2016 – Nov 2017</div><h3>Software Developer · Crystal Planet Solutions</h3><p>PHP/MySQL applications, API integrations and database schemas.</p></article></div><a href="reference.html#experience">Detailed career timeline</a></section>
+    <section class="section career-section" id="experience">
+      <div class="career-content">
+        <div class="section-head">
+          <h2>Professional experience</h2><p>From application engineering to cloud infrastructure and delivery automation.</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>DevOps Engineer</h3>
+                <span class="company">WL Digital · Tixstock &amp; TX Trade</span>
+              </div>
+              <span class="period">2026</span>
+            </div>
+            <ul>
+              <li>Owned AWS infrastructure and CI/CD pipelines for <strong>Tixstock</strong> and <strong>TX Trade</strong> (B2B live-events ticketing and travel supply platforms).</li>
+              <li>Provisioned VPC, EC2, RDS, and IAM with <strong>Terraform</strong>; automated Linux server baselines and hardening with <strong>Ansible</strong> and <strong>Bash</strong>.</li>
+              <li>Packaged services with <strong>Docker</strong> and used pipelines to automate testing and deployment in <strong>GitLab CI/CD</strong>.</li>
+              <li>Diagnosed cross-layer bottlenecks across Linux hosts, CI/CD runners, <strong>Laravel</strong> APIs, and <strong>MySQL</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>Senior PHP Developer</h3>
+                <span class="company">i-Serve Malaysia</span>
+              </div>
+              <span class="period">Jun 2019 – May 2025</span>
+            </div>
+            <ul>
+              <li>Built high-volume REST APIs and payment flows for <strong>ZAPP Wallet</strong>, <strong>Pay4U</strong>, and <strong>UPayMe</strong> using <strong>Laravel</strong> and <strong>MySQL</strong>.</li>
+              <li>Managed AWS cloud infrastructure, deployment automation, and release reliability across backend services.</li>
+              <li>Led MySQL schema design, query optimization, and code reviews across a 5–6 engineer backend team.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>Senior PHP Developer</h3>
+                <span class="company">Techexactly (Navkiran Infotech)</span>
+              </div>
+              <span class="period">Dec 2017 – May 2019</span>
+            </div>
+            <ul>
+              <li>Managed weekly Agile releases, AWS (EC2, S3) scaling setups, and mentoring for developers and QA.</li>
+            </ul>
+          </div>
+
+          <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>Software Developer</h3>
+                <span class="company">Crystal Planet Solutions</span>
+              </div>
+              <span class="period">May 2016 – Nov 2017</span>
+            </div>
+            <ul>
+              <li>Delivered PHP/MySQL web applications, API integrations, and structured database schemas.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="section" id="ai"><div class="section-head"><h2>Cloud &amp; AI infrastructure</h2><p>Current learning interests, not claims of production AI or ML engineering experience.</p></div><div class="learning"><article><h3>AIOps and observability</h3><p>Explore AI-assisted incident triage, log analysis, alert correlation and human-reviewed remediation. The incident room above uses deterministic training scenarios, not a live AI model.</p></article><article><h3>MLOps &amp; LLMOps</h3><p>Learning how model deployment, inference monitoring, evaluation, versioning and rollback relate to platform engineering and SRE.</p></article><article><h3>AWS Bedrock and Lambda</h3><p>Planned hands-on work: a small serverless inference workflow, IAM boundaries, log visibility, latency and cost controls before adding more services.</p></article><article><h3>DevSecOps &amp; FinOps</h3><p>Exploring least-privilege delivery pipelines, container image validation, infrastructure change approval and cloud cost controls as part of a reliable platform.</p></article></div></section>
-    <section class="section" id="reference"><div class="section-head"><h2>Technical reference library</h2><p>Detailed diagrams, interactive infrastructure blueprints, cloud service comparisons and diagnostic playbooks are preserved on the reference page.</p></div><div class="reference-list"><a href="reference.html#architecture">Architecture explorer</a><a href="reference.html#aws-live-flows">AWS blueprints</a><a href="reference.html#visual-gallery">Illustrative telemetry</a><a href="reference.html#playbooks">Incident playbooks</a><a href="reference.html#cloud-matrix">Cloud reference matrix</a><a href="reference.html#stack">Engineering stack</a></div></section>
-    <section class="section" id="education"><div class="section-head"><h2>Education &amp; research</h2><p>Master of Computer Application (MCA), B.Sc. in Information Technology, cloud learning and published research.</p></div><a href="reference.html#education">Education and publications</a></section>
+    
+    <section class="section education-section" id="education">
+      <div class="education-grid">
+        <div>
+          <div class="education-head">
+            <h2>Education &amp; cloud training</h2>
+          </div>
+          <div class="stack-list">
+            <div class="education-card">
+              <h3>Master of Computer Application (MCA)</h3>
+              <p>Maulana Abul Kalam Azad University of Technology (MAKAUT) • CGPA 7.39</p>
+            </div>
+            <div class="education-card">
+              <h3>B.Sc. in Information Technology</h3>
+              <p>Sikkim Manipal University</p>
+            </div>
+            <div class="education-card">
+              <h3>Cloud & DevOps Training</h3>
+              <p>AWS re/Start Program • AWS Educate (Cloud 101, ML Foundations, Intro to GenAI)</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="education-head">
+            <h2>Publications &amp; research</h2>
+          </div>
+          <div class="stack-list">
+            <div class="education-card">
+              <h3>Store Sales Forecasting using Artificial Neural Network</h3>
+              <p>RICCE 2016 • ISBN: 978-93-8600502-1</p>
+            </div>
+            <div class="education-card">
+              <h3>Personalized Promotion Tracking using Haversine Formula</h3>
+              <p>IJSEM, Vol. 1, Issue 6, Oct 2016 • ISSN: 2456-1304</p>
+            </div>
+            <div class="education-card">
+              <h3>Store Sales Forecasting: A Case Study</h3>
+              <p>IV International Conference on Dynamism & Contemporary Practices of Business Management, 2015</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="section" id="contact"><div class="contact-row"><div><h2>Let's discuss engineering work.</h2><p style="margin-top:14px;color:var(--muted)">Open to Senior DevOps, Lead DevOps, platform engineering and SRE opportunities.</p></div><a class="primary" href="mailto:sudipta.patra2@gmail.com">Contact Sudipta</a></div><div class="hero-links"><a href="https://www.linkedin.com/in/ppsudipta/">LinkedIn</a><a href="https://github.com/ppsudipta">GitHub</a><a href="mailto:sudipta.patra2@gmail.com">sudipta.patra2@gmail.com</a></div></section>
-  </main><footer class="shell footer">Sudipta Patra · Engineering portfolio · <a href="reference.html">Technical reference</a></footer>
+  </main><footer class="shell footer">Sudipta Patra · Engineering portfolio · <a href="#reference">Architecture library</a></footer>
   <script>
 
     const automationStages = [{"title":"Review infrastructure before provisioning","description":"Define public and private subnet boundaries, routing intent and security policies in version-controlled Terraform.","tool":"terraform / plan","cmd":"terraform fmt -check\nterraform validate\nterraform plan","validation":"Review planned changes, network routes and security boundaries before any apply.","repo":"aws-vpc-terraform-demo"},{"title":"Converge servers to a known baseline","description":"Use declarative Ansible tasks and check mode to review Linux configuration changes before applying them.","tool":"ansible / check","cmd":"ansible-playbook -i inventory.ini playbook.yml --check\nbash scripts/health-check.sh","validation":"Apply only to authorized hosts. Inspect the next run for unnecessary changes.","repo":"ansible-linux-baseline"},{"title":"Make workload releases observable","description":"Use Deployment rollout controls, resource requests, readiness and liveness probes to reason about safe delivery.","tool":"kubectl / rollout","cmd":"kubectl rollout status deployment/web-demo\nkubectl get pods -l app=web-demo\nkubectl get hpa","validation":"Check ready replicas, service endpoints and autoscaling metrics before declaring a release healthy.","repo":"k8s-workload-resilience-demo"},{"title":"Design data recovery with verification","description":"Create retention-managed logical backups and use structured query, lock and session triage for database issues.","tool":"bash / backup","cmd":"bash scripts/backup-mysql.sh\n# Inspect the archive and test recovery\n# into an isolated database.","validation":"A backup file alone is not recoverability; verify a restore and the expected data.","repo":"mysql-backup-triage-toolkit"}];
@@ -296,6 +1273,33 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
       if(event.key === 'Escape' && mainNav.classList.contains('open')) {
         setMenu(false);
         mobileMenu.focus();
+      }
+    });
+
+
+    const jumpDialog = document.getElementById('quickJump');
+    const jumpSearch = document.getElementById('jumpSearch');
+    const jumpLinks = Array.from(document.querySelectorAll('#jumpResults a'));
+    function showJump() {
+      if (!jumpDialog.open) {
+        jumpLinks.forEach(link => link.hidden = false);
+        document.getElementById('jumpEmpty').hidden = true;
+        jumpSearch.value = '';
+        jumpDialog.showModal();
+        jumpSearch.focus();
+      }
+    }
+    document.getElementById('jumpOpen').addEventListener('click', () => { setMenu(false); showJump(); });
+    document.getElementById('jumpClose').addEventListener('click', () => jumpDialog.close());
+    jumpSearch.addEventListener('input', () => {
+      const query = jumpSearch.value.trim().toLowerCase();
+      jumpLinks.forEach(link => link.hidden = !link.textContent.toLowerCase().includes(query));
+      document.getElementById('jumpEmpty').hidden = jumpLinks.some(link => !link.hidden);
+    });
+    jumpLinks.forEach(link => link.addEventListener('click', () => jumpDialog.close()));
+    document.addEventListener('keydown', event => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault(); showJump();
       }
     });
 
@@ -332,9 +1336,433 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
     scenarioSelect.addEventListener('change',showScenario);
     byId('reset').addEventListener('click',()=>{showScenario();scenarioSelect.focus()});
     showScenario();
-    const previousAnchors=['#architecture','#aws-live-flows','#visual-gallery','#cloud-matrix','#playbooks','#stack'];
-    function preservePreviousLinks(){if(previousAnchors.includes(location.hash)) location.replace('reference.html'+location.hash);}
-    window.addEventListener('hashchange',preservePreviousLinks);preservePreviousLinks();
+
+  </script>
+  <script>
+  (() => {
+    // 5. Interactive Live Architecture SVG & Node Inspector
+    const flowLabels = {
+      traffic: 'HTTPS Ingress → WAF/ALB → Private EKS/Laravel → Multi-AZ RDS',
+      gitops: 'Git Push → GitLab CI Docker Build → Argo CD Auto-Sync → EKS Rollout',
+      monitoring: 'Prometheus Scrapes Pods/Nodes/DB → Grafana Dashboards & Alerts'
+    };
+    const flowStatusLabel = document.getElementById('flowStatusLabel');
+    const flowGroups = document.querySelectorAll('.flow-group');
+
+    function setFlowMode(mode) {
+      flowStatusLabel.textContent = flowLabels[mode];
+      flowGroups.forEach(g => {
+        if (g.dataset.group === mode) {
+          g.classList.remove('dimmed-flow');
+          g.classList.add('active-flow');
+        } else {
+          g.classList.add('dimmed-flow');
+          g.classList.remove('active-flow');
+        }
+      });
+    }
+    setFlowMode('traffic');
+
+    document.querySelectorAll('#flowModeBar .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#flowModeBar .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        setFlowMode(btn.dataset.flow);
+      });
+    });
+
+    const nodeDetails = {
+      edge: {
+        tag: 'EDGE & PERIMETER SECURITY',
+        title: 'Route 53 DNS + AWS WAF & Shield',
+        desc: 'Terminates TLS 1.3 at the edge, blocks SQLi/XSS payloads and rate-limit abuse via WAF rules before traffic ever reaches compute instances.',
+        lab: '→ Related Lab: aws-vpc-terraform-demo',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      cicd: {
+        tag: 'CONTINUOUS INTEGRATION',
+        title: 'GitLab CI/CD + Immutable Docker Builds',
+        desc: 'Runs automated PHPUnit/lint checks, builds multi-stage Alpine PHP-FPM/Nginx images, scans vulnerabilities, and pushes tagged artifacts to Amazon ECR.',
+        lab: '→ Related Lab: docker-laravel-mysql-cicd',
+        play: '→ Triage Playbook: Config / Pod Drift'
+      },
+      argocd: {
+        tag: 'DECLARATIVE GITOPS CD',
+        title: 'Argo CD + Terraform Infrastructure as Code',
+        desc: 'Continuously reconciles Kubernetes manifests against Git state. Any manual cluster drift is flagged immediately and self-healed to match desired state.',
+        lab: '→ Related Lab: k8s-workload-resilience-demo',
+        play: '→ Triage Playbook: Config / Pod Drift'
+      },
+      alb: {
+        tag: 'PUBLIC INGRESS TIER',
+        title: 'Application Load Balancer (ALB) across AZ-A & AZ-B',
+        desc: 'Distributes HTTPS traffic across healthy private pods using path-based routing and graceful connection draining during rolling deployments.',
+        lab: '→ Related Lab: aws-vpc-terraform-demo',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      nat: {
+        tag: 'EGRESS & ZERO-TRUST ACCESS',
+        title: 'NAT Gateway + AWS SSM Session Manager',
+        desc: 'Allows private pods controlled outbound access without exposing inbound ports, while replacing open port-22 SSH bastions with audited IAM SSM sessions.',
+        lab: '→ Related Lab: ansible-linux-baseline',
+        play: '→ Triage Playbook: NAT & Egress Spike'
+      },
+      eks: {
+        tag: 'CONTAINER ORCHESTRATION',
+        title: 'Kubernetes (EKS / GKE) with HPA & Health Probes',
+        desc: 'Scales pods automatically on CPU/custom queue metrics while readiness and liveness probes help avoid traffic disruption during rollouts.',
+        lab: '→ Related Lab: k8s-workload-resilience-demo',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      app: {
+        tag: 'APPLICATION RUNTIME LAYER',
+        title: 'Laravel API + Vue.js Assets + Redis Queues',
+        desc: 'Stateless Laravel PHP-FPM workers handle REST requests while background Horizon/Redis workers process asynchronous jobs cleanly.',
+        lab: '→ Related Lab: docker-laravel-mysql-cicd',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      rds: {
+        tag: 'ISOLATED DATA TIER',
+        title: 'Multi-AZ Amazon RDS MySQL + Read Replicas',
+        desc: 'Locked inside isolated private subnets with zero internet route, automated encrypted snapshots, and query-plan tuning for high-concurrency transactions.',
+        lab: '→ Related Lab: mysql-backup-triage-toolkit',
+        play: '→ Triage Playbook: MySQL Lock / Lag'
+      },
+      storage: {
+        tag: 'STORAGE, CACHE & VPC ENDPOINTS',
+        title: 'Amazon S3 / GCS + ElastiCache + Gateway Endpoints',
+        desc: 'Uses S3/ECR VPC endpoints so backup uploads and container image pulls stay on the AWS backbone rather than paying NAT Gateway per-GB charges.',
+        lab: '→ Related Lab: mysql-backup-triage-toolkit',
+        play: '→ Triage Playbook: NAT & Egress Spike'
+      },
+      prometheus: {
+        tag: 'METRICS COLLECTION',
+        title: 'Prometheus + Node Exporter + MySQL Exporter',
+        desc: 'Scrapes Kubernetes pod health, Linux kernel metrics, PHP-FPM queue depth, and MySQL InnoDB buffer/lock metrics at 15s intervals.',
+        lab: '→ Related Lab: k8s-workload-resilience-demo',
+        play: '→ Triage Playbook: 502 / Timeout Spike'
+      },
+      grafana: {
+        tag: 'VISUALIZATION & ALERTING',
+        title: 'Grafana SLO Dashboards + Alertmanager',
+        desc: 'Correlates traffic spikes with pod CPU, memory, and database query latency, routing actionable alerts before users notice degradation.',
+        lab: '→ Related Lab: mysql-backup-triage-toolkit',
+        play: '→ Triage Playbook: MySQL Lock / Lag'
+      },
+      security: {
+        tag: 'IDENTITY & AUDIT',
+        title: 'IAM IRSA + Secrets Manager + VPC Flow Logs',
+        desc: 'Binds short-lived IAM roles directly to Kubernetes ServiceAccounts and streams VPC Flow Logs for network anomaly auditing.',
+        lab: '→ Related Lab: ansible-linux-baseline',
+        play: '→ Triage Playbook: Config / Pod Drift'
+      }
+    };
+
+    const inspTag = document.getElementById('inspTag');
+    const inspTitle = document.getElementById('inspTitle');
+    const inspDesc = document.getElementById('inspDesc');
+    const inspLabLink = document.getElementById('inspLabLink');
+    const inspPlayLink = document.getElementById('inspPlayLink');
+
+    document.querySelectorAll('.arch-node').forEach(node => {
+      node.addEventListener('click', () => {
+        document.querySelectorAll('.arch-node').forEach(n => n.classList.remove('selected-node'));
+        node.classList.add('selected-node');
+        const info = nodeDetails[node.dataset.node];
+        if (!info) return;
+        inspTag.textContent = info.tag;
+        inspTitle.textContent = info.title;
+        inspDesc.textContent = info.desc;
+        inspLabLink.textContent = info.lab;
+        inspPlayLink.textContent = info.play;
+      });
+    });
+
+
+    // 5B. Interactive System & AWS Live Flow Architectures Switcher (4 Blueprints)
+    const bpMeta = {
+      vpc: {
+        status: '01 · AWS Multi-AZ VPC (192.168.0.0/18) + Terraform & Ansible',
+        cidr: 'CIDR: 192.168.0.0/18 • IaC + SSM',
+        badge: 'VPC · TERRAFORM · ANSIBLE',
+        title: 'Isolated Multi-AZ VPC (192.168.0.0/18) with SSM & RDS',
+        desc: 'Provisions segmented public (192.168.1.0/26) and private (192.168.2.0/24) tiers via Terraform with S3/DynamoDB state locking, while Ansible configures Nginx and CloudWatch agents over zero-SSH AWS SSM dynamic inventory.',
+        code: `resource "aws_vpc" "main" {
+  cidr_block           = "192.168.0.0/18"
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+  tags = { Name = "reference-demo-vpc" }
+}`
+      },
+      laravel: {
+        status: '02 · Laravel ECR (us-east-1) + Kubernetes & Helm RollingSync',
+        cidr: 'Namespace: cal2-app • Helm v3 + ECR',
+        badge: 'GITLAB CI · ECR · HELM · LARAVEL',
+        title: 'Readiness-Aware Laravel Deployment on Kubernetes with Helm',
+        desc: 'GitLab CI runs PHPUnit tests, builds multi-stage PHP-FPM/Nginx images pushed to Amazon ECR (us-east-1), and promotes atomic Helm chart upgrades across stateless Laravel pods, Horizon queue workers, MySQL StatefulSets, and Redis.',
+        code: `helm upgrade --install cal2-app ./helm/cal2-app \
+  --set image.repository=123456789012.dkr.ecr.us-east-1.amazonaws.com/cal2-app \
+  --set image.tag=v1.4.2 --atomic`
+      },
+      eks: {
+        status: '03 · AWS EKS HPA Auto-Scaling + Prometheus & Grafana',
+        cidr: 'HPA: 2 → 6 Replicas @ 70% CPU • 15s Scrape',
+        badge: 'AWS EKS · HPA · PROMETHEUS · GRAFANA',
+        title: 'Closed-Loop EKS Horizontal Pod Autoscaling & Observability',
+        desc: 'Illustrates how an ALB traffic increase can trigger scaling from 2 to 6 replicas via Metrics Server HPA while kube-prometheus-stack scrapes /metrics every 15s into Grafana SLO dashboards and Alertmanager webhooks.',
+        code: `apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata: { name: cal2-app-hpa }
+spec:
+  minReplicas: 2
+  maxReplicas: 6
+  metrics: [{ type: Resource, resource: { name: cpu, target: { type: Utilization, averageUtilization: 70 }}}]`
+      },
+      edge: {
+        status: '04 · Cloudflare Anycast Edge Worker + AWS Multi-Region DR',
+        cidr: 'HTTP/3 + TLS 1.3 • 10s Active Health Probe',
+        badge: 'CLOUDFLARE WORKERS · ANYCAST · AWS DR',
+        title: 'Edge Routing & AWS Origin Failover',
+        desc: 'Cloudflare Workers terminate HTTP/3 traffic at the Anycast edge, serve cached static assets from GitHub Pages/S3, and monitor the primary AWS EC2/Nginx origin—rerouting to a hot standby AWS DR region when the primary returns a qualifying error.',
+        code: `const res = await fetch(primaryUrl + url.pathname, { cf: { cacheTtl: 0 } });
+if (res.status >= 500) return fetch(drUrl + url.pathname);
+return res;`
+      }
+    };
+
+    const bpStatusTitle = document.getElementById('bpStatusTitle');
+    const bpCidrTag = document.getElementById('bpCidrTag');
+    const bpBadge = document.getElementById('bpBadge');
+    const bpTitle = document.getElementById('bpTitle');
+    const bpDesc = document.getElementById('bpDesc');
+    const bpCodeSnippet = document.getElementById('bpCodeSnippet');
+
+    document.querySelectorAll('#blueprintTabs .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#blueprintTabs .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const key = btn.dataset.bp;
+        document.querySelectorAll('.bp-pane').forEach(pane => {
+          pane.classList.toggle('active', pane.dataset.bpPane === key);
+        });
+        const info = bpMeta[key];
+        if (info) {
+          bpStatusTitle.textContent = info.status;
+          bpCidrTag.textContent = info.cidr;
+          bpBadge.textContent = info.badge;
+          bpTitle.textContent = info.title;
+          bpDesc.textContent = info.desc;
+          bpCodeSnippet.textContent = info.code;
+        }
+      });
+    });
+
+    // 6. Live Kubernetes Pod Heartbeat Grid
+    const k8sGrid = document.getElementById('k8sLiveGrid');
+    const podNames = [
+      'api-7d9f', 'api-8b2c', 'api-4e1a', 'api-9c3d',
+      'vue-5a1f', 'vue-6d8e', 'wrk-2b4a', 'wrk-3f7c',
+      'ing-1a9d', 'ing-4c2e', 'prom-01', 'argo-01'
+    ];
+    if (k8sGrid) {
+      k8sGrid.innerHTML = podNames
+        .map(name => `<div class="k8s-pod"><span>${name}</span><span class="pod-dot"></span></div>`)
+        .join('');
+      const podEls = Array.from(k8sGrid.querySelectorAll('.k8s-pod'));
+      setInterval(() => {
+        if (!document.getElementById('visual-gallery').open || document.hidden) return;
+        podEls.forEach(p => p.classList.remove('pod-pulse'));
+        for (let i = 0; i < 3; i++) {
+          const rand = podEls[Math.floor(Math.random() * podEls.length)];
+          if (rand) rand.classList.add('pod-pulse');
+        }
+      }, 950);
+    }
+
+    // 7. Live Grafana / Prometheus Telemetry Waveform + Live Readouts
+    const teleCanvas = document.getElementById('telemetryCanvas');
+    const latencyReadout = document.getElementById('liveLatencyReadout');
+    const ppsReadout = document.getElementById('livePpsReadout');
+    const replicaLagEl = document.getElementById('liveReplicaLag');
+    if (teleCanvas) {
+      const tCtx = teleCanvas.getContext('2d');
+      let points = Array.from({ length: 42 }, () => 36 + Math.random() * 14);
+
+      function renderTelemetry() {
+        const w = teleCanvas.width;
+        const h = teleCanvas.height;
+        tCtx.clearRect(0, 0, w, h);
+
+        tCtx.strokeStyle = 'rgba(148, 163, 184, 0.1)';
+        tCtx.lineWidth = 1;
+        for (let y = 25; y < h; y += 35) {
+          tCtx.beginPath();
+          tCtx.moveTo(0, y);
+          tCtx.lineTo(w, y);
+          tCtx.stroke();
+        }
+
+        const nextVal = Math.max(24, Math.min(68, points[points.length - 1] + (Math.random() - 0.48) * 9));
+        points.push(nextVal);
+        points.shift();
+        if (latencyReadout) latencyReadout.textContent = `p95: ${Math.round(nextVal)}ms`;
+        if (ppsReadout) ppsReadout.textContent = `${1340 + Math.floor(Math.random() * 180)} req/s`;
+        if (replicaLagEl) replicaLagEl.textContent = `Replica Lag: ${(0.2 + Math.random() * 0.5).toFixed(1)}ms`;
+
+        const stepX = w / (points.length - 1);
+        tCtx.beginPath();
+        points.forEach((val, idx) => {
+          const x = idx * stepX;
+          const y = h - (val / 85) * h;
+          if (idx === 0) tCtx.moveTo(x, y);
+          else tCtx.lineTo(x, y);
+        });
+        tCtx.strokeStyle = '#38bdf8';
+        tCtx.lineWidth = 2.2;
+        tCtx.stroke();
+
+        tCtx.lineTo(w, h);
+        tCtx.lineTo(0, h);
+        tCtx.closePath();
+        const grad = tCtx.createLinearGradient(0, 0, 0, h);
+        grad.addColorStop(0, 'rgba(56, 189, 248, 0.28)');
+        grad.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+        tCtx.fillStyle = grad;
+        tCtx.fill();
+      }
+      renderTelemetry();
+      setInterval(() => { if (document.getElementById("visual-gallery").open && !document.hidden) renderTelemetry(); }, 900);
+    }
+
+    // 8. Fullscreen Lightbox for Architecture Blueprint
+    const lbBackdrop = document.getElementById('lightboxBackdrop');
+    const lbImg = document.getElementById('lightboxImg');
+    const lbCaption = document.getElementById('lightboxCaption');
+    document.querySelectorAll('[data-lightbox]').forEach(card => {
+      card.addEventListener('click', () => {
+        const src = card.getAttribute('data-lightbox');
+        lbImg.src = src;
+        lbCaption.textContent = card.getAttribute('data-caption') || 'Architecture Blueprint';
+        lbBackdrop.classList.add('open');
+        lbBackdrop.setAttribute('aria-hidden', 'false');
+      });
+    });
+    document.getElementById('closeLightbox')?.addEventListener('click', () => {
+      lbBackdrop.classList.remove('open');
+      lbBackdrop.setAttribute('aria-hidden', 'true');
+    });
+    lbBackdrop?.addEventListener('click', (e) => {
+      if (e.target === lbBackdrop) {
+        lbBackdrop.classList.remove('open');
+        lbBackdrop.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    // 9. AWS & GCP Lens Switcher
+    const lensRows = document.querySelectorAll('.provider-row');
+    document.querySelectorAll('#cloudLensBar .filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#cloudLensBar .filter-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const lens = btn.dataset.lens;
+        lensRows.forEach(row => {
+          row.classList.remove('dimmed', 'highlighted');
+          if (lens === 'aws') {
+            if (row.classList.contains('aws-row')) row.classList.add('highlighted');
+            else row.classList.add('dimmed');
+          } else if (lens === 'gcp') {
+            if (row.classList.contains('gcp-row')) row.classList.add('highlighted');
+            else row.classList.add('dimmed');
+          }
+        });
+      });
+    });
+
+    // 10. Interactive Incident & FinOps Playbooks
+    const playbooks = {
+      '502': {
+        badge: 'Scenario 01 • Latency & Gateway Errors',
+        title: 'Isolating Edge vs. Application vs. MySQL Bottlenecks',
+        desc: 'Inspect ALB/Ingress 5xx target metrics and Grafana latency percentiles first → check PHP-FPM worker saturation and Laravel logs → inspect MySQL active threads, row locks, and slow query logs before blindly scaling nodes.',
+        chips: ['Grafana / CloudWatch', 'ALB Target Health', 'Laravel Logs', 'MySQL Processlist'],
+        link: '→ See Lab: mysql-backup-triage-toolkit'
+      },
+      drift: {
+        badge: 'Scenario 02 • GitOps & Configuration Drift',
+        title: 'Eliminating "Works on One Server" Drift with Argo CD & Ansible',
+        desc: 'Eliminate ad-hoc kubectl/SSH edits by enforcing Terraform state locks, idempotent Ansible host baselines, and Argo CD automated sync with self-heal enabled.',
+        chips: ['Argo CD Sync', 'Terraform', 'Ansible', 'Immutable Docker'],
+        link: '→ See Lab: k8s-workload-resilience-demo'
+      },
+      nat: {
+        badge: 'Scenario 03 • Cloud FinOps & Egress',
+        title: 'Cutting NAT Gateway & Cross-AZ Transfer Waste',
+        desc: 'Attach S3/GCS and ECR VPC endpoints so container image pulls and database backup uploads stay on private cloud backbones instead of traversing paid NAT Gateways.',
+        chips: ['VPC Endpoints', 'S3 / GCS Lifecycle', 'ECR Pulls', 'FinOps'],
+        link: '→ See Lab: aws-vpc-terraform-demo'
+      },
+      sql: {
+        badge: 'Scenario 04 • Database Reliability',
+        title: 'Catching Slow Queries, Locks & Connection Exhaustion',
+        desc: 'Analyze EXPLAIN plans, add composite indexes, cap PHP-FPM/worker connection pools, and verify automated S3 backup restores before peak traffic events.',
+        chips: ['MySQL EXPLAIN', 'Composite Indexes', 'Connection Pool', 'Verified Backups'],
+        link: '→ See Lab: mysql-backup-triage-toolkit'
+      }
+    };
+    const playDetail = document.getElementById('playbookDetail');
+    document.querySelectorAll('#playbookTabs .pipe-node').forEach(node => {
+      node.addEventListener('click', () => {
+        document.querySelectorAll('#playbookTabs .pipe-node').forEach(n => n.classList.remove('active'));
+        node.classList.add('active');
+        const p = playbooks[node.dataset.play];
+        playDetail.innerHTML = `
+          <div class="detail-top">
+            <span class="badge-pill">${p.badge}</span>
+            <h3>${p.title}</h3>
+          </div>
+          <p>${p.desc}</p>
+          <div class="detail-bottom">
+            <div class="chip-group">${p.chips.map(c => `<span>${c}</span>`).join('')}</div>
+            <a href="#projects" class="inspect-link">${p.link}</a>
+          </div>
+        `;
+      });
+    });
+
+
+
+  // Open an accordion when a legacy link, local link or command targets its content.
+  function openTarget(hash, scroll) {
+    if (!hash || hash.charAt(0) !== '#') return;
+    let target;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
+    if (!target) return;
+    const module = target.closest('details.tech-module');
+    if (module) module.open = true;
+    if (scroll) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
+  }
+  window.addEventListener('hashchange', () => openTarget(location.hash, true));
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link) openTarget(link.getAttribute('href'), false);
+  });
+  openTarget(location.hash, true);
+  document.querySelectorAll('[data-lightbox]').forEach(element => {
+    element.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); element.click(); }
+    });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      const lightbox = document.getElementById('lightboxBackdrop');
+      if (lightbox.classList.contains('open')) {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden','true');
+      }
+    }
+  });
+
+  })();
   </script>
 </body>
 </html>
