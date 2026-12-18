@@ -250,3 +250,102 @@ a:hover { color:#ffe1a5; }
   }
   .hero[data-pointer-active]::after { opacity:.72; }
 }
+
+/* One-shot editorial motion: content is never hidden while waiting to scroll.
+   The signal trace is a visual accent, not evidence of a live deployment. */
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes masthead-arrive {
+    from { opacity:.48; transform:translateY(12px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes portrait-arrive {
+    0% { transform:scale(.90); box-shadow:0 0 0 0 rgba(239,183,91,.30); }
+    65% { transform:scale(1.02); box-shadow:0 0 0 7px rgba(239,183,91,0); }
+    100% { transform:scale(1); box-shadow:none; }
+  }
+  @keyframes workflow-trace {
+    0% { transform:translateX(-110%); opacity:0; }
+    12% { opacity:1; }
+    85% { opacity:1; }
+    100% { transform:translateX(460%); opacity:0; }
+  }
+  @keyframes section-arrive {
+    from { opacity:.72; transform:translateY(10px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .masthead-name h1 { animation:masthead-arrive .54s cubic-bezier(.2,.75,.25,1) both; }
+  .masthead-name img { animation:portrait-arrive .72s cubic-bezier(.2,.75,.25,1) both; }
+  .masthead-bottom { animation:masthead-arrive .48s .10s cubic-bezier(.2,.75,.25,1) both; }
+  .workflow-track { position:relative; overflow:hidden; }
+  .workflow-track.motion-trace::after {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    height:3px;
+    width:24%;
+    background:linear-gradient(90deg,transparent,var(--accent) 55%,#ffe4b1 73%,transparent);
+    box-shadow:0 0 10px rgba(239,183,91,.45);
+    pointer-events:none;
+    z-index:3;
+    animation:workflow-trace 1.65s .10s ease-in-out both;
+  }
+  .motion-section-enter { animation:section-arrive .44s cubic-bezier(.2,.75,.25,1) both; }
+  .stage { transition:background .20s ease,box-shadow .20s ease; }
+  .primary { transition:background .18s ease,border-color .18s ease,box-shadow .18s ease; }
+  .primary:hover { box-shadow:0 3px 18px rgba(239,183,91,.13); }
+}
+
+/* Technology strip, not a mock live job or cloud activity indicator.
+   The static list remains usable without JavaScript or with reduced motion. */
+.toolkit-strip {
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto;
+  gap:16px; align-items:center;
+  padding:9px 0; margin:0 0 14px;
+  border-block:1px solid var(--line); min-width:0;
+}
+.toolkit-label {
+  color:var(--accent); font:600 .73rem/1.4 var(--mono); white-space:nowrap;
+}
+.toolkit-viewport { min-width:0; overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--line) transparent; }
+.toolkit-viewport:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.toolkit-track { display:flex; width:max-content; }
+.toolkit-items { display:flex; align-items:center; gap:26px; list-style:none; margin:0; padding:0 26px 0 0; flex:none; }
+.toolkit-items li { display:flex; align-items:center; gap:7px; color:var(--muted); font-size:.81rem; font-weight:600; white-space:nowrap; }
+.toolkit-items i { color:var(--accent); font-size:1.06rem; line-height:1; }
+.toolkit-control {
+  font:600 .73rem/1.4 var(--mono); min-height:36px; min-width:67px;
+  color:var(--ink); background:var(--surface); border:1px solid var(--line); border-radius:2px;
+  padding:5px 9px; cursor:pointer;
+}
+.toolkit-control:hover { border-color:var(--accent); color:var(--accent); }
+@media(prefers-reduced-motion:no-preference) {
+  @keyframes toolkit-scroll {
+    from { transform:translateX(0); }
+    to { transform:translateX(-50%); }
+  }
+  .toolkit-strip[data-marquee-active] .toolkit-viewport {
+    overflow:hidden;
+    mask-image:linear-gradient(90deg,transparent 0,#000 14px,#000 calc(100% - 14px),transparent);
+  }
+  .toolkit-strip[data-marquee-active] .toolkit-track { animation:toolkit-scroll 36s linear infinite; }
+  .toolkit-strip[data-marquee-paused] .toolkit-track,
+  .toolkit-strip[data-marquee-offscreen] .toolkit-track,
+  .toolkit-viewport:focus-within .toolkit-track { animation-play-state:paused; }
+}
+@media(hover:hover) {
+  .toolkit-viewport:hover .toolkit-track { animation-play-state:paused; }
+}
+@media(max-width:600px) {
+  .toolkit-strip { grid-template-columns:minmax(0,1fr) auto; gap:5px 12px; padding:8px 0; }
+  .toolkit-label { grid-row:1; grid-column:1; }
+  .toolkit-control { grid-row:1; grid-column:2; min-height:44px; }
+  .toolkit-viewport { grid-row:2; grid-column:1/-1; padding:6px 0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .toolkit-control,.toolkit-items[aria-hidden="true"] { display:none!important; }
+}
+/* Clear stale pointer coordinates after moving away or resizing the viewport. */
+@media (any-hover:hover) and (any-pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .hero:not([data-pointer-active])::after { visibility:hidden; transform:none; }
+}

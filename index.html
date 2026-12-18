@@ -367,6 +367,30 @@ code { font-family:var(--mono); }
           </div>
         </div>
       </div>
+      <div class="toolkit-strip" aria-label="Engineering toolkit">
+        <span class="toolkit-label">Engineering toolkit</span>
+        <div class="toolkit-viewport" tabindex="0" role="region" aria-label="Technologies and lab topics">
+          <div class="toolkit-track">
+            <ul class="toolkit-items">
+                  <li><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i> <span>AWS</span></li>
+                  <li><i class="devicon-terraform-plain" aria-hidden="true"></i> <span>Terraform</span></li>
+                  <li><i class="devicon-ansible-plain" aria-hidden="true"></i> <span>Ansible</span></li>
+                  <li><i class="devicon-linux-plain" aria-hidden="true"></i> <span>Linux</span></li>
+                  <li><i class="devicon-docker-plain" aria-hidden="true"></i> <span>Docker</span></li>
+                  <li><i class="devicon-kubernetes-plain" aria-hidden="true"></i> <span>Kubernetes</span></li>
+                  <li><i class="devicon-gitlab-plain" aria-hidden="true"></i> <span>GitLab CI/CD</span></li>
+                  <li><i class="devicon-python-plain" aria-hidden="true"></i> <span>Python</span></li>
+                  <li><i class="devicon-bash-plain" aria-hidden="true"></i> <span>Bash</span></li>
+                  <li><i class="devicon-mysql-plain" aria-hidden="true"></i> <span>MySQL</span></li>
+                  <li><i class="devicon-prometheus-original" aria-hidden="true"></i> <span>Prometheus</span></li>
+                  <li><i class="devicon-grafana-plain" aria-hidden="true"></i> <span>Grafana</span></li>
+                  <li><span>AIOps · local lab</span></li>
+                  <li><span>Bedrock · design</span></li>
+            </ul>
+          </div>
+        </div>
+        <button class="toolkit-control" type="button" hidden aria-label="Pause toolkit animation">Pause</button>
+      </div>
       <section class="workbench" id="workflow" aria-labelledby="workbench-title">
         <div class="workbench-header">
           <div><h2 id="workbench-title">From infrastructure to recovery</h2><p>Choose a stage to inspect the commands, validation and source.</p></div>
@@ -1910,5 +1934,7 @@ return res;`
   </script>
   <script src="assets/aiops-triage.js" defer></script>
   <script src="assets/hero-pointer.js" defer></script>
+  <script src="assets/portfolio-motion.js" defer></script>
+  <script src="assets/toolkit-marquee.js" defer></script>
 </body>
 </html>
