@@ -367,30 +367,29 @@ code { font-family:var(--mono); }
           </div>
         </div>
       </div>
-      <div class="toolkit-strip" aria-label="Engineering toolkit">
-        <span class="toolkit-label">Engineering toolkit</span>
-        <div class="toolkit-viewport" tabindex="0" role="region" aria-label="Technologies and lab topics">
-          <div class="toolkit-track">
-            <ul class="toolkit-items">
-                  <li><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i> <span>AWS</span></li>
-                  <li><i class="devicon-terraform-plain" aria-hidden="true"></i> <span>Terraform</span></li>
-                  <li><i class="devicon-ansible-plain" aria-hidden="true"></i> <span>Ansible</span></li>
-                  <li><i class="devicon-linux-plain" aria-hidden="true"></i> <span>Linux</span></li>
-                  <li><i class="devicon-docker-plain" aria-hidden="true"></i> <span>Docker</span></li>
-                  <li><i class="devicon-kubernetes-plain" aria-hidden="true"></i> <span>Kubernetes</span></li>
-                  <li><i class="devicon-gitlab-plain" aria-hidden="true"></i> <span>GitLab CI/CD</span></li>
-                  <li><i class="devicon-python-plain" aria-hidden="true"></i> <span>Python</span></li>
-                  <li><i class="devicon-bash-plain" aria-hidden="true"></i> <span>Bash</span></li>
-                  <li><i class="devicon-mysql-plain" aria-hidden="true"></i> <span>MySQL</span></li>
-                  <li><i class="devicon-prometheus-original" aria-hidden="true"></i> <span>Prometheus</span></li>
-                  <li><i class="devicon-grafana-plain" aria-hidden="true"></i> <span>Grafana</span></li>
-                  <li><span>AIOps · local lab</span></li>
-                  <li><span>Bedrock · design</span></li>
-            </ul>
+      <section class="toolkit-focus" aria-labelledby="toolkit-title">
+        <div class="toolkit-heading">
+          <h2 id="toolkit-title">Toolchain in practice</h2>
+          <button class="toolkit-control" type="button" hidden>Pause tour</button>
+        </div>
+        <div class="toolkit-body">
+          <div class="toolkit-nodes" role="group" aria-label="Explore technologies">
+            <span class="toolkit-spotlight" aria-hidden="true"></span>
+            <button class="toolkit-node" type="button" disabled aria-pressed="true" aria-controls="toolkit-detail" data-summary="Network boundaries and security controls" data-target="#architecture" data-link="Inspect AWS architecture"><i class="devicon-amazonwebservices-plain-wordmark" aria-hidden="true"></i><span>AWS</span></button>
+            <button class="toolkit-node" type="button" disabled aria-pressed="false" aria-controls="toolkit-detail" data-summary="Review version-controlled infrastructure changes" data-target="#lab-aws-vpc-terraform-demo" data-link="Inspect Terraform lab"><i class="devicon-terraform-plain" aria-hidden="true"></i><span>Terraform</span></button>
+            <button class="toolkit-node" type="button" disabled aria-pressed="false" aria-controls="toolkit-detail" data-summary="Preview and converge repeatable Linux baselines" data-target="#lab-ansible-linux-baseline" data-link="Inspect Ansible lab"><i class="devicon-ansible-plain" aria-hidden="true"></i><span>Ansible</span></button>
+            <button class="toolkit-node" type="button" disabled aria-pressed="false" aria-controls="toolkit-detail" data-summary="Package services and validate multi-container startup" data-target="#lab-docker-laravel-mysql-cicd" data-link="Inspect Docker lab"><i class="devicon-docker-plain" aria-hidden="true"></i><span>Docker</span></button>
+            <button class="toolkit-node" type="button" disabled aria-pressed="false" aria-controls="toolkit-detail" data-summary="Validate readiness, rollout and recovery behavior" data-target="#lab-k8s-workload-resilience-demo" data-link="Inspect Kubernetes lab"><i class="devicon-kubernetes-plain" aria-hidden="true"></i><span>Kubernetes</span></button>
+            <button class="toolkit-node" type="button" disabled aria-pressed="false" aria-controls="toolkit-detail" data-summary="Automate build, test and delivery workflows" data-target="#experience" data-link="View delivery experience"><i class="devicon-gitlab-plain" aria-hidden="true"></i><span>GitLab CI/CD</span></button>
+            <button class="toolkit-node" type="button" disabled aria-pressed="false" aria-controls="toolkit-detail" data-summary="Triage synthetic incident logs with a local classifier" data-target="#aiops-lab" data-link="Try the AIOps lab"><i class="devicon-python-plain" aria-hidden="true"></i><span>Python / AIOps</span></button>
+            <button class="toolkit-node" type="button" disabled aria-pressed="false" aria-controls="toolkit-detail" data-summary="Verify backups and diagnose database failures" data-target="#lab-mysql-backup-triage-toolkit" data-link="Inspect recovery lab"><i class="devicon-mysql-plain" aria-hidden="true"></i><span>MySQL</span></button>
+          </div>
+          <div class="toolkit-detail" id="toolkit-detail">
+            <p><strong id="toolkit-current">AWS</strong><span id="toolkit-summary">Network boundaries and security controls</span></p>
+            <a id="toolkit-link" href="#architecture">Inspect AWS architecture →</a>
           </div>
         </div>
-        <button class="toolkit-control" type="button" hidden aria-label="Pause toolkit animation">Pause</button>
-      </div>
+      </section>
       <section class="workbench" id="workflow" aria-labelledby="workbench-title">
         <div class="workbench-header">
           <div><h2 id="workbench-title">From infrastructure to recovery</h2><p>Choose a stage to inspect the commands, validation and source.</p></div>
@@ -1935,6 +1934,6 @@ return res;`
   <script src="assets/aiops-triage.js" defer></script>
   <script src="assets/hero-pointer.js" defer></script>
   <script src="assets/portfolio-motion.js" defer></script>
-  <script src="assets/toolkit-marquee.js" defer></script>
+  <script src="assets/toolkit-focus.js" defer></script>
 </body>
 </html>
