@@ -8,6 +8,15 @@
   <meta name="description" content="Sudipta Patra — Senior DevOps Engineer and backend engineer with 9+ years in IT. Explore infrastructure automation, AWS, Kubernetes, Terraform, CI/CD, SRE, release reliability, AIOps incident triage and AI infrastructure.">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#171613">
+  <script>
+    /* Restore an allowed palette before CSS paints, without requiring storage. */
+    try {
+      const savedPalette = localStorage.getItem("sudipta-portfolio-palette");
+      if (["amber","ocean","emerald","violet"].includes(savedPalette)) {
+        document.documentElement.dataset.theme = savedPalette;
+      }
+    } catch (_) {}
+  </script>
   <link rel="canonical" href="https://ppsudipta.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Sudipta Patra | Senior DevOps Engineer">
@@ -338,6 +347,15 @@ code { font-family:var(--mono); }
         <a href="#contact" class="contact-link">Contact</a>
         <button type="button" class="jump-button" id="jumpOpen" aria-label="Search website sections">Jump <kbd>⌘K</kbd></button>
       </nav>
+      <details class="theme-picker" id="themePicker" hidden>
+        <summary aria-label="Choose colour theme: Amber"><span class="theme-current-swatch" aria-hidden="true"></span><span>Colour</span></summary>
+        <div class="theme-options" role="group" aria-label="Colour palettes">
+          <button type="button" class="theme-choice" data-theme-choice="amber" aria-pressed="true"><span class="theme-swatch" aria-hidden="true"></span><span>Amber</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="ocean" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Ocean blue</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="emerald" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Emerald</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="violet" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Violet</span></button>
+        </div>
+      </details>
     </div>
   </header>
   <dialog id="quickJump" class="quick-jump" aria-labelledby="jumpTitle">
@@ -1935,5 +1953,6 @@ return res;`
   <script src="assets/hero-pointer.js" defer></script>
   <script src="assets/portfolio-motion.js" defer></script>
   <script src="assets/toolkit-focus.js" defer></script>
+  <script src="assets/theme-picker.js" defer></script>
 </body>
 </html>
