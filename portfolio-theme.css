@@ -250,3 +250,48 @@ a:hover { color:#ffe1a5; }
   }
   .hero[data-pointer-active]::after { opacity:.72; }
 }
+
+/* One-shot editorial motion: content is never hidden while waiting to scroll.
+   The signal trace is a visual accent, not evidence of a live deployment. */
+@media (prefers-reduced-motion:no-preference) {
+  @keyframes masthead-arrive {
+    from { opacity:.48; transform:translateY(12px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  @keyframes portrait-arrive {
+    0% { transform:scale(.90); box-shadow:0 0 0 0 rgba(239,183,91,.30); }
+    65% { transform:scale(1.02); box-shadow:0 0 0 7px rgba(239,183,91,0); }
+    100% { transform:scale(1); box-shadow:none; }
+  }
+  @keyframes workflow-trace {
+    0% { transform:translateX(-110%); opacity:0; }
+    12% { opacity:1; }
+    85% { opacity:1; }
+    100% { transform:translateX(460%); opacity:0; }
+  }
+  @keyframes section-arrive {
+    from { opacity:.72; transform:translateY(10px); }
+    to { opacity:1; transform:translateY(0); }
+  }
+  .masthead-name h1 { animation:masthead-arrive .54s cubic-bezier(.2,.75,.25,1) both; }
+  .masthead-name img { animation:portrait-arrive .72s cubic-bezier(.2,.75,.25,1) both; }
+  .masthead-bottom { animation:masthead-arrive .48s .10s cubic-bezier(.2,.75,.25,1) both; }
+  .workflow-track { position:relative; overflow:hidden; }
+  .workflow-track.motion-trace::after {
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    height:3px;
+    width:24%;
+    background:linear-gradient(90deg,transparent,var(--accent) 55%,#ffe4b1 73%,transparent);
+    box-shadow:0 0 10px rgba(239,183,91,.45);
+    pointer-events:none;
+    z-index:3;
+    animation:workflow-trace 1.65s .10s ease-in-out both;
+  }
+  .motion-section-enter { animation:section-arrive .44s cubic-bezier(.2,.75,.25,1) both; }
+  .stage { transition:background .20s ease,box-shadow .20s ease; }
+  .primary { transition:background .18s ease,border-color .18s ease,box-shadow .18s ease; }
+  .primary:hover { box-shadow:0 3px 18px rgba(239,183,91,.13); }
+}
