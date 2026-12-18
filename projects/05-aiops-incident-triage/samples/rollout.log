@@ -1,0 +1,6 @@
+INFO deployment web-demo revision 12 started
+INFO image pulled successfully
+WARNING readiness probe failed on web-demo-7f
+ERROR readiness probe failed: HTTP 503
+ERROR deployment web-demo progress deadline exceeded
+INFO previous revision remains available

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="X6NYAN6ZXLAr3dpBXONgg95ank1vkVj3WfQ59nsCiWg">
   <title>Sudipta Patra | Senior DevOps Engineer · AWS, Kubernetes &amp; Platform Engineering</title>
-  <meta name="description" content="Sudipta Patra — Senior DevOps Engineer and backend engineer with 9+ years in IT. Explore infrastructure automation, AWS, Kubernetes, Terraform, CI/CD, SRE labs, and AI infrastructure learning.">
+  <meta name="description" content="Sudipta Patra — Senior DevOps Engineer and backend engineer with 9+ years in IT. Explore infrastructure automation, AWS, Kubernetes, Terraform, CI/CD, SRE, AIOps incident triage and AI infrastructure.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ppsudipta.github.io/">
   <meta property="og:type" content="profile">
@@ -247,16 +247,63 @@ code { font-family:var(--mono); }
 }
 @media(max-width:600px) { .tech-library > .section-head { grid-template-columns:1fr; gap:16px; } }
 
+
+/* AIOps lab — a real local classifier, visual language shared with the portfolio. */
+.triage-workbench { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); border:1px solid #435661; border-radius:8px; overflow:hidden; background:var(--paper); }
+.triage-input,.triage-results { padding:24px; min-width:0; }
+.triage-input { border-right:1px solid var(--line); }
+.triage-topline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:17px; }
+.triage-topline h3,.triage-results>h3 { margin:0; }
+.triage-topline span { color:var(--accent); font-size:.75rem; }
+.triage-input label { display:block; color:var(--muted); font-size:.83rem; font-weight:650; margin:12px 0 6px; }
+.triage-input select,.triage-input textarea { width:100%; min-width:0; background:#091118; border:1px solid #435661; color:var(--ink); border-radius:5px; padding:11px 13px; font:inherit; }
+.triage-input textarea { font: .78rem/1.8 var(--mono); resize:vertical; min-height:180px; }
+.triage-input textarea:focus,.triage-input select:focus { outline:2px solid var(--accent); outline-offset:2px; }
+.triage-input p,.triage-note { color:var(--muted); font-size:.82rem; margin:10px 0; }
+.triage-buttons { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
+.triage-buttons button { cursor:pointer; }
+.triage-results>h3 { margin-bottom:16px; }
+.triage-status { display:flex; flex-direction:column; gap:4px; border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--surface); padding:14px; border-radius:4px; }
+.triage-status[data-severity="high"] { border-left-color:#f5a28d; }
+.triage-status[data-severity="investigate"] { border-left-color:var(--amber); }
+.triage-status-label,.triage-stat span { font-size:.75rem; color:var(--muted); }
+.triage-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:12px 0 19px; }
+.triage-stat { border:1px solid var(--line); padding:9px 10px; min-width:0; border-radius:4px; }
+.triage-stat span,.triage-stat strong { display:block; overflow-wrap:anywhere; }
+.triage-stat strong { font-size:1.05rem; font-variant-numeric:tabular-nums; }
+.triage-signal { border-top:1px solid var(--line); padding:14px 0; }
+.triage-signal h3 { font-size:1.07rem; margin-bottom:4px; }
+.triage-evidence { white-space:pre-wrap; overflow-wrap:anywhere; margin:11px 0; padding:12px; border:1px solid var(--line); background:#091118; border-radius:4px; color:#cfeadb; font:.73rem/1.7 var(--mono); }
+.triage-check-title { font-size:.83rem; font-weight:650; margin:9px 0 4px; }
+.triage-signal ul { padding-left:18px; margin:0; font-size:.87rem; color:var(--muted); }
+.triage-error { color:#f5a28d; font-size:.9rem; }
+.triage-links { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:18px 0 0; }
+.triage-links a { font-weight:650; font-size:.88rem; }
+.triage-links span { color:var(--muted); font-size:.81rem; }
+.case[id], .pipe-node[id] { scroll-margin-top:18px; }
+@media(max-width:1160px) {
+  .nav { min-height:64px; }
+  .nav-toggle { display:block; }
+  .nav nav { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch; background:var(--paper); padding:14px 24px 20px; border-bottom:1px solid var(--line); gap:5px; max-height:calc(100dvh - 64px); overflow-y:auto; }
+  .nav nav.open { display:flex; } .nav nav a { display:block; padding:10px 0; } .nav nav .contact-link { width:fit-content; padding:8px 12px; }
+  .jump-button { width:fit-content; padding:10px 14px; }
+}
+@media(max-width:760px) {
+  .triage-workbench { grid-template-columns:1fr; } .triage-input { border-right:0; border-bottom:1px solid var(--line); } .triage-input,.triage-results { padding:18px; }
+}
+@media(max-width:380px) { .triage-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
 </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell nav">
-      <a class="wordmark" href="/" aria-label="Sudipta Patra, portfolio home">Sudipta Patra<span>.</span></a>
+      <a class="wordmark" href="#main" aria-label="Sudipta Patra, portfolio home">Sudipta Patra<span>.</span></a>
       <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">Menu</button>
       <nav id="mainNav" aria-label="Main navigation">
         <a href="#workflow">Automation</a>
+        <a href="#aiops-lab">AIOps lab</a>
         <a href="#projects">Projects</a>
         <a href="#reference">Architecture</a>
         <a href="#incident">Incident room</a>
@@ -271,7 +318,7 @@ code { font-family:var(--mono); }
   <div class="jump-head"><h2 id="jumpTitle">Go to a section</h2><button type="button" id="jumpClose" class="secondary" aria-label="Close quick navigation">Close</button></div>
   <label for="jumpSearch" class="sr-only">Search sections</label>
   <input id="jumpSearch" type="search" autocomplete="off" placeholder="Search topics, e.g. Kubernetes, AI or experience">
-  <div id="jumpResults" class="jump-links" aria-label="Sections"><a href="#workflow">Automation workbench</a><a href="#projects">Engineering projects &amp; labs</a><a href="#reference">Architecture and operations library</a><a href="#architecture">AWS network and GitOps architecture</a><a href="#aws-live-flows">System design blueprints</a><a href="#visual-gallery">Cluster and telemetry lab</a><a href="#cloud-matrix">Cloud service reference</a><a href="#playbooks">Diagnostic playbooks</a><a href="#stack">Engineering capabilities</a><a href="#incident">Incident simulator</a><a href="#experience">Professional experience</a><a href="#ai">AI, MLOps and LLMOps learning</a><a href="#education">Education and publications</a><a href="#contact">Contact</a></div>
+  <div id="jumpResults" class="jump-links" aria-label="Sections"><a href="#workflow">Automation workbench</a><a href="#aiops-lab">AIOps incident triage lab</a><a href="#projects">Engineering projects &amp; labs</a><a href="#reference">Architecture and operations library</a><a href="#architecture">AWS network and GitOps architecture</a><a href="#aws-live-flows">System design blueprints</a><a href="#visual-gallery">Cluster and telemetry lab</a><a href="#cloud-matrix">Cloud service reference</a><a href="#playbooks">Diagnostic playbooks</a><a href="#stack">Engineering capabilities</a><a href="#incident">Incident simulator</a><a href="#experience">Professional experience</a><a href="#ai">AI, MLOps and LLMOps learning</a><a href="#education">Education and publications</a><a href="#contact">Contact</a></div>
   <p id="jumpEmpty" hidden>No matching sections.</p>
 </dialog>
   <main class="shell" id="main">
@@ -319,7 +366,35 @@ terraform plan</code></pre>
       <div><strong>Platform &amp; delivery engineering</strong><span>Kubernetes · Docker · GitLab CI/CD</span></div>
       <div><strong>Reliability &amp; automation</strong><span>Incident diagnosis · MySQL · Bash · Observability</span></div>
     </div>
-    <section class="section" id="projects"><div class="section-head"><h2>Engineering projects &amp; labs</h2><p>Professional product delivery alongside independent technical labs, with decisions, constraints and verifiable repository evidence.</p></div><div class="professional-grid"><article class="professional-card">
+    <section class="section" id="aiops-lab" aria-labelledby="aiops-title">
+  <div class="section-head">
+    <h2 id="aiops-title">AIOps incident triage</h2>
+    <p>My independent engineering lab for turning logs into ranked diagnostic signals. Run the local classifier here, or explore the Python implementation and optional AWS Lambda / Bedrock advisory integration.</p>
+  </div>
+  <div class="triage-workbench">
+    <div class="triage-input">
+      <div class="triage-topline"><h3>Analyze synthetic logs</h3><span>Local processing</span></div>
+      <label for="triageSample">Example incident</label>
+      <select id="triageSample">
+        <option value="rollout">Kubernetes readiness failure</option>
+        <option value="database">Database contention</option>
+        <option value="network">Network or DNS issue</option>
+        <option value="resource">Resource exhaustion</option>
+        <option value="healthy">Normal activity</option>
+      </select>
+      <label for="triageLogs">Log input</label>
+      <textarea id="triageLogs" rows="10" maxlength="25000" spellcheck="false" aria-describedby="triagePrivacy"></textarea>
+      <p id="triagePrivacy">Use only synthetic or approved anonymized logs. This browser demo sends nothing to AWS or any server.</p>
+      <div class="triage-buttons"><button type="button" class="primary" id="triageAnalyze">Analyze logs</button><button type="button" class="secondary" id="triageReset">Reset example</button></div>
+    </div>
+    <div class="triage-results">
+      <h3>Diagnostic signals</h3>
+      <div id="triageOutput" aria-live="polite">Choose an example and analyze it.</div>
+    </div>
+  </div>
+  <div class="triage-links"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/05-aiops-incident-triage" target="_blank" rel="noopener">Source, tests &amp; Terraform ↗</a><a href="https://github.com/ppsudipta/ppsudipta.github.io/blob/main/projects/05-aiops-incident-triage/README.md" target="_blank" rel="noopener">Implementation guide ↗</a><span>Rule-based browser demo · Bedrock is not connected here</span></div>
+</section>
+<section class="section" id="projects"><div class="section-head"><h2>Engineering projects &amp; labs</h2><p>Professional product delivery alongside independent technical labs, with decisions, constraints and verifiable repository evidence.</p></div><div class="professional-grid"><article class="professional-card">
             <div class="project-header"><span class="eyebrow">Professional experience • AWS & CI/CD</span><h3>Tixstock & TX Trade</h3></div>
             <p>At WL Digital, worked on cloud infrastructure and CI/CD delivery for B2B live-event and travel-supply platforms. Scope includes Terraform-managed AWS VPC, EC2, RDS and IAM; Linux server configuration with Ansible and Bash; Docker service packaging; and GitLab CI/CD for automated testing and deployment.</p>
             <div class="chip-group"><span>AWS</span><span>Terraform</span><span>Linux</span><span>Ansible</span><span>Docker</span><span>GitLab CI/CD</span><span>MySQL</span></div>
@@ -330,14 +405,14 @@ terraform plan</code></pre>
             <p>Backend engineering for fintech and payment products at i-Serve Malaysia. Built Laravel REST APIs and payment workflows, and worked on MySQL data design and query performance. AWS infrastructure ownership and release automation formed part of the broader delivery responsibilities.</p>
             <div class="chip-group"><span>Laravel</span><span>PHP</span><span>REST APIs</span><span>MySQL</span><span>Payment workflows</span><span>AWS</span></div>
             <div class="card-footer"><span class="footer-tag">Professional application engineering</span></div>
-          </article></div><h3 class="casebook-subtitle">Independent engineering labs</h3><article class="case"><div class="case-top"><p class="eyebrow">AWS · Terraform / Independent lab</p><h3>A network that can be reviewed</h3><p>How do you separate public-facing services from private workloads?</p><a href="https://github.com/ppsudipta/aws-vpc-terraform-demo" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details open><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Define public and private subnet groups and explicit route table associations. Keep the address plan and security-group boundary inspectable in code.</dd><dt>Constraint</dt><dd>Private egress needs a deliberate NAT or VPC endpoint strategy. The lab does not implement a complete production network or remote state.</dd><dt>Validation commands</dt><dd><pre><code>terraform fmt -check
+          </article></div><h3 class="casebook-subtitle">Independent engineering labs</h3><article class="case" id="lab-aws-vpc-terraform-demo"><div class="case-top"><p class="eyebrow">AWS · Terraform / Independent lab</p><h3>A network that can be reviewed</h3><p>How do you separate public-facing services from private workloads?</p><a href="https://github.com/ppsudipta/aws-vpc-terraform-demo" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details open><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Define public and private subnet groups and explicit route table associations. Keep the address plan and security-group boundary inspectable in code.</dd><dt>Constraint</dt><dd>Private egress needs a deliberate NAT or VPC endpoint strategy. The lab does not implement a complete production network or remote state.</dd><dt>Validation commands</dt><dd><pre><code>terraform fmt -check
 terraform validate
-terraform plan</code></pre></dd></dl></details></article><article class="case"><div class="case-top"><p class="eyebrow">Kubernetes / Independent lab</p><h3>Rollouts without avoidable downtime</h3><p>How do you prevent an unhealthy revision from receiving traffic?</p><a href="https://github.com/ppsudipta/k8s-workload-resilience-demo" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use readiness probes, Deployment rolling updates with maxUnavailable: 0 and maxSurge: 1, and controller reconciliation for pod replacement.</dd><dt>Constraint</dt><dd>Extra rollout capacity must exist; probe design and dependency health still matter. Autoscaling needs usable metrics and resource requests.</dd><dt>Validation commands</dt><dd><pre><code>kubectl rollout status deployment/web-demo
+terraform plan</code></pre></dd></dl></details></article><article class="case" id="lab-k8s-workload-resilience-demo"><div class="case-top"><p class="eyebrow">Kubernetes / Independent lab</p><h3>Rollouts without avoidable downtime</h3><p>How do you prevent an unhealthy revision from receiving traffic?</p><a href="https://github.com/ppsudipta/k8s-workload-resilience-demo" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use readiness probes, Deployment rolling updates with maxUnavailable: 0 and maxSurge: 1, and controller reconciliation for pod replacement.</dd><dt>Constraint</dt><dd>Extra rollout capacity must exist; probe design and dependency health still matter. Autoscaling needs usable metrics and resource requests.</dd><dt>Validation commands</dt><dd><pre><code>kubectl rollout status deployment/web-demo
 kubectl get pods -l app=web-demo
-kubectl get hpa</code></pre></dd></dl></details></article><article class="case"><div class="case-top"><p class="eyebrow">Docker · PHP · MySQL · CI/CD / Independent lab</p><h3>Application delivery is a systems problem</h3><p>How can a multi-service application start reliably and remain diagnosable?</p><a href="https://github.com/ppsudipta/docker-laravel-mysql-cicd" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Separate Nginx, PHP-FPM and MySQL; use dependency health checks and a named database volume; validate the Compose setup in CI.</dd><dt>Constraint</dt><dd>Startup ordering does not replace runtime retries. Persistent volumes are not backups, and the lab is not a complete production deployment pipeline.</dd><dt>Validation commands</dt><dd><pre><code>docker compose ps
+kubectl get hpa</code></pre></dd></dl></details></article><article class="case" id="lab-docker-laravel-mysql-cicd"><div class="case-top"><p class="eyebrow">Docker · PHP · MySQL · CI/CD / Independent lab</p><h3>Application delivery is a systems problem</h3><p>How can a multi-service application start reliably and remain diagnosable?</p><a href="https://github.com/ppsudipta/docker-laravel-mysql-cicd" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Separate Nginx, PHP-FPM and MySQL; use dependency health checks and a named database volume; validate the Compose setup in CI.</dd><dt>Constraint</dt><dd>Startup ordering does not replace runtime retries. Persistent volumes are not backups, and the lab is not a complete production deployment pipeline.</dd><dt>Validation commands</dt><dd><pre><code>docker compose ps
 docker compose logs --tail=100
-curl -i http://localhost:8080/</code></pre></dd></dl></details></article><article class="case"><div class="case-top"><p class="eyebrow">Ansible · Linux · Bash / Independent lab</p><h3>Make configuration repeatable</h3><p>How can a server baseline be reviewed before it is changed?</p><a href="https://github.com/ppsudipta/ansible-linux-baseline" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use declarative package and host-banner tasks, preview changes with check mode, and confirm convergence with a second run.</dd><dt>Constraint</dt><dd>Check mode cannot predict every runtime effect. Real fleet changes need controlled inventories, staged rollout and access management.</dd><dt>Validation commands</dt><dd><pre><code>ansible-playbook -i inventory.ini playbook.yml --check
-bash scripts/health-check.sh</code></pre></dd></dl></details></article><article class="case"><div class="case-top"><p class="eyebrow">MySQL · Bash / Independent lab</p><h3>Backups mean recovery, not just files</h3><p>How do you build a database backup and diagnosis workflow?</p><a href="https://github.com/ppsudipta/mysql-backup-triage-toolkit" class="repo-link">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use compressed logical dumps with a configurable retention window, and triage latency through connection, query and locking evidence.</dd><dt>Constraint</dt><dd>Retention is not off-site durability. Restore tests, protected storage and measured recovery objectives remain future extensions.</dd><dt>Validation commands</dt><dd><pre><code>bash scripts/backup-mysql.sh
+curl -i http://localhost:8080/</code></pre></dd></dl></details></article><article class="case" id="lab-ansible-linux-baseline"><div class="case-top"><p class="eyebrow">Ansible · Linux · Bash / Independent lab</p><h3>Make configuration repeatable</h3><p>How can a server baseline be reviewed before it is changed?</p><a href="https://github.com/ppsudipta/ansible-linux-baseline" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use declarative package and host-banner tasks, preview changes with check mode, and confirm convergence with a second run.</dd><dt>Constraint</dt><dd>Check mode cannot predict every runtime effect. Real fleet changes need controlled inventories, staged rollout and access management.</dd><dt>Validation commands</dt><dd><pre><code>ansible-playbook -i inventory.ini playbook.yml --check
+bash scripts/health-check.sh</code></pre></dd></dl></details></article><article class="case" id="lab-mysql-backup-triage-toolkit"><div class="case-top"><p class="eyebrow">MySQL · Bash / Independent lab</p><h3>Backups mean recovery, not just files</h3><p>How do you build a database backup and diagnosis workflow?</p><a href="https://github.com/ppsudipta/mysql-backup-triage-toolkit" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use compressed logical dumps with a configurable retention window, and triage latency through connection, query and locking evidence.</dd><dt>Constraint</dt><dd>Retention is not off-site durability. Restore tests, protected storage and measured recovery objectives remain future extensions.</dd><dt>Validation commands</dt><dd><pre><code>bash scripts/backup-mysql.sh
 # Restore only into an isolated test database and verify data.</code></pre></dd></dl></details></article></section>
     <section class="section tech-library" id="reference" aria-labelledby="reference-title"><div class="section-head"><h2 id="reference-title">Architecture &amp; operations library</h2><p>Explore detailed system designs and troubleshooting workflows. These are reference designs and simulated examples—not connected to live production systems.</p></div><div class="module-list"><details class="tech-module" id="architecture" open><summary><span><strong>AWS network & GitOps architecture</strong><span class="module-caption">Inspect traffic, delivery and observability flow.</span></span><span class="module-indicator" aria-hidden="true"></span></summary><div class="technical-module-content">
       <div class="container">
@@ -512,8 +587,8 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
             </div>
             <p id="inspDesc">Private-subnet worker nodes run stateless PHP-FPM/Nginx and queue worker containers behind readiness/liveness probes, pulling images from ECR via VPC endpoints to eliminate unnecessary NAT gateway data transfer fees.</p>
             <div class="inspector-links">
-              <a href="#projects" class="inspect-link" id="inspLabLink">→ Related Lab: k8s-workload-resilience-demo</a>
-              <a href="#playbooks" class="inspect-link" id="inspPlayLink">→ Triage Playbook: 502 / Timeout Spike</a>
+              <a href="#lab-k8s-workload-resilience-demo" class="inspect-link" id="inspLabLink">→ Related Lab: k8s-workload-resilience-demo</a>
+              <a href="#playbook-502" class="inspect-link" id="inspPlayLink">→ Triage Playbook: 502 / Timeout Spike</a>
             </div>
           </div>
         </div>
@@ -1017,25 +1092,25 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
         </div>
 
         <div class="pipeline-flow" id="playbookTabs">
-          <button class="pipe-node active" data-play="502">
+          <button class="pipe-node active" id="playbook-502" data-play="502">
             <span class="pipe-step">INCIDENT 01</span>
             <strong>502 / Timeout Spike</strong>
             <span>ALB · Pods · MySQL</span>
           </button>
           <span class="pipe-arrow">→</span>
-          <button class="pipe-node" data-play="drift">
+          <button class="pipe-node" id="playbook-drift" data-play="drift">
             <span class="pipe-step">GITOPS 02</span>
             <strong>Config / Pod Drift</strong>
             <span>Argo CD · Terraform · K8s</span>
           </button>
           <span class="pipe-arrow">→</span>
-          <button class="pipe-node" data-play="nat">
+          <button class="pipe-node" id="playbook-nat" data-play="nat">
             <span class="pipe-step">FINOPS 03</span>
             <strong>NAT & Egress Spike</strong>
             <span>VPC Endpoints · S3/ECR</span>
           </button>
           <span class="pipe-arrow">→</span>
-          <button class="pipe-node" data-play="sql">
+          <button class="pipe-node" id="playbook-sql" data-play="sql">
             <span class="pipe-step">DB OPS 04</span>
             <strong>MySQL Lock / Lag</strong>
             <span>EXPLAIN · Indexes · Pool</span>
@@ -1052,7 +1127,7 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
             <div class="chip-group">
               <span>Grafana / CloudWatch</span><span>ALB Target Health</span><span>Laravel Logs</span><span>MySQL Processlist</span>
             </div>
-            <a href="#projects" class="inspect-link">→ See Lab: mysql-backup-triage-toolkit</a>
+            <a href="#lab-mysql-backup-triage-toolkit" class="inspect-link">→ See Lab: mysql-backup-triage-toolkit</a>
           </div>
         </div>
       </div>
@@ -1196,7 +1271,7 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
         </div>
       </div>
     </section>
-    <section class="section" id="ai"><div class="section-head"><h2>Cloud &amp; AI infrastructure</h2><p>Current learning interests, not claims of production AI or ML engineering experience.</p></div><div class="learning"><article><h3>AIOps and observability</h3><p>Explore AI-assisted incident triage, log analysis, alert correlation and human-reviewed remediation. The incident room above uses deterministic training scenarios, not a live AI model.</p></article><article><h3>MLOps &amp; LLMOps</h3><p>Learning how model deployment, inference monitoring, evaluation, versioning and rollback relate to platform engineering and SRE.</p></article><article><h3>AWS Bedrock and Lambda</h3><p>Planned hands-on work: a small serverless inference workflow, IAM boundaries, log visibility, latency and cost controls before adding more services.</p></article><article><h3>DevSecOps &amp; FinOps</h3><p>Exploring least-privilege delivery pipelines, container image validation, infrastructure change approval and cloud cost controls as part of a reliable platform.</p></article></div></section>
+    <section class="section" id="ai"><div class="section-head"><h2>Cloud &amp; AI infrastructure</h2><p>Current learning interests, not claims of production AI or ML engineering experience.</p></div><div class="learning"><article><h3>AIOps and observability</h3><p>Explore AI-assisted incident triage, log analysis, alert correlation and human-reviewed remediation. <a href="#aiops-lab">Try the working local triage lab</a>, with optional Bedrock integration in source.</p></article><article><h3>MLOps &amp; LLMOps</h3><p>Learning how model deployment, inference monitoring, evaluation, versioning and rollback relate to platform engineering and SRE.</p></article><article><h3>AWS Bedrock and Lambda</h3><p>Planned hands-on work: a small serverless inference workflow, IAM boundaries, log visibility, latency and cost controls before adding more services.</p></article><article><h3>DevSecOps &amp; FinOps</h3><p>Exploring least-privilege delivery pipelines, container image validation, infrastructure change approval and cloud cost controls as part of a reliable platform.</p></article></div></section>
     
     <section class="section education-section" id="education">
       <div class="education-grid">
@@ -1474,7 +1549,11 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
         inspTitle.textContent = info.title;
         inspDesc.textContent = info.desc;
         inspLabLink.textContent = info.lab;
+        inspLabLink.href = '#lab-' + info.lab.split(': ').pop();
         inspPlayLink.textContent = info.play;
+        const label = info.play.split(': ').pop();
+        const plays = {'502 / Timeout Spike':'502','Config / Pod Drift':'drift','NAT & Egress Spike':'nat','MySQL Lock / Lag':'sql'};
+        inspPlayLink.href = '#playbook-' + (plays[label] || '502');
       });
     });
 
@@ -1723,7 +1802,7 @@ return res;`
           <p>${p.desc}</p>
           <div class="detail-bottom">
             <div class="chip-group">${p.chips.map(c => `<span>${c}</span>`).join('')}</div>
-            <a href="#projects" class="inspect-link">${p.link}</a>
+            <a href="#lab-${p.link.split(': ').pop()}" class="inspect-link">${p.link}</a>
           </div>
         `;
       });
@@ -1739,6 +1818,11 @@ return res;`
     if (!target) return;
     const module = target.closest('details.tech-module');
     if (module) module.open = true;
+    if (target.classList.contains('case')) {
+      const details = target.querySelector('details');
+      if (details) details.open = true;
+    }
+    if (target.dataset.play) target.click();
     if (scroll) requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
   }
   window.addEventListener('hashchange', () => openTarget(location.hash, true));
@@ -1764,5 +1848,6 @@ return res;`
 
   })();
   </script>
+  <script src="assets/aiops-triage.js" defer></script>
 </body>
 </html>
