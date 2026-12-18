@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="google-site-verification" content="X6NYAN6ZXLAr3dpBXONgg95ank1vkVj3WfQ59nsCiWg">
   <title>Sudipta Patra | Senior DevOps Engineer · AWS, Kubernetes &amp; Platform Engineering</title>
-  <meta name="description" content="Sudipta Patra — Senior DevOps Engineer and backend engineer with 9+ years in IT. Explore infrastructure automation, AWS, Kubernetes, Terraform, CI/CD, SRE, AIOps incident triage and AI infrastructure.">
+  <meta name="description" content="Sudipta Patra — Senior DevOps Engineer and backend engineer with 9+ years in IT. Explore infrastructure automation, AWS, Kubernetes, Terraform, CI/CD, SRE, release reliability, AIOps incident triage and AI infrastructure.">
   <meta name="robots" content="index,follow">
   <link rel="canonical" href="https://ppsudipta.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:title" content="Sudipta Patra | Senior DevOps Engineer">
-  <meta property="og:description" content="AWS, Kubernetes, Terraform and platform automation projects, an interactive engineering workbench and incident exercise.">
+  <meta property="og:description" content="AWS, Kubernetes, Terraform, platform automation, SRE release reliability and AIOps engineering labs.">
   <meta property="og:url" content="https://ppsudipta.github.io/">
   <meta property="og:image" content="https://ppsudipta.github.io/profile.jpg">
   <meta property="og:site_name" content="Sudipta Patra">
@@ -291,7 +291,31 @@ code { font-family:var(--mono); }
 @media(max-width:760px) {
   .triage-workbench { grid-template-columns:1fr; } .triage-input { border-right:0; border-bottom:1px solid var(--line); } .triage-input,.triage-results { padding:18px; }
 }
-@media(max-width:380px) { .triage-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+/* Keep metric labels intact and controls comfortably tappable. */
+.lab-evidence { margin:16px 0; border:1px solid var(--line); border-radius:5px; overflow:hidden; }
+.lab-evidence-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding:9px 12px; border-bottom:1px solid var(--line); font-size:.86rem; }
+.lab-evidence-row:last-child { border-bottom:0; }
+.lab-evidence-row strong { font-variant-numeric:tabular-nums; color:var(--accent); }
+.lab-evidence-row[data-result="fail"] strong { color:#f5a28d; }
+.lab-links { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; }
+.lab-note { color:var(--muted); font-size:.82rem; margin:10px 0; }
+@media(max-width:600px) {
+  .hero .hero-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .hero .hero-links .primary { grid-column:1/-1; }
+  .hero .hero-links .secondary-link { display:flex; align-items:center; justify-content:center; min-height:44px; border:1px solid var(--line); border-radius:4px; text-decoration:none; }
+  .triage-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .triage-stat { padding:10px 12px; }
+  .triage-stat span { overflow-wrap:normal; }
+  .triage-buttons button { min-height:46px; }
+  .triage-buttons .primary,.triage-buttons .secondary { flex:1 1 120px; text-align:center; }
+  .workbench-header { align-items:flex-start; }
+}
+@media(max-width:420px) {
+  .workflow-track { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .stage { min-height:68px; padding:10px; }
+  .stage::after { display:none; }
+  .triage-links { align-items:flex-start; flex-direction:column; }
+}
 
 </style>
 </head>
@@ -330,7 +354,7 @@ code { font-family:var(--mono); }
         </div>
         <h2 class="hero-title">Cloud systems.<br><span>Automated delivery.</span></h2>
         <p class="lead">I work across application development, Linux, AWS infrastructure and delivery automation. My backend engineering background helps me connect the code, network, deployment and database instead of treating them as separate problems.</p>
-        <p class="lead">Explore the engineering decisions, repeatable workflows and technical labs behind my work.</p>
+        <p class="lead">Explore my engineering decisions, reproducible labs and incident diagnosis workflows.</p>
         <div class="hero-links">
           <a class="primary" href="#projects">Explore projects <span aria-hidden="true">&nbsp;→</span></a>
           <a class="secondary-link" href="https://github.com/ppsudipta">GitHub ↗</a>
@@ -369,7 +393,7 @@ terraform plan</code></pre>
     <section class="section" id="aiops-lab" aria-labelledby="aiops-title">
   <div class="section-head">
     <h2 id="aiops-title">AIOps incident triage</h2>
-    <p>My independent engineering lab for turning logs into ranked diagnostic signals. Run the local classifier here, or explore the Python implementation and optional AWS Lambda / Bedrock advisory integration.</p>
+    <p>Turn logs into ranked diagnostic signals with a local, rule-based classifier. The Python implementation runs offline; the optional AWS Lambda and Bedrock integration is source-only and not deployed.</p>
   </div>
   <div class="triage-workbench">
     <div class="triage-input">
@@ -392,7 +416,7 @@ terraform plan</code></pre>
       <div id="triageOutput" aria-live="polite">Choose an example and analyze it.</div>
     </div>
   </div>
-  <div class="triage-links"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/05-aiops-incident-triage" target="_blank" rel="noopener">Source, tests &amp; Terraform ↗</a><a href="https://github.com/ppsudipta/ppsudipta.github.io/blob/main/projects/05-aiops-incident-triage/README.md" target="_blank" rel="noopener">Implementation guide ↗</a><span>Rule-based browser demo · Bedrock is not connected here</span></div>
+  <div class="triage-links"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/05-aiops-incident-triage" target="_blank" rel="noopener">Source, tests &amp; Terraform ↗</a><a href="https://github.com/ppsudipta/ppsudipta.github.io/blob/main/projects/05-aiops-incident-triage/README.md" target="_blank" rel="noopener">Implementation guide ↗</a><span>Rule-based browser demo · no AWS calls or paid services</span></div>
 </section>
 <section class="section" id="projects"><div class="section-head"><h2>Engineering projects &amp; labs</h2><p>Professional product delivery alongside independent technical labs, with decisions, constraints and verifiable repository evidence.</p></div><div class="professional-grid"><article class="professional-card">
             <div class="project-header"><span class="eyebrow">Professional experience • AWS & CI/CD</span><h3>Tixstock & TX Trade</h3></div>
@@ -405,7 +429,32 @@ terraform plan</code></pre>
             <p>Backend engineering for fintech and payment products at i-Serve Malaysia. Built Laravel REST APIs and payment workflows, and worked on MySQL data design and query performance. AWS infrastructure ownership and release automation formed part of the broader delivery responsibilities.</p>
             <div class="chip-group"><span>Laravel</span><span>PHP</span><span>REST APIs</span><span>MySQL</span><span>Payment workflows</span><span>AWS</span></div>
             <div class="card-footer"><span class="footer-tag">Professional application engineering</span></div>
-          </article></div><h3 class="casebook-subtitle">Independent engineering labs</h3><article class="case" id="lab-aws-vpc-terraform-demo"><div class="case-top"><p class="eyebrow">AWS · Terraform / Independent lab</p><h3>A network that can be reviewed</h3><p>How do you separate public-facing services from private workloads?</p><a href="https://github.com/ppsudipta/aws-vpc-terraform-demo" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details open><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Define public and private subnet groups and explicit route table associations. Keep the address plan and security-group boundary inspectable in code.</dd><dt>Constraint</dt><dd>Private egress needs a deliberate NAT or VPC endpoint strategy. The lab does not implement a complete production network or remote state.</dd><dt>Validation commands</dt><dd><pre><code>terraform fmt -check
+          </article></div><h3 class="casebook-subtitle">Independent engineering labs</h3><article class="case" id="lab-release-reliability">
+  <div class="case-top">
+    <p class="eyebrow">Python · HTTP · SRE / Independent lab</p>
+    <h3>Readiness is not reliability</h3>
+    <p>A candidate release can remain ready while real requests fail. This local experiment measures HTTP outcomes, rejects a faulty candidate and verifies recovery after switching back to the stable release.</p>
+    <div class="lab-evidence" aria-label="Reproducible local regression scenario">
+      <div class="lab-evidence-row"><span>Stable baseline</span><strong>20/20 successful</strong></div>
+      <div class="lab-evidence-row" data-result="fail"><span>Faulty candidate</span><strong>17/20 successful</strong></div>
+      <div class="lab-evidence-row"><span>Recovery check</span><strong>20/20 successful</strong></div>
+    </div>
+    <p class="lab-note">Synthetic faults, actual loopback requests. These are lab results, not production metrics.</p>
+    <div class="lab-links"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/06-release-reliability-lab" class="repo-link" target="_blank" rel="noopener">Run the lab ↗</a><a href="https://github.com/ppsudipta/ppsudipta.github.io/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a></div>
+  </div>
+  <details open>
+    <summary>Release gate, trade-off &amp; reproduction</summary>
+    <dl>
+      <dt>Decision</dt><dd>Require a healthy readiness check and at least 95% successful requests in a 20-request sample. On regression, reject the candidate, switch the local service back to stable and measure recovery independently.</dd>
+      <dt>Constraint</dt><dd>A tiny synthetic sample is not a production SLO. Real rollout gates need representative traffic, independent telemetry, latency thresholds and a rollback policy that handles database compatibility.</dd>
+      <dt>Reproduce locally (Python 3.10+)</dt><dd><pre><code>cd projects/06-release-reliability-lab
+python3 release_lab.py --scenario regression
+python3 release_lab.py --scenario healthy
+python3 -m unittest discover -s tests -v</code></pre></dd>
+    </dl>
+    <p class="lab-note">No cloud account, paid API, Docker or packages needed. Clone the portfolio repository first.</p>
+  </details>
+</article><article class="case" id="lab-aws-vpc-terraform-demo"><div class="case-top"><p class="eyebrow">AWS · Terraform / Independent lab</p><h3>A network that can be reviewed</h3><p>How do you separate public-facing services from private workloads?</p><a href="https://github.com/ppsudipta/aws-vpc-terraform-demo" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details open><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Define public and private subnet groups and explicit route table associations. Keep the address plan and security-group boundary inspectable in code.</dd><dt>Constraint</dt><dd>Private egress needs a deliberate NAT or VPC endpoint strategy. The lab does not implement a complete production network or remote state.</dd><dt>Validation commands</dt><dd><pre><code>terraform fmt -check
 terraform validate
 terraform plan</code></pre></dd></dl></details></article><article class="case" id="lab-k8s-workload-resilience-demo"><div class="case-top"><p class="eyebrow">Kubernetes / Independent lab</p><h3>Rollouts without avoidable downtime</h3><p>How do you prevent an unhealthy revision from receiving traffic?</p><a href="https://github.com/ppsudipta/k8s-workload-resilience-demo" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use readiness probes, Deployment rolling updates with maxUnavailable: 0 and maxSurge: 1, and controller reconciliation for pod replacement.</dd><dt>Constraint</dt><dd>Extra rollout capacity must exist; probe design and dependency health still matter. Autoscaling needs usable metrics and resource requests.</dd><dt>Validation commands</dt><dd><pre><code>kubectl rollout status deployment/web-demo
 kubectl get pods -l app=web-demo
@@ -1204,7 +1253,7 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
     </div>
   </div></section>
 <section class="section" id="incident"><div class="section-head"><h2>Incident room</h2><p>A browser-based site reliability engineering (SRE) exercise. Choose a symptom, investigate the evidence, and decide how to mitigate it. All values and incidents are simulated; no live systems are connected.</p></div>
-      <div class="exercise"><div class="exercise-head"><h3>Investigate before changing anything.</h3><label for="scenario">Scenario<select id="scenario"><option value="0">Kubernetes rollout</option><option value="1">Database latency</option><option value="2">Private subnet connectivity</option></select></label></div><div class="exercise-content"><p id="symptom">The error rate rises shortly after a new release.</p><div class="metrics" id="metrics"></div><h3 style="font-size:1rem">What would you check first?</h3><div class="choice-list" id="choices"></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div class="exercise-evidence" id="evidence" hidden><h3>Investigation result</h3><p id="finding"></p><strong>Mitigation plan</strong><p id="mitigation"></p><pre class="console"><code id="commands"></code></pre><strong>Recovery validation</strong><p id="check"></p></div><div class="exercise-footer"><span>Guided simulation · No actual commands are executed.</span><button class="secondary" type="button" id="reset">Reset scenario</button></div><noscript><p>The interactive exercise requires JavaScript. The five engineering case studies remain available above.</p></noscript></div></div>
+      <div class="exercise"><div class="exercise-head"><h3>Investigate before changing anything.</h3><label for="scenario">Scenario<select id="scenario"><option value="0">Kubernetes rollout</option><option value="1">Database latency</option><option value="2">Private subnet connectivity</option></select></label></div><div class="exercise-content"><p id="symptom">The error rate rises shortly after a new release.</p><div class="metrics" id="metrics"></div><h3 style="font-size:1rem">What would you check first?</h3><div class="choice-list" id="choices"></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div class="exercise-evidence" id="evidence" hidden><h3>Investigation result</h3><p id="finding"></p><strong>Mitigation plan</strong><p id="mitigation"></p><pre class="console"><code id="commands"></code></pre><strong>Recovery validation</strong><p id="check"></p></div><div class="exercise-footer"><span>Guided simulation · No actual commands are executed.</span><button class="secondary" type="button" id="reset">Reset scenario</button></div><noscript><p>The interactive exercise requires JavaScript. The engineering case studies remain available above.</p></noscript></div></div>
     </section>
     <section class="section career-section" id="experience">
       <div class="career-content">
@@ -1271,7 +1320,7 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
         </div>
       </div>
     </section>
-    <section class="section" id="ai"><div class="section-head"><h2>Cloud &amp; AI infrastructure</h2><p>Current learning interests, not claims of production AI or ML engineering experience.</p></div><div class="learning"><article><h3>AIOps and observability</h3><p>Explore AI-assisted incident triage, log analysis, alert correlation and human-reviewed remediation. <a href="#aiops-lab">Try the working local triage lab</a>, with optional Bedrock integration in source.</p></article><article><h3>MLOps &amp; LLMOps</h3><p>Learning how model deployment, inference monitoring, evaluation, versioning and rollback relate to platform engineering and SRE.</p></article><article><h3>AWS Bedrock and Lambda</h3><p>Planned hands-on work: a small serverless inference workflow, IAM boundaries, log visibility, latency and cost controls before adding more services.</p></article><article><h3>DevSecOps &amp; FinOps</h3><p>Exploring least-privilege delivery pipelines, container image validation, infrastructure change approval and cloud cost controls as part of a reliable platform.</p></article></div></section>
+    <section class="section" id="ai"><div class="section-head"><h2>Cloud &amp; AI infrastructure</h2><p>Current learning interests, not claims of production AI or ML engineering experience.</p></div><div class="learning"><article><h3>AIOps and observability</h3><p>Explore AI-assisted incident triage, log analysis, alert correlation and human-reviewed remediation. <a href="#aiops-lab">Try the working local triage lab</a>, with optional Bedrock integration in source.</p></article><article><h3>MLOps &amp; LLMOps</h3><p>Learning how model deployment, inference monitoring, evaluation, versioning and rollback relate to platform engineering and SRE.</p></article><article><h3>AWS Bedrock and Lambda</h3><p>Local-first design for a serverless inference workflow: IAM boundaries, log visibility, latency and cost controls. The optional infrastructure example remains undeployed.</p></article><article><h3>DevSecOps &amp; FinOps</h3><p>Exploring least-privilege delivery pipelines, container image validation, infrastructure change approval and cloud cost controls as part of a reliable platform.</p></article></div></section>
     
     <section class="section education-section" id="education">
       <div class="education-grid">
