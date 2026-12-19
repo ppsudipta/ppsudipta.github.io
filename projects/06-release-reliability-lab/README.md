@@ -1,4 +1,4 @@
-# Release reliability gate — a local SRE lab
+# Release Reliability Gate | SRE Engineering
 
 An independent, reproducible experiment: readiness probes alone cannot tell us whether a release is serving successful requests. This lab uses a **real HTTP server bound to 127.0.0.1**, scripted synthetic failures and a small request-success gate. It needs only Python 3.10+ and never calls AWS, a hosted API or a model.
 

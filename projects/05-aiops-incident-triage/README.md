@@ -1,4 +1,4 @@
-# AIOps incident triage — local-first engineering lab
+# AIOps Incident Triage | Local-first Reference Implementation
 
 An independent, **advisory-only** incident triage implementation. It ranks evidence from synthetic/test logs with deterministic rules and optionally asks Amazon Bedrock for a short summary of derived signals. It never executes a shell command, changes infrastructure, or automatically remediates anything.
 

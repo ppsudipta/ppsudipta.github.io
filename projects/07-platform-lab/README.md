@@ -1,4 +1,4 @@
-# Local platform engineering lab
+# DevSecOps Platform Engineering | Reference Implementation
 
 A connected, disposable engineering lab for a synthetic Python HTTP service. It combines a tested incident classifier and human-reviewed advisory gate, container security, Kubernetes delivery configuration, GitOps and observability. No AWS resources, paid AI APIs, credentials or externally accessible service are needed. The Docker, Kubernetes and Grafana paths require your local runtime and internet for images; no claim is made that those have already run.
 
