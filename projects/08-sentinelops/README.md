@@ -1,6 +1,6 @@
 # SentinelOps — ML-powered incident intelligence & controlled remediation
 
-Independent engineering project by Sudipta Patra. A local-first AIOps reference implementation that turns time-series telemetry into ranked incident hypotheses and a tightly constrained, human-approved Kubernetes workflow. No paid cloud account or LLM API is required.
+Independent engineering project by Sudipta Patra. A local-first AIOps reference implementation that turns time-series telemetry into ranked incident hypotheses and a tightly constrained, human-approved Kubernetes workflow. No paid cloud account or LLM API is required. The design emphasizes deterministic inference, verifiable evidence and explicitly approved actions.
 
 ## Architecture
 
@@ -50,6 +50,7 @@ python cli.py demo --scenario checkout --propose
 python cli.py approve INCIDENT_ID
 # Enter the token at the hidden prompt.
 python cli.py execute INCIDENT_ID
+python cli.py status INCIDENT_ID
 ```
 
 The default is dry-run and never invokes kubectl. The ledger prevents reuse, requires explicit approval, records transitions and rejects database/gateway targets. The token is stored as a hash. It demonstrates a local workflow, not independent reviewer authentication: production requires SSO, reviewer separation, RBAC, tamper-evident audit storage and a distributed action lease. Run the CLI and database from a trusted local directory only.

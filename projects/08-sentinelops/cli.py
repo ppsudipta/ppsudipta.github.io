@@ -15,6 +15,7 @@ def main():
     ingest.add_argument("--propose",action="store_true")
     a=sub.add_parser("approve"); a.add_argument("id")
     e=sub.add_parser("execute"); e.add_argument("id"); e.add_argument("--live",action="store_true")
+    status=sub.add_parser("status"); status.add_argument("id")
     args=p.parse_args()
     if args.command=="approve":
         import getpass
@@ -22,6 +23,8 @@ def main():
         print("Approved")
     elif args.command=="execute":
         print(Ledger(args.db).execute(args.id,args.live))
+    elif args.command=="status":
+        print(json.dumps(Ledger(args.db).status(args.id),indent=2))
     else:
         if args.command=="demo":
             baseline=list(generate(seed=42))

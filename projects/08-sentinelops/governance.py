@@ -66,3 +66,10 @@ class Ledger:
                 self.db.execute("UPDATE incidents SET state=? WHERE id=?",(result,id))
                 self.db.execute("INSERT INTO audit VALUES (?,?,?)",(id,time.time(),result))
         return result
+
+    def status(self,id):
+        row=self.db.execute("SELECT plan,state,expires FROM incidents WHERE id=?",(id,)).fetchone()
+        if not row: raise ValueError("Unknown incident")
+        events=self.db.execute("SELECT ts,event FROM audit WHERE id=? ORDER BY rowid",(id,)).fetchall()
+        return {"id":id,"plan":json.loads(row[0]),"state":row[1],"expires":row[2],
+                "events":[{"timestamp":ts,"event":event} for ts,event in events]}
