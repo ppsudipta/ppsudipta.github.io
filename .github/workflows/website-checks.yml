@@ -1,0 +1,30 @@
+name: Website integrity checks
+on:
+  push:
+    paths: ['*.html', '*.css', 'assets/**', 'notes/**', 'tests/website_check.py', 'tests/website_browser.cjs', 'robots.txt', 'sitemap.xml', '.github/workflows/website-checks.yml']
+  pull_request:
+    paths: ['*.html', '*.css', 'assets/**', 'notes/**', 'tests/website_check.py', 'tests/website_browser.cjs', 'robots.txt', 'sitemap.xml', '.github/workflows/website-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/website_check.py
+      - run: |
+          for file in assets/*.js; do node --check "$file"; done
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.62.1
+          npx playwright install --with-deps chromium
+      - name: Test responsive layout and navigation
+        run: node tests/website_browser.cjs

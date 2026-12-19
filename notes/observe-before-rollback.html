@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Observe before rolling back | Sudipta Patra</title>
+<meta name="description" content="A deployment&#x27;s readiness probe can stay green while requests fail. The platform lab exposes bounded metrics and a reproducible failure mode so the decision can be based on signals rather than a guess.">
+<link rel="canonical" href="https://ppsudipta.github.io/notes/observe-before-rollback.html">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#171613">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Observe before rolling back | Sudipta Patra">
+<meta property="og:description" content="A deployment&#x27;s readiness probe can stay green while requests fail. The platform lab exposes bounded metrics and a reproducible failure mode so the decision can be based on signals rather than a guess.">
+<meta property="og:url" content="https://ppsudipta.github.io/notes/observe-before-rollback.html">
+<meta property="og:image" content="https://ppsudipta.github.io/assets/social-preview.png">
+<meta property="og:site_name" content="Sudipta Patra">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet"].includes(saved)) document.documentElement.dataset.theme=saved; } catch (_) {}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Observe before rolling back", "description": "A deployment's readiness probe can stay green while requests fail. The platform lab exposes bounded metrics and a reproducible failure mode so the decision can be based on signals rather than a guess.", "url": "https://ppsudipta.github.io/notes/observe-before-rollback.html", "author": {"@type": "Person", "name": "Sudipta Patra", "url": "https://ppsudipta.github.io/"}, "inLanguage": "en"}</script>
+<link rel="stylesheet" href="/portfolio-theme.css">
+<link rel="stylesheet" href="/assets/reading.css">
+</head>
+<body class="reading-page">
+<a class="reading-skip" href="#main">Skip to content</a>
+<header class="reading-header"><a class="reading-brand" href="/">Sudipta Patra<span>.</span></a><nav aria-label="Article navigation"><a href="/#notes">All notes</a><a href="/#projects">Projects</a></nav></header>
+<main id="main" class="reading-main">
+<p class="reading-kicker">Prometheus, Grafana and incident diagnosis</p>
+<h1>Observe before rolling back</h1>
+<p class="reading-lead">A deployment&#x27;s readiness probe can stay green while requests fail. The platform lab exposes bounded metrics and a reproducible failure mode so the decision can be based on signals rather than a guess.</p>
+<section><h2>Choose a bounded metric</h2><p>The local HTTP service emits a request counter with two possible work outcomes, 200 and 503, and a histogram for handler duration. Labels stay bounded: they do not include raw URLs, request IDs or user text.</p></section><section><h2>Compare two signals</h2><p>Track request rate and the error ratio together. A ratio with only a handful of requests is noisy, so the example alert requires a minimum observed increase in request count. The lab also exposes scrape health separately; missing telemetry is not a healthy service.</p></section><section><h2>Recreate the sample</h2><p>Start the Compose monitoring configuration with a local Grafana password. Run the traffic generator, then recreate the app with FAIL_EVERY=3, continue locally generated requests and restore FAIL_EVERY=0. Inspect the Prometheus alert and Grafana dashboard, allowing for the scrape and evaluation windows. Runtime verification requires Docker; the HTTP counters are covered by offline tests.</p></section><section><h2>Know what is not measured</h2><p>The histogram measures work-handler duration rather than end-to-end latency. The synthetic fault rate is not a production SLO. A real alert needs traffic-aware thresholds, durable telemetry, notification routing and a tested response runbook.</p></section>
+<p class="reading-source"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/07-platform-lab">Inspect the lab and reproduce the experiment →</a></p>
+<aside class="reading-related" aria-labelledby="related"><h2 id="related">More engineering notes</h2><a href="/notes/release-gates.html">Readiness is not a release gate</a><a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a></aside>
+</main>
+<footer class="reading-footer"><a href="/">Sudipta Patra · Engineering portfolio</a><a href="/assets/Sudipta_Patra_DevOps_CV.pdf" download>Download CV (PDF)</a></footer>
+</body>
+</html>

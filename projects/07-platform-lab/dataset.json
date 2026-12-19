@@ -1,0 +1,27 @@
+{
+  "description": "Original synthetic training and held-out examples, not production logs",
+  "train": [
+    {"label":"database","text":"mysql query lock database transaction waiting"},
+    {"label":"database","text":"database connection pool exhausted query timeout"},
+    {"label":"database","text":"mysql deadlock transaction lock slow query"},
+    {"label":"network","text":"dns resolution service endpoint network timeout"},
+    {"label":"network","text":"network connection refused upstream endpoint"},
+    {"label":"network","text":"dns lookup failure network packet loss"},
+    {"label":"resource","text":"memory oomkilled container heap resource limit"},
+    {"label":"resource","text":"cpu throttling resource limit memory pressure"},
+    {"label":"resource","text":"memory exhausted pod oomkilled cpu pressure"},
+    {"label":"rollout","text":"deployment rollout readiness image version failed"},
+    {"label":"rollout","text":"rollout replica readiness deployment image error"},
+    {"label":"rollout","text":"deployment rollback version readiness probe"}
+  ],
+  "evaluation": [
+    {"label":"database","text":"mysql transaction lock blocked query"},
+    {"label":"database","text":"database connection pool slow query"},
+    {"label":"network","text":"dns endpoint lookup refused"},
+    {"label":"network","text":"network upstream packet loss"},
+    {"label":"resource","text":"oomkilled memory heap pressure"},
+    {"label":"resource","text":"cpu throttling resource exhausted"},
+    {"label":"rollout","text":"deployment readiness version rollback"},
+    {"label":"rollout","text":"rollout image replica probe"}
+  ]
+}

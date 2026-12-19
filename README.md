@@ -31,3 +31,12 @@ The site is published through GitHub Pages from the repository's configured sour
 - [Docker Laravel/MySQL lab](https://github.com/ppsudipta/docker-laravel-mysql-cicd)
 - [Ansible Linux baseline](https://github.com/ppsudipta/ansible-linux-baseline)
 - [MySQL backup and triage toolkit](https://github.com/ppsudipta/mysql-backup-triage-toolkit)
+
+## Recruiter resources and engineering evidence
+
+- The public CV is a one-page portfolio summary based on existing public career details: `assets/Sudipta_Patra_DevOps_CV.pdf`. It does not publish private CV attachments or invent achievements.
+- The flagship [local platform engineering lab](projects/07-platform-lab/README.md) combines verified Python HTTP/model tests with local container, Kubernetes, GitOps and observability configurations. Runtime verification boundaries are documented.
+- Three standalone technical notes under `notes/` share the portfolio palette and have individual canonical URLs in the sitemap.
+- The website validation workflow checks local page and asset references, anchor uniqueness, accessibility basics and sitemap/canonical consistency. The separate lab workflow runs offline tests, validates monitoring configuration, builds and scans the app image.
+
+No paid cloud or AI API is required for the portfolio or the offline lab. Optional container exercises require a container runtime and image pulls.
