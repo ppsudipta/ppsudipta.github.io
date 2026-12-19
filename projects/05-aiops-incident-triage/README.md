@@ -1,5 +1,7 @@
 # AIOps incident triage — local-first engineering lab
 
+> This directory preserves the original portfolio version. For current code, tests and setup instructions, see [aiops-incident-triage](https://github.com/ppsudipta/aiops-incident-triage).
+
 An independent, **advisory-only** incident triage implementation. It ranks evidence from synthetic/test logs with deterministic rules and optionally asks Amazon Bedrock for a short summary of derived signals. It never executes a shell command, changes infrastructure, or automatically remediates anything.
 
 ## System design
@@ -26,7 +28,8 @@ The Python entry point supports manual Lambda events and bounded CloudWatch Logs
 ## Run offline (Python 3.10+)
 
 ```bash
-cd projects/05-aiops-incident-triage
+git clone https://github.com/ppsudipta/aiops-incident-triage.git
+cd aiops-incident-triage
 python3 aiops_triage.py samples/rollout.log
 python3 -m unittest discover -s tests -v
 # Optional browser-engine logic tests with Node.js 18+

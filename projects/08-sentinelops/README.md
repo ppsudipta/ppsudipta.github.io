@@ -1,5 +1,7 @@
 # SentinelOps — ML-powered incident intelligence & controlled remediation
 
+> This directory preserves the original portfolio version. For current code, tests and setup instructions, see [sentinelops](https://github.com/ppsudipta/sentinelops).
+
 Independent engineering project by Sudipta Patra. A local-first AIOps reference implementation that turns time-series telemetry into ranked incident hypotheses and a tightly constrained, human-approved Kubernetes workflow. No paid cloud account or LLM API is required.
 
 ## Architecture
@@ -27,7 +29,8 @@ Service topology: gateway calls checkout; checkout calls payments and database. 
 Python 3.12 recommended. On macOS or Linux:
 
 ```sh
-cd projects/08-sentinelops
+git clone https://github.com/ppsudipta/sentinelops.git
+cd sentinelops
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt

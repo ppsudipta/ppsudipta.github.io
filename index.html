@@ -476,7 +476,7 @@ terraform plan</code></pre>
       <div id="triageOutput" aria-live="polite">Choose an example and analyze it.</div>
     </div>
   </div>
-  <div class="triage-links"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/05-aiops-incident-triage" target="_blank" rel="noopener">Source, tests &amp; Terraform ↗</a><a href="https://github.com/ppsudipta/ppsudipta.github.io/blob/main/projects/05-aiops-incident-triage/README.md" target="_blank" rel="noopener">Implementation guide ↗</a><span>Rule-based browser demo · no AWS calls or paid services</span></div>
+  <div class="triage-links"><a href="https://github.com/ppsudipta/aiops-incident-triage" target="_blank" rel="noopener">Source, tests &amp; Terraform ↗</a><a href="https://github.com/ppsudipta/aiops-incident-triage#readme" target="_blank" rel="noopener">Implementation guide ↗</a><span>Rule-based browser demo · no AWS calls or paid services</span></div>
 </section>
 <section class="section" id="projects"><div class="section-head"><h2>Engineering projects &amp; labs</h2><p>Professional product delivery alongside independent technical labs, with decisions, constraints and verifiable repository evidence.</p></div><div class="professional-grid"><article class="professional-card">
             <div class="project-header"><span class="eyebrow">Professional experience • AWS & CI/CD</span><h3>Tixstock & TX Trade</h3></div>
@@ -507,8 +507,8 @@ terraform plan</code></pre>
       <div class="lab-evidence-row" data-result="pending"><span>Container / cluster / monitoring runtime</span><strong>Configuration prepared</strong></div>
     </div>
     <p class="lab-note">Toy dataset; no production accuracy claim. Python and HTTP tests executed; Docker, GitOps and monitoring runtime require local or CI validation. No real LLM calls or paid cloud resources.</p>
-    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/08-sentinelops">SentinelOps — advanced AIOps project ↗</a><span>Isolation Forest · dependency-aware incident ranking · approval-gated Kubernetes remediation</span></div>
-    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/07-platform-lab">Explore source &amp; runbook ↗</a><a class="repo-link" href="https://github.com/ppsudipta/ppsudipta.github.io/actions/workflows/platform-lab.yml">View CI runs ↗</a></div>
+    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/sentinelops">SentinelOps — advanced AIOps project ↗</a><span>Isolation Forest · dependency-aware incident ranking · approval-gated Kubernetes remediation</span></div>
+    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering">Explore source &amp; runbook ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/actions/workflows/platform-lab.yml">View CI runs ↗</a></div>
   </div>
   <details open>
     <summary>Architecture, evaluation &amp; recovery</summary>
@@ -516,7 +516,8 @@ terraform plan</code></pre>
       <dt>Delivery</dt><dd>Build and scan an image; use local Kubernetes manifests with non-root execution, read-only filesystem and manual GitOps sync.</dd>
       <dt>Observability</dt><dd>Compose configuration provisions request rate, failure ratio, handler duration and scrape health; inject synthetic 503 responses and inspect the result before restoring the healthy app.</dd>
       <dt>Model operations</dt><dd>Rebuild a versioned classifier, apply a held-out evaluation gate and validate an advisory response against the known evidence. LLM output remains a future adapter, not a deployed model.</dd>
-      <dt>Reproduce locally</dt><dd><pre><code>cd projects/07-platform-lab
+      <dt>Reproduce locally</dt><dd><pre><code>git clone https://github.com/ppsudipta/platform-engineering.git
+cd platform-engineering
 python3 model.py train
 python3 model.py evaluate
 python3 -m unittest discover -s tests -v</code></pre></dd>
@@ -535,14 +536,15 @@ python3 -m unittest discover -s tests -v</code></pre></dd>
       <div class="lab-evidence-row"><span>Recovery check</span><strong>20/20 successful</strong></div>
     </div>
     <p class="lab-note">Synthetic faults, actual loopback requests. These are lab results, not production metrics.</p>
-    <div class="lab-links"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/06-release-reliability-lab" class="repo-link" target="_blank" rel="noopener">Run the lab ↗</a><a href="https://github.com/ppsudipta/ppsudipta.github.io/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a></div>
+    <div class="lab-links"><a href="https://github.com/ppsudipta/release-reliability" class="repo-link" target="_blank" rel="noopener">Run the lab ↗</a><a href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a></div>
   </div>
   <details open>
     <summary>Release gate, trade-off &amp; reproduction</summary>
     <dl>
       <dt>Decision</dt><dd>Require a healthy readiness check and at least 95% successful requests in a 20-request sample. On regression, reject the candidate, switch the local service back to stable and measure recovery independently.</dd>
       <dt>Constraint</dt><dd>A tiny synthetic sample is not a production SLO. Real rollout gates need representative traffic, independent telemetry, latency thresholds and a rollback policy that handles database compatibility.</dd>
-      <dt>Reproduce locally (Python 3.10+)</dt><dd><pre><code>cd projects/06-release-reliability-lab
+      <dt>Reproduce locally (Python 3.10+)</dt><dd><pre><code>git clone https://github.com/ppsudipta/release-reliability.git
+cd release-reliability
 python3 release_lab.py --scenario regression
 python3 release_lab.py --scenario healthy
 python3 -m unittest discover -s tests -v</code></pre></dd>
