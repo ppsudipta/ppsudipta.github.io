@@ -26,8 +26,8 @@ The site is published through GitHub Pages from the repository's configured sour
 
 ## Related engineering labs
 
-- [AWS VPC Terraform demo](https://github.com/ppsudipta/aws-vpc-terraform-demo)
-- [Kubernetes workload resilience demo](https://github.com/ppsudipta/k8s-workload-resilience-demo)
+- [AWS network foundation with Terraform](https://github.com/ppsudipta/aws-network-foundation-terraform)
+- [Kubernetes workload resilience](https://github.com/ppsudipta/kubernetes-workload-resilience)
 - [Docker Laravel/MySQL lab](https://github.com/ppsudipta/docker-laravel-mysql-cicd)
 - [Ansible Linux baseline](https://github.com/ppsudipta/ansible-linux-baseline)
 - [MySQL backup and triage toolkit](https://github.com/ppsudipta/mysql-backup-triage-toolkit)
@@ -42,3 +42,9 @@ The site is published through GitHub Pages from the repository's configured sour
 No paid cloud or AI API is required for the portfolio or the offline lab. Optional container exercises require a container runtime and image pulls.
 
 - [SentinelOps — ML-powered incident intelligence and controlled remediation](projects/08-sentinelops/README.md): multivariate anomaly detection, dependency correlation, synthetic evaluation, and gated Kubernetes operations.
+
+## Search discovery
+
+- Canonical public portfolio: https://ppsudipta.github.io/
+- [XML sitemap](https://ppsudipta.github.io/sitemap.xml) and [crawler rules](https://ppsudipta.github.io/robots.txt).
+- The root IndexNow public verification file enables ownership-validated change notifications for the portfolio host. It is intentionally public; it is not an API secret. Submit only URLs that have changed after deployment via [IndexNow](https://www.indexnow.org/documentation). Search engine indexing is not guaranteed.
