@@ -40,3 +40,5 @@ The site is published through GitHub Pages from the repository's configured sour
 - The website validation workflow checks local page and asset references, anchor uniqueness, accessibility basics and sitemap/canonical consistency. The separate lab workflow runs offline tests, validates monitoring configuration, builds and scans the app image.
 
 No paid cloud or AI API is required for the portfolio or the offline lab. Optional container exercises require a container runtime and image pulls.
+
+- [SentinelOps — ML-powered incident intelligence and controlled remediation](projects/08-sentinelops/README.md): multivariate anomaly detection, dependency correlation, synthetic evaluation, and gated Kubernetes operations.
