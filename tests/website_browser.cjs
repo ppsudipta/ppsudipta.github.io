@@ -1,0 +1,61 @@
+/* Browser smoke test. CI uses Playwright's Chromium; offline callers may supply a Chromium module. */
+const { chromium } = require('playwright');
+const http = require('node:http');
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const root = path.resolve(__dirname, '..');
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript',
+  '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.pdf': 'application/pdf' };
+const server = http.createServer((req, res) => {
+  const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  const file = path.resolve(root, pathname === '/' ? 'index.html' : pathname.slice(1));
+  if (!file.startsWith(root + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) {
+    res.writeHead(404); res.end(); return;
+  }
+  res.setHeader('Content-Type', mime[path.extname(file)] || 'application/octet-stream');
+  fs.createReadStream(file).pipe(res);
+});
+
+(async () => {
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  let browser;
+  try {
+    const modulePath = process.env.PORTFOLIO_CHROMIUM_MODULE;
+    const binary = modulePath ? (await import(modulePath)).default : null;
+    browser = await chromium.launch(binary ? { executablePath: await binary.executablePath(), headless: true, args: binary.args } : { headless: true });
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    // External icon delivery is outside the portfolio's control; keep the smoke test independent.
+    await page.route('https://cdn.jsdelivr.net/**', route => route.abort());
+    const url = 'http://127.0.0.1:' + server.address().port;
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    assert(await page.locator('#lab-platform').count());
+    const cv = await page.locator('.masthead a[download]').getAttribute('href');
+    const pdf = await page.request.get(url + cv);
+    assert.equal(pdf.status(), 200);
+    assert.equal(pdf.headers()['content-type'], 'application/pdf');
+    for (const width of [1440, 1240, 1024, 768, 520, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      const size = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
+      assert(size.document <= size.viewport + 1, JSON.stringify(size));
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.locator('#themePicker summary').click();
+    await page.locator('[data-theme-choice="ocean"]').click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'ocean');
+    for (const slug of ['release-gates', 'observe-before-rollback', 'ml-release-contract']) {
+      await page.goto(url + '/notes/' + slug + '.html', { waitUntil: 'domcontentloaded' });
+      assert.equal(await page.locator('html').getAttribute('data-theme'), 'ocean');
+      assert(await page.locator('h1').isVisible());
+      assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= 391);
+    }
+    assert.deepEqual(errors, []);
+    console.log('PASS: seven viewport widths; recruiter PDF; all notes; theme persistence; no JavaScript exceptions.');
+  } finally {
+    if (browser) await browser.close();
+    server.close();
+  }
+})().catch(error => { console.error(error); process.exitCode = 1; });

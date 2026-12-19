@@ -1,0 +1,44 @@
+name: Platform lab validation
+on:
+  push:
+    paths:
+      - 'projects/07-platform-lab/**'
+      - '.github/workflows/platform-lab.yml'
+  pull_request:
+    paths:
+      - 'projects/07-platform-lab/**'
+      - '.github/workflows/platform-lab.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: projects/07-platform-lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Reproduce model and verify quality gate
+        run: |
+          python model.py train
+          git diff --exit-code -- model.json
+          python model.py evaluate
+          python -m unittest discover -s tests -v
+      - name: Build local image
+        run: docker build -t portfolio-ops:local .
+      - name: Validate Prometheus configuration
+        run: |
+          docker run --rm --entrypoint /bin/promtool -v "$PWD/monitoring:/etc/prometheus:ro" prom/prometheus:v3.5.0 check config /etc/prometheus/prometheus.yml
+      - name: Scan application image
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: portfolio-ops:local
+          format: table
+          exit-code: '1'
+          severity: HIGH,CRITICAL
+          vuln-type: os,library

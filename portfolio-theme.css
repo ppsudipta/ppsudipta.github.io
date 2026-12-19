@@ -479,3 +479,35 @@ a:hover { color:var(--accent-light); }
   .theme-picker summary { padding-inline:7px; }
   .wordmark { font-size:.90rem; }
 }
+
+/* One unified design: flagship lab and engineering notes. */
+.platform-flow { list-style:none; margin:20px 0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--line); }
+.platform-flow li { padding:11px 9px; background:var(--surface); border-right:1px solid var(--line); min-width:0; }
+.platform-flow li:last-child { border-right:0; }
+.platform-flow strong,.platform-flow span { display:block; overflow-wrap:anywhere; }
+.platform-flow strong { color:var(--accent); font-size:.92rem; }
+.platform-flow span { color:var(--muted); font: .72rem/1.5 var(--mono); margin-top:3px; }
+.platform-case .lab-evidence-row { gap:10px; }
+.platform-case .lab-evidence-row strong { text-align:right; }
+.platform-case .lab-evidence-row[data-result="pending"] strong { color:var(--muted); }
+.engineering-notes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); border:1px solid var(--line); }
+.engineering-notes article { padding:20px; border-right:1px solid var(--line); display:flex; flex-direction:column; align-items:flex-start; gap:9px; background:var(--paper); }
+.engineering-notes article:last-child { border-right:0; }
+.engineering-notes h3 { margin:0; font-size:1.17rem; line-height:1.35; }
+.engineering-notes h3 a { color:var(--ink); text-decoration:none; }
+.engineering-notes h3 a:hover { text-decoration:underline; }
+.engineering-notes p { margin:0; color:var(--muted); }
+.engineering-notes .eyebrow { color:var(--accent); }
+.engineering-notes article > a { margin-top:auto; font-weight:650; }
+@media(max-width:760px) {
+ .engineering-notes { grid-template-columns:1fr; }
+ .engineering-notes article { border-right:0; border-bottom:1px solid var(--line); }
+ .engineering-notes article:last-child { border-bottom:0; }
+}
+@media(max-width:520px) {
+ .masthead-bottom .hero-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
+ .masthead-bottom .hero-links .secondary-link { font-size:.78rem; }
+ .platform-flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
+ .platform-flow li:nth-child(2) { border-right:0; }
+ .platform-flow li:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+}

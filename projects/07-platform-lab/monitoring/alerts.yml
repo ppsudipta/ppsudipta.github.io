@@ -1,0 +1,18 @@
+groups:
+  - name: local-release-lab
+    rules:
+      - alert: SyntheticWorkErrors
+        expr: (sum(rate(lab_http_requests_total{status="503"}[30s])) / clamp_min(sum(rate(lab_http_requests_total[30s])), 0.001)) > 0.05 and sum(increase(lab_http_requests_total[30s])) > 5
+        for: 15s
+        labels:
+          severity: review
+        annotations:
+          summary: "Synthetic work requests are failing"
+          description: "Inspect request outcomes and readiness before rolling back. This lab threshold is not a production SLO."
+      - alert: LabScrapeUnavailable
+        expr: up{job="platform-lab"} == 0
+        for: 15s
+        labels:
+          severity: review
+        annotations:
+          summary: "Prometheus cannot scrape the local lab"

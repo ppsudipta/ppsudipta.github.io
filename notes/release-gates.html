@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Readiness is not a release gate | Sudipta Patra</title>
+<meta name="description" content="A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.">
+<link rel="canonical" href="https://ppsudipta.github.io/notes/release-gates.html">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#171613">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Readiness is not a release gate | Sudipta Patra">
+<meta property="og:description" content="A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.">
+<meta property="og:url" content="https://ppsudipta.github.io/notes/release-gates.html">
+<meta property="og:image" content="https://ppsudipta.github.io/assets/social-preview.png">
+<meta property="og:site_name" content="Sudipta Patra">
+<meta name="twitter:card" content="summary_large_image">
+<script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet"].includes(saved)) document.documentElement.dataset.theme=saved; } catch (_) {}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Readiness is not a release gate", "description": "A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.", "url": "https://ppsudipta.github.io/notes/release-gates.html", "author": {"@type": "Person", "name": "Sudipta Patra", "url": "https://ppsudipta.github.io/"}, "inLanguage": "en"}</script>
+<link rel="stylesheet" href="/portfolio-theme.css">
+<link rel="stylesheet" href="/assets/reading.css">
+</head>
+<body class="reading-page">
+<a class="reading-skip" href="#main">Skip to content</a>
+<header class="reading-header"><a class="reading-brand" href="/">Sudipta Patra<span>.</span></a><nav aria-label="Article navigation"><a href="/#notes">All notes</a><a href="/#projects">Projects</a></nav></header>
+<main id="main" class="reading-main">
+<p class="reading-kicker">Kubernetes, CI/CD and SRE</p>
+<h1>Readiness is not a release gate</h1>
+<p class="reading-lead">A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.</p>
+<section><h2>Separate process health from delivery success</h2><p>Readiness answers whether the workload should receive traffic. A release gate asks a different question: whether the candidate is serving successful requests without unacceptable latency or errors. A passing probe alone cannot answer that.</p></section><section><h2>Make the failure observable</h2><p>The release reliability lab uses an actual loopback HTTP service and a synthetic candidate that returns three HTTP 503 responses in a 20-request window. The expected candidate result is 17/20 successful requests; the known-good baseline and recovery are 20/20. The release is rejected when its request-success ratio falls below 95%. These numbers describe the lab scenario, not service availability.</p></section><section><h2>Make rollback a deliberate decision</h2><p>Pause promotion first. Inspect readiness, candidate error ratio, sample size and deployment changes. If the failure is attributable to the candidate, return to a known-good release and measure a fresh window. Database migrations, queues and external side effects may make an application rollback insufficient.</p></section><section><h2>What a stronger system needs</h2><p>Use representative traffic, baseline comparison, minimum request volume, latency percentiles, explicit rollback policy and independently collected telemetry. A short deterministic sample is useful for testing control logic, not establishing a long-term SLO.</p></section>
+<p class="reading-source"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/06-release-reliability-lab">Inspect the lab and reproduce the experiment →</a></p>
+<aside class="reading-related" aria-labelledby="related"><h2 id="related">More engineering notes</h2><a href="/notes/observe-before-rollback.html">Observe before rolling back</a><a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a></aside>
+</main>
+<footer class="reading-footer"><a href="/">Sudipta Patra · Engineering portfolio</a><a href="/assets/Sudipta_Patra_DevOps_CV.pdf" download>Download CV (PDF)</a></footer>
+</body>
+</html>
