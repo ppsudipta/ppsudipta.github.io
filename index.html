@@ -506,9 +506,10 @@ terraform plan</code></pre>
       <div class="lab-evidence-row"><span>Synthetic held-out model evaluation</span><strong>8 of 8 classified</strong></div>
       <div class="lab-evidence-row" data-result="pending"><span>Container / cluster / monitoring runtime</span><strong>Configuration prepared</strong></div>
     </div>
-    <p class="lab-note">Toy dataset; no production accuracy claim. Python and HTTP tests executed; Docker, GitOps and monitoring runtime require local or CI validation. No real LLM calls or paid cloud resources.</p>
+    <p class="lab-note">Synthetic HTTP test on Docker Compose. All 60 baseline requests succeeded, 33 of 100 returned HTTP 503 during fault injection, and all 80 recovery requests succeeded. A separate kind rollout reached two ready replicas. Argo CD sync remains unverified.</p>
     <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/sentinelops">SentinelOps — advanced AIOps project ↗</a><span>Isolation Forest · dependency-aware incident ranking · approval-gated Kubernetes remediation</span></div>
     <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering">Explore source &amp; runbook ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/actions/workflows/platform-lab.yml">View CI runs ↗</a></div>
+    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/grafana.png">Grafana dashboard ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/kubernetes.png">Kubernetes rollout ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/walkthrough.mp4">Watch the experiment · 18s ↗</a></div>
   </div>
   <details open>
     <summary>Architecture, evaluation &amp; recovery</summary>
