@@ -536,7 +536,7 @@ python3 -m unittest discover -s tests -v</code></pre></dd>
       <div class="lab-evidence-row"><span>Recovery check</span><strong>20/20 successful</strong></div>
     </div>
     <p class="lab-note">Synthetic faults, actual loopback requests. These are lab results, not production metrics.</p>
-    <div class="lab-links"><a href="https://github.com/ppsudipta/release-reliability" class="repo-link" target="_blank" rel="noopener">Run the lab ↗</a><a href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a></div>
+    <div class="lab-links"><a href="https://github.com/ppsudipta/release-reliability" class="repo-link" target="_blank" rel="noopener">Run the lab ↗</a><a href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a><a class="repo-link" href="https://github.com/ppsudipta/release-reliability/releases/download/v0.1.0/walkthrough.mp4">Rollback video · 18s ↗</a></div>
   </div>
   <details open>
     <summary>Release gate, trade-off &amp; reproduction</summary>
@@ -549,8 +549,20 @@ python3 release_lab.py --scenario regression
 python3 release_lab.py --scenario healthy
 python3 -m unittest discover -s tests -v</code></pre></dd>
     </dl>
-    <p class="lab-note">No cloud account, paid API, Docker or packages needed. Clone the portfolio repository first.</p>
+    <p class="lab-note">No cloud account, paid API, Docker or packages needed.</p>
   </details>
+</article><article class="case" id="eks-delivery">
+  <div class="case-top">
+    <p class="eyebrow">Amazon EKS · Terraform · Helm</p>
+    <h3>Switch traffic between two releases</h3>
+    <p>How can a team inspect a candidate and reverse a rollout without rebuilding the application?</p>
+    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/aws-eks-platform">Inspect the EKS design ↗</a><a class="repo-link" href="https://github.com/ppsudipta/aws-eks-platform/actions/workflows/verify.yml">Validation runs ↗</a></div>
+  </div>
+  <details open><summary>Delivery and recovery</summary><dl>
+    <dt>Design</dt><dd>Keep two slots warm. Preview the inactive slot, then switch the live Service selector. Revert the selector to recover.</dd>
+    <dt>Trade-off</dt><dd>Faster reversal costs extra pod capacity. Each slot has its own autoscaler and disruption budget.</dd>
+    <dt>Scope</dt><dd>Terraform tests use a mocked AWS provider. The Helm workflow targets a disposable kind cluster. Managed EKS deployment remains unverified.</dd>
+  </dl></details>
 </article><article class="case" id="lab-aws-network-foundation-terraform"><div class="case-top" id="lab-aws-vpc-terraform-demo"><p class="eyebrow">AWS · Terraform / Independent lab</p><h3>A network that can be reviewed</h3><p>How do you separate public-facing services from private workloads?</p><a href="https://github.com/ppsudipta/aws-network-foundation-terraform" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details open><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Define public and private subnet groups and explicit route table associations. Keep the address plan and security-group boundary inspectable in code.</dd><dt>Constraint</dt><dd>Private egress needs a deliberate NAT or VPC endpoint strategy. The lab does not implement a complete production network or remote state.</dd><dt>Validation commands</dt><dd><pre><code>terraform fmt -check
 terraform validate
 terraform plan</code></pre></dd></dl></details></article><article class="case" id="lab-kubernetes-workload-resilience"><div class="case-top" id="lab-k8s-workload-resilience-demo"><p class="eyebrow">Kubernetes / Independent lab</p><h3>Rollouts without avoidable downtime</h3><p>How do you prevent an unhealthy revision from receiving traffic?</p><a href="https://github.com/ppsudipta/kubernetes-workload-resilience" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use readiness probes, Deployment rolling updates with maxUnavailable: 0 and maxSurge: 1, and controller reconciliation for pod replacement.</dd><dt>Constraint</dt><dd>Extra rollout capacity must exist; probe design and dependency health still matter. Autoscaling needs usable metrics and resource requests.</dd><dt>Validation commands</dt><dd><pre><code>kubectl rollout status deployment/web-demo
