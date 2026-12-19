@@ -1,0 +1,28 @@
+name: SentinelOps validation
+on:
+  push:
+    paths: ['projects/08-sentinelops/**', '.github/workflows/sentinelops.yml']
+  pull_request:
+    paths: ['projects/08-sentinelops/**', '.github/workflows/sentinelops.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: projects/08-sentinelops
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - name: Synthetic quality gate
+        run: |
+          python -c 'from evaluate import evaluate; r=evaluate(); print(r); assert r["top1_correct"] == r["incidents"] and r["false_alarms"] == 0'
+      - run: docker build -t sentinelops:ci .
+      - run: docker run --rm sentinelops:ci demo --scenario database
