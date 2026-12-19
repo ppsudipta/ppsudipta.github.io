@@ -1,4 +1,5 @@
-FROM python:3.12-slim
+FROM python:3.12-alpine
+RUN apk upgrade --no-cache
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HOST=0.0.0.0 PORT=8080
 WORKDIR /app
 COPY server.py model.py model.json ./
