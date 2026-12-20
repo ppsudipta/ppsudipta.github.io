@@ -665,3 +665,9 @@ a:hover { color:var(--accent-light); }
 :root[data-theme="white"] .release-outcome[data-result="fail"] strong,:root[data-theme="white"] .release-outcome[data-result="fail"] .outcome-verdict { color:#b91c1c; }
 :root[data-theme="white"] .release-outcome[data-result="fail"] .outcome-meter > span { background:#b91c1c; }
 @media(max-width:620px){.release-outcomes { grid-template-columns:1fr; } }
+
+/* Native click-to-play evidence; no automatic media downloads or autoplay. */
+.engineering-walkthrough { margin:18px 0; min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:3px; overflow:hidden; }
+.engineering-walkthrough video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:#151615; }
+.engineering-walkthrough figcaption { display:flex; flex-direction:column; gap:5px; padding:12px 14px; }
+.engineering-walkthrough figcaption span { font-size:.85rem; color:var(--muted); }
