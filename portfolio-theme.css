@@ -550,3 +550,67 @@ a:hover { color:var(--accent-light); }
   --accent:#83caff; --green:#8cdeb0; --accent-2:#c5b0ff;
   --border:#344757; --border-accent:#669bc5; color:var(--text); color-scheme:dark;
 }
+
+/* Recruiter-first hierarchy: preserve the masthead, palette and engineering tools.
+   Detailed career and lab content stays available through native disclosures. */
+.career-section { padding-top:30px; }
+.career-section .section-head { margin-bottom:18px; }
+.career-section .timeline { grid-template-columns:repeat(2,minmax(0,1fr)); gap:0; border:1px solid var(--line); }
+.career-section .timeline-card { display:flex; flex-direction:column; gap:14px; padding:20px; background:var(--paper); border:0; }
+.career-section .timeline-card + .timeline-card { border-left:1px solid var(--line); }
+.career-section .timeline-meta .period { margin-top:7px; }
+.career-section .timeline-card ul { margin:0; }
+.portfolio-disclosure { margin-top:12px; border:1px solid var(--line); border-radius:3px; background:var(--paper); min-width:0; }
+.portfolio-disclosure > summary {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; cursor:pointer; list-style:none;
+  min-height:48px; padding:12px 16px; color:var(--ink); font-weight:650; font-size:.91rem;
+}
+.portfolio-disclosure > summary::-webkit-details-marker { display:none; }
+.portfolio-disclosure > summary::after { content:"+"; color:var(--accent); font:600 1.25rem/1 var(--mono); flex:none; }
+.portfolio-disclosure[open] > summary { border-bottom:1px solid var(--line); }
+.portfolio-disclosure[open] > summary::after { content:"−"; }
+.portfolio-disclosure > summary:hover { background:var(--surface); }
+.portfolio-disclosure > summary:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+.disclosure-content { padding:12px 16px 18px; min-width:0; }
+.career-section .disclosure-content.timeline { padding:0; border:0; }
+.career-section .disclosure-content .professional-grid { margin-bottom:0; border-block:0; }
+.flagship-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-bottom:28px; }
+.flagship-card {
+  min-width:0; display:flex; flex-direction:column; align-items:stretch; background:var(--paper);
+  padding:22px; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:3px;
+}
+.flagship-card h3 { font-size:clamp(1.38rem,2.25vw,1.9rem); margin-bottom:9px; }
+.flagship-card > p:not(.eyebrow) { color:var(--muted); }
+.flagship-card .lab-evidence { margin:10px 0 0; }
+.flagship-card .lab-evidence-row strong { text-align:right; }
+.flagship-card .lab-note { margin-bottom:16px; }
+.flagship-card .lab-links { margin-top:auto; }
+.flagship-card details { margin-top:15px; padding-top:12px; border-top:1px solid var(--line); }
+.flagship-card details summary { cursor:pointer; color:var(--accent); font-weight:650; font-size:.88rem; }
+.flagship-card details dl { margin:12px 0 0; font-size:.86rem; }
+.flagship-card details dt { color:var(--muted); font-weight:700; font-size:.73rem; text-transform:uppercase; }
+.flagship-card details dd { margin:5px 0 10px; }
+.runtime-evidence { margin:8px 0 24px; min-width:0; scroll-margin-top:12px; }
+.runtime-evidence-heading { display:flex; flex-wrap:wrap; gap:10px 18px; justify-content:space-between; align-items:baseline; margin:0 0 12px; }
+.runtime-evidence-heading h3 { margin:0; }
+.runtime-evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.runtime-evidence-grid figure { min-width:0; margin:0; background:var(--paper); border:1px solid var(--line); border-radius:3px; overflow:hidden; }
+.runtime-evidence-grid figure>a { display:block; background:#111827; }
+.runtime-evidence-grid img { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; }
+.runtime-evidence-grid figcaption { display:flex; flex-direction:column; gap:4px; padding:12px 14px 14px; }
+.runtime-evidence-grid figcaption strong { color:var(--ink); }
+.runtime-evidence-grid figcaption span { color:var(--muted); font-size:.87rem; }
+.runtime-evidence-grid figcaption a { margin-top:4px; font-size:.82rem; font-weight:650; align-self:flex-start; }
+.more-labs .case:first-child { border-top:0; }
+.automation-section { padding:36px 0 0; }
+#lab-sentinelops,#eks-delivery,#more-labs { scroll-margin-top:12px; }
+@media(max-width:760px) {
+  .career-section { padding-top:24px; }
+  .career-section .timeline,.flagship-grid,.runtime-evidence-grid { grid-template-columns:minmax(0,1fr); }
+  .career-section .timeline-card { padding:16px; }
+  .career-section .timeline-card + .timeline-card { border-left:0; border-top:1px solid var(--line); }
+  .flagship-card { padding:17px; }
+  .portfolio-disclosure > summary { padding:12px 14px; }
+  .disclosure-content { padding:10px 13px 14px; }
+  .automation-section { padding-top:26px; }
+}
