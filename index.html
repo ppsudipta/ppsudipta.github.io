@@ -547,6 +547,20 @@ code { font-family:var(--mono); }
     <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering">Explore source &amp; runbook ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/actions/workflows/platform-lab.yml">View CI runs ↗</a></div>
     <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/grafana.png">Grafana ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/kubernetes.png">Rollout ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/walkthrough.mp4">Video · 18s ↗</a></div>
   </div>
+  <section class="runtime-evidence" id="runtime-evidence" aria-labelledby="runtime-evidence-title">
+        <div class="runtime-evidence-heading"><h3 id="runtime-evidence-title">Verified local runtime evidence</h3><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/tag/v0.1.0">Release &amp; CI provenance ↗</a></div>
+        <div class="runtime-evidence-grid">
+          <figure>
+            <a href="/assets/evidence/grafana.png" target="_blank" rel="noopener" aria-label="Open full-size Grafana screenshot"><img src="/assets/evidence/grafana.png" width="1440" height="810" loading="lazy" decoding="async" alt="Grafana dashboard showing request rate, synthetic error ratio, handler p95 and scrape health during local Docker Compose fault injection."></a>
+            <figcaption><strong>Grafana · Docker Compose</strong><span>Actual dashboard captured during controlled HTTP fault injection.</span><a href="/assets/evidence/grafana.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+          </figure>
+          <figure>
+            <a href="/assets/evidence/kubernetes.png" target="_blank" rel="noopener" aria-label="Open full-size Kubernetes evidence"><img src="/assets/evidence/kubernetes.png" width="1440" height="810" loading="lazy" decoding="async" alt="Rendered captured kubectl output showing two ready deployment replicas, two running pods, ClusterIP Service and a PodDisruptionBudget on a local kind cluster."></a>
+            <figcaption><strong>Kubernetes · kind</strong><span>Captured kubectl output, rendered as an evidence image: two ready replicas and a disruption budget.</span><a href="/assets/evidence/kubernetes.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+          </figure>
+        </div>
+        <p class="lab-note">These are original CI evidence assets from the local platform engineering project, not managed EKS or production telemetry. The monitoring and kind exercises are separate.</p>
+      </section>
   <details>
     <summary>Architecture, evaluation &amp; recovery</summary>
     <dl>
@@ -563,20 +577,6 @@ python3 -m unittest discover -s tests -v</code></pre></dd>
   </details>
 </article>
 
-      <section class="runtime-evidence" id="runtime-evidence" aria-labelledby="runtime-evidence-title">
-        <div class="runtime-evidence-heading"><h3 id="runtime-evidence-title">Verified local runtime evidence</h3><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/tag/v0.1.0">Release &amp; CI provenance ↗</a></div>
-        <div class="runtime-evidence-grid">
-          <figure>
-            <a href="/assets/evidence/grafana.png" target="_blank" rel="noopener" aria-label="Open full-size Grafana screenshot"><img src="/assets/evidence/grafana.png" width="1440" height="810" loading="lazy" decoding="async" alt="Grafana dashboard showing request rate, synthetic error ratio, handler p95 and scrape health during local Docker Compose fault injection."></a>
-            <figcaption><strong>Grafana · Docker Compose</strong><span>Actual dashboard captured during controlled HTTP fault injection.</span><a href="/assets/evidence/grafana.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
-          </figure>
-          <figure>
-            <a href="/assets/evidence/kubernetes.png" target="_blank" rel="noopener" aria-label="Open full-size Kubernetes evidence"><img src="/assets/evidence/kubernetes.png" width="1440" height="810" loading="lazy" decoding="async" alt="Rendered captured kubectl output showing two ready deployment replicas, two running pods, ClusterIP Service and a PodDisruptionBudget on a local kind cluster."></a>
-            <figcaption><strong>Kubernetes · kind</strong><span>Captured kubectl output, rendered as an evidence image: two ready replicas and a disruption budget.</span><a href="/assets/evidence/kubernetes.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
-          </figure>
-        </div>
-        <p class="lab-note">These are original CI evidence assets from the local platform engineering project, not managed EKS or production telemetry. The monitoring and kind exercises are separate.</p>
-      </section>
       <details class="portfolio-disclosure more-labs" id="more-labs">
         <summary>Explore more engineering labs · release reliability, Terraform, Kubernetes, Docker, Ansible &amp; MySQL</summary>
         <div class="disclosure-content">
@@ -1527,7 +1527,7 @@ terraform plan</code></pre>
         <article><p class="eyebrow">MLOps · AIOps</p><h3><a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a></h3><p>Versioning, evaluation, evidence checks and human review for advisory automation.</p><a href="/notes/ml-release-contract.html">Read the note →</a></article>
       </div>
     </section>
-    <section class="section" id="contact"><div class="contact-row"><div><h2>Let's discuss engineering work.</h2><p style="margin-top:14px;color:var(--muted)">Open to Senior DevOps, Lead DevOps, platform engineering and SRE opportunities.</p></div><a class="primary" href="mailto:sudipta.patra2@gmail.com">Contact Sudipta</a></div><div class="hero-links"><a href="/assets/Sudipta_Patra_DevOps_CV.pdf" download>Download CV (PDF)</a><a href="https://www.linkedin.com/in/ppsudipta/">LinkedIn</a><a href="https://github.com/ppsudipta">GitHub</a><a href="mailto:sudipta.patra2@gmail.com">sudipta.patra2@gmail.com</a></div></section>
+    <section class="section" id="contact"><div class="contact-row"><div><h2>Let's discuss engineering work.</h2><p style="margin-top:14px;color:var(--muted)">Open to Senior DevOps, Lead DevOps, platform engineering and SRE opportunities.</p></div><a class="primary" href="mailto:ppsudipta@gmail.com">Contact Sudipta</a></div><div class="hero-links"><a href="/assets/Sudipta_Patra_DevOps_CV.pdf" download>Download CV (PDF)</a><a href="https://www.linkedin.com/in/ppsudipta/">LinkedIn</a><a href="https://github.com/ppsudipta">GitHub</a><a href="mailto:ppsudipta@gmail.com">ppsudipta@gmail.com</a></div></section>
   </main><footer class="shell footer">Sudipta Patra · Engineering portfolio · <a href="#reference">Architecture library</a></footer>
   <script>
 

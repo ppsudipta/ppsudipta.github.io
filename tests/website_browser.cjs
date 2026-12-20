@@ -42,10 +42,33 @@ const server = http.createServer((req, res) => {
       await image.evaluate(img => img.decode());
       assert.equal(await image.evaluate(img => img.naturalWidth), 1440);
     }
+    // The runtime evidence fills the platform's second column while the
+    // technical disclosure is closed. The disclosure spans the whole row.
+    const platform = page.locator('#lab-platform');
+    const detail = platform.locator(':scope > details');
+    assert.equal(await detail.evaluate(el => el.open), false);
+    const topBox = await platform.locator('.case-top').boundingBox();
+    const evidenceBox = await platform.locator(':scope > #runtime-evidence').boundingBox();
+    const detailBox = await detail.boundingBox();
+    assert(evidenceBox.x >= topBox.x + topBox.width - 1);
+    assert(Math.abs(evidenceBox.y - topBox.y) <= 2);
+    assert(detailBox.y >= Math.max(topBox.y + topBox.height, evidenceBox.y + evidenceBox.height) - 1);
+    assert(detailBox.width >= topBox.width + evidenceBox.width);
+    await detail.locator('summary').click();
+    assert(await detail.locator('dl').isVisible());
+    await detail.locator('summary').click();
+    assert.equal(await detail.evaluate(el => el.open), false);
+    assert.equal(await page.locator('#contact a[href="mailto:ppsudipta@gmail.com"]').count(), 2);
     assert.equal(await page.locator('#more-labs').evaluate(el => el.open), false);
     assert.equal(await page.locator('#earlier-career').evaluate(el => el.open), false);
     await page.locator('#more-labs > summary').click();
     assert(await page.locator('#lab-release-reliability').isVisible());
+    const secondary = page.locator('#lab-release-reliability');
+    const secondaryTop = await secondary.locator('.case-top').boundingBox();
+    const secondaryDetail = await secondary.locator(':scope > details').boundingBox();
+    assert(Math.abs(secondaryTop.x - secondaryDetail.x) < 2);
+    assert(Math.abs(secondaryTop.width - secondaryDetail.width) < 2);
+    assert(secondaryDetail.y >= secondaryTop.y + secondaryTop.height - 1);
     await page.locator('#more-labs > summary').click();
     await page.goto(url + '/#lab-aws-network-foundation-terraform', { waitUntil: 'domcontentloaded' });
     await page.waitForFunction(() => document.getElementById('more-labs').open);
