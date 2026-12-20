@@ -176,7 +176,7 @@ const server = http.createServer((req, res) => {
     await page.locator('#themePicker summary').click();
     await page.locator('[data-theme-choice="ocean"]').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'ocean');
-    for (const slug of ['release-gates', 'observe-before-rollback', 'ml-release-contract']) {
+    for (const slug of ['blog', 'release-gates', 'observe-before-rollback', 'ml-release-contract', 'sentinelops-aiops-incident-detection', 'aws-eks-blue-green-delivery', 'kubernetes-prometheus-grafana-observability']) {
       await page.goto(url + '/notes/' + slug + '.html', { waitUntil: 'domcontentloaded' });
       assert.equal(await page.locator('html').getAttribute('data-theme'), 'ocean');
       assert(await page.locator('h1').isVisible());
@@ -196,7 +196,7 @@ const server = http.createServer((req, res) => {
     }
     await page.reload({ waitUntil: 'domcontentloaded' });
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'white');
-    for (const slug of ['release-gates', 'observe-before-rollback', 'ml-release-contract']) {
+    for (const slug of ['blog', 'release-gates', 'observe-before-rollback', 'ml-release-contract', 'sentinelops-aiops-incident-detection', 'aws-eks-blue-green-delivery', 'kubernetes-prometheus-grafana-observability']) {
       await page.goto(url + '/notes/' + slug + '.html', { waitUntil: 'domcontentloaded' });
       assert.equal(await page.locator('html').getAttribute('data-theme'), 'white');
       assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');

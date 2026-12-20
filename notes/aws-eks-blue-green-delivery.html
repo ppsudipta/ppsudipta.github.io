@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AWS EKS blue-green deployments with Terraform &amp; Helm | Sudipta Patra</title>
+<meta name="description" content="An AWS EKS reference project for private Kubernetes clusters, blue-green releases, preview traffic and rollback using Helm and Terraform.">
+<link rel="canonical" href="https://ppsudipta.github.io/notes/aws-eks-blue-green-delivery.html">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#171613">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AWS EKS blue-green deployments with Terraform &amp; Helm | Sudipta Patra">
+<meta property="og:description" content="An AWS EKS reference project for private Kubernetes clusters, blue-green releases, preview traffic and rollback using Helm and Terraform.">
+<meta property="og:url" content="https://ppsudipta.github.io/notes/aws-eks-blue-green-delivery.html">
+<meta property="og:image" content="https://ppsudipta.github.io/assets/social-preview.png">
+<meta property="og:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
+<meta property="og:site_name" content="Sudipta Patra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AWS EKS blue-green deployments with Terraform &amp; Helm | Sudipta Patra">
+<meta name="twitter:description" content="An AWS EKS reference project for private Kubernetes clusters, blue-green releases, preview traffic and rollback using Helm and Terraform.">
+<meta name="twitter:image" content="https://ppsudipta.github.io/assets/social-preview.png">
+<meta name="twitter:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
+<script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet","white"].includes(saved)) { document.documentElement.dataset.theme=saved; if (saved==="white") document.querySelector('meta[name="theme-color"]').content="#ffffff"; } } catch (_) {}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"@id":"https://ppsudipta.github.io/notes/aws-eks-blue-green-delivery.html#article","headline":"AWS EKS blue-green deployments with Terraform and Helm","description":"An AWS EKS reference project for private Kubernetes clusters, blue-green releases, preview traffic and rollback using Helm and Terraform.","url":"https://ppsudipta.github.io/notes/aws-eks-blue-green-delivery.html","mainEntityOfPage":"https://ppsudipta.github.io/notes/aws-eks-blue-green-delivery.html","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"image":["https://ppsudipta.github.io/assets/social-preview.png"],"inLanguage":"en","dateModified":"2026-12-21","datePublished":"2026-12-21"}</script>
+<link rel="stylesheet" href="/portfolio-theme.css">
+<link rel="stylesheet" href="/assets/reading.css">
+</head>
+<body class="reading-page">
+<a class="reading-skip" href="#main">Skip to content</a>
+<header class="reading-header"><a class="reading-brand" href="/">Sudipta Patra<span>.</span></a><nav aria-label="Article navigation"><a href="/notes/blog.html">Engineering blog</a><a href="/#projects">Projects</a></nav></header>
+<main id="main" class="reading-main">
+<p class="reading-kicker">AWS · EKS · Terraform · Helm · GitOps · Independent engineering case study</p>
+<h1>AWS EKS blue-green deployments with Terraform and Helm</h1>
+<p>By <a href="/">Sudipta Patra</a> · <time datetime="2026-12-21">21 December 2026</time></p>
+<p class="reading-lead">An AWS EKS reference project for private Kubernetes clusters, blue-green releases, preview traffic and rollback using Helm and Terraform.</p>
+<section><h2>Plan the infrastructure boundary</h2><p>Terraform describes a private EKS API and managed worker nodes. A private endpoint reduces direct exposure but requires network reachability for the operator and GitOps controller. The design relies on dedicated IAM roles, private subnets, DNS and controlled egress; an actual AWS deployment needs reviewed inputs and an approved cost budget.</p></section>
+<section><h2>Separate preview from live traffic</h2><p>The Helm chart defines two application slots, blue and green, each with independent pod scaling and disruption protection. Preview the inactive slot using the preview Service. Once readiness and request checks pass, a reviewed Git change selects that slot for the live Service.</p></section>
+<section><h2>Make rollback an explicit change</h2><p>Keep the earlier slot warm during the observation window. Reverting the selector makes traffic reversal straightforward in this stateless example. The trade-off is extra pod capacity and more operational state. For real services, database compatibility and external side effects still require separate recovery design.</p></section>
+<section><h2>Verify without a paid AWS account</h2><p>The repository's workflow uses Terraform mocked-provider tests for infrastructure policy and a disposable local kind cluster for Helm and Service switching. It checks the preview and live paths and exercises reversal. These checks validate the delivery design, not managed EKS deployment or production availability.</p></section>
+<section><h2>What remains before real deployment</h2><p>A shared environment needs reviewed remote state, restricted identities, appropriate networking, pinned application images, monitored service health and disaster-recovery rehearsal. Argo CD manual sync, monitoring and secrets integrations have their own deployment prerequisites. HPA changes pod counts; node scaling must be designed separately.</p></section>
+
+<p class="reading-source"><a href="https://github.com/ppsudipta/aws-eks-platform">Inspect source code and reproduce the project →</a> · <a href="https://github.com/ppsudipta/aws-eks-platform/actions/workflows/verify.yml">Verification evidence</a> · <a href="/#eks-delivery">View portfolio project</a></p>
+<aside class="reading-related" aria-labelledby="related"><h2 id="related">Related engineering notes</h2><a href="/notes/release-gates.html">Readiness is not a release gate</a>
+<a href="/notes/observe-before-rollback.html">Observe before rolling back</a><a href="/notes/blog.html">Browse the engineering blog</a></aside>
+</main>
+<footer class="reading-footer"><a href="/">Sudipta Patra · Engineering portfolio</a><a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>Download CV (PDF)</a></footer>
+</body>
+</html>

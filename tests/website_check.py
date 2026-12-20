@@ -72,9 +72,13 @@ for path, page in parsed.items():
         errors.append(f"{relative}: expected exactly one h1 and title")
     if page.canonical != [canonical]:
         errors.append(f"{relative}: canonical mismatch")
-    for field in ("description", "viewport", "og:title", "og:image", "robots"):
+    for field in ("description", "viewport", "og:title", "og:description", "og:image", "og:url", "twitter:card", "twitter:title", "twitter:description", "twitter:image", "robots"):
         if not page.meta.get(field):
             errors.append(f"{relative}: missing {field}")
+    if page.meta.get("og:url") != canonical:
+        errors.append(f"{relative}: Open Graph URL mismatch")
+    if "noindex" in page.meta.get("robots", "").lower():
+        errors.append(f"{relative}: indexable page marked noindex")
     if not page.schema:
         errors.append(f"{relative}: no structured data")
     for value in page.schema:
