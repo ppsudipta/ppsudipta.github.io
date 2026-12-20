@@ -111,6 +111,10 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#earlier-career').evaluate(el => el.open), false);
     await page.locator('#more-labs > summary').click();
     assert(await page.locator('#lab-release-reliability').isVisible());
+    assert.equal(await page.locator('a[href$="walkthrough.mp4"]').count(), 0, 'No download-only walkthrough links');
+    assert.equal(await page.locator('#lab-release-reliability .release-outcome').count(), 3);
+    assert.equal(await page.locator('#lab-release-reliability .release-outcome[data-result="fail"] strong').innerText(), '17/20 · 85%');
+    assert.equal(await page.locator('.ci-badge img[src*="badge.svg?branch=main"]').count(), 4);
     const secondary = page.locator('#lab-release-reliability');
     const secondaryTop = await secondary.locator('.case-top').boundingBox();
     const secondaryDetail = await secondary.locator(':scope > details').boundingBox();

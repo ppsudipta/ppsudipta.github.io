@@ -46,7 +46,7 @@ No paid cloud or AI API is required for the portfolio or the offline lab. Option
 ## Reproducible evidence
 
 - [Platform rollout and Grafana captures](https://github.com/ppsudipta/platform-engineering/releases/tag/v0.1.0)
-- [Release gate video and measured results](https://github.com/ppsudipta/release-reliability/releases/tag/v0.1.0)
+- [Release gate measured results](https://github.com/ppsudipta/release-reliability/releases/tag/v0.1.0)
 - [EKS reference with mocked plans and kind delivery tests](https://github.com/ppsudipta/aws-eks-platform)
 
 ## Search discovery
