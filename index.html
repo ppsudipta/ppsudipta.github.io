@@ -591,6 +591,13 @@ python3 -m unittest discover -s tests -v</code></pre></dd>
       <div class="release-outcome" data-result="pass"><span>Stable recovery</span><strong>20/20 · 100%</strong><span class="outcome-meter" aria-hidden="true"><span style="width:100%"></span></span><span class="outcome-verdict">Pass · recovery verified</span></div>
     </div>
     <p class="lab-note">Synthetic faults, actual loopback requests. These are lab results, not production metrics.</p>
+    <figure class="engineering-walkthrough" id="release-walkthrough">
+      <video controls playsinline preload="none" poster="/assets/evidence/release-gate-preview.png" width="1920" height="1080" aria-label="Recorded local release gate walkthrough: live HTTP results, rejection and rollback">
+        <source src="/assets/evidence/release-gate-walkthrough.mp4" type="video/mp4">
+        Your browser cannot play this recording. The measured outcomes are shown above.
+      </video>
+      <figcaption><strong>Recorded local HTTP exercise · 41 seconds</strong><span>Watch actual requests, the failed candidate and verified rollback. No audio; outcomes are visible on screen. <a href="https://github.com/ppsudipta/release-reliability/actions/runs/50617971208">Recording and CI provenance ↗</a></span></figcaption>
+    </figure>
     <div class="lab-links"><a href="https://github.com/ppsudipta/release-reliability" class="repo-link" target="_blank" rel="noopener">Run the lab ↗</a><a href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a><a class="repo-link" href="https://github.com/ppsudipta/release-reliability/releases/tag/v0.1.0">Measured results &amp; provenance ↗</a><a class="ci-badge" href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" aria-label="Release reliability workflow runs"><img src="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml/badge.svg?branch=main" alt="Release reliability main-branch CI status" height="20" decoding="async" loading="lazy"></a></div>
   </div>
   <details>

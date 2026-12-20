@@ -115,6 +115,19 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#lab-release-reliability .release-outcome').count(), 3);
     assert.equal(await page.locator('#lab-release-reliability .release-outcome[data-result="fail"] strong').innerText(), '17/20 · 85%');
     assert.equal(await page.locator('.ci-badge img[src*="badge.svg?branch=main"]').count(), 4);
+    const player = page.locator('#release-walkthrough video');
+    assert(await player.isVisible());
+    assert.equal(await player.evaluate(v => v.controls && !v.autoplay && v.preload === 'none'), true);
+    const metadata = await player.evaluate(v => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Video metadata timeout')), 12000);
+      v.addEventListener('loadedmetadata', () => { clearTimeout(timer); resolve({width:v.videoWidth,height:v.videoHeight,duration:v.duration}); }, {once:true});
+      v.addEventListener('error', () => { clearTimeout(timer); reject(new Error('Video failed to load')); }, {once:true});
+      v.load();
+    }));
+    assert.equal(metadata.width, 1920);
+    assert.equal(metadata.height, 1080);
+    assert(metadata.duration > 30 && metadata.duration < 60);
+
     const secondary = page.locator('#lab-release-reliability');
     const secondaryTop = await secondary.locator('.case-top').boundingBox();
     const secondaryDetail = await secondary.locator(':scope > details').boundingBox();
