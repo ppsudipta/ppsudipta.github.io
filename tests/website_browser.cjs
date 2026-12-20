@@ -36,24 +36,72 @@ const server = http.createServer((req, res) => {
     assert(await page.evaluate(() => Boolean(document.getElementById('projects').compareDocumentPosition(document.getElementById('workflow')) & Node.DOCUMENT_POSITION_FOLLOWING)));
     assert(await page.locator('#lab-sentinelops').isVisible());
     assert(await page.locator('#eks-delivery').isVisible());
+    // Show the two most visual reference designs on initial load.
+    for (const id of ['architecture', 'aws-live-flows']) {
+      assert.equal(await page.locator('#' + id).evaluate(el => el.open), true);
+    }
+    for (const id of ['visual-gallery', 'cloud-matrix', 'playbooks', 'stack']) {
+      assert.equal(await page.locator('#' + id).evaluate(el => el.open), false);
+    }
+    assert(await page.locator('#archSvg').isVisible());
+    assert(await page.locator('#bpViewport').isVisible());
+    await page.locator('#flowModeBar [data-flow="gitops"]').click();
+    assert(await page.locator('#flowModeBar [data-flow="gitops"]').evaluate(el => el.classList.contains('active')));
+    await page.locator('#flowModeBar [data-flow="traffic"]').click();
+    await page.locator('#blueprintTabs [data-bp="eks"]').click();
+    assert(await page.locator('[data-bp-pane="eks"]').isVisible());
+    await page.locator('#blueprintTabs [data-bp="vpc"]').click();
+    for (const id of ['architecture', 'aws-live-flows']) {
+      const disclosure = page.locator('#' + id);
+      await disclosure.locator(':scope > summary').click();
+      assert.equal(await disclosure.evaluate(el => el.open), false);
+      await disclosure.locator(':scope > summary').click();
+      assert.equal(await disclosure.evaluate(el => el.open), true);
+    }
+
     for (const filename of ['grafana.png','kubernetes.png']) {
       const image = page.locator('img[src="/assets/evidence/' + filename + '"]');
       await image.scrollIntoViewIfNeeded();
       await image.evaluate(img => img.decode());
       assert.equal(await image.evaluate(img => img.naturalWidth), 1440);
     }
-    // The runtime evidence fills the platform's second column while the
-    // technical disclosure is closed. The disclosure spans the whole row.
+    // All three project sections form compact full-width rows, not
+    // unequal-height side-by-side columns. Evidence cards share one row
+    // on desktop and stack on smaller screens.
     const platform = page.locator('#lab-platform');
     const detail = platform.locator(':scope > details');
-    assert.equal(await detail.evaluate(el => el.open), false);
-    const topBox = await platform.locator('.case-top').boundingBox();
-    const evidenceBox = await platform.locator(':scope > #runtime-evidence').boundingBox();
-    const detailBox = await detail.boundingBox();
-    assert(evidenceBox.x >= topBox.x + topBox.width - 1);
-    assert(Math.abs(evidenceBox.y - topBox.y) <= 2);
-    assert(detailBox.y >= Math.max(topBox.y + topBox.height, evidenceBox.y + evidenceBox.height) - 1);
-    assert(detailBox.width >= topBox.width + evidenceBox.width);
+    async function assertPlatformLayout(width) {
+      assert.equal(await detail.evaluate(el => el.open), false);
+      const topBox = await platform.locator('.case-top').boundingBox();
+      const evidenceBox = await platform.locator(':scope > #runtime-evidence').boundingBox();
+      const detailBox = await detail.boundingBox();
+      const [grafana, kubernetes] = await Promise.all(
+        [0, 1].map(i => platform.locator('.runtime-evidence-grid figure').nth(i).boundingBox())
+      );
+      for (const [first, second] of [[topBox, evidenceBox], [evidenceBox, detailBox]]) {
+        assert(Math.abs(first.x - second.x) <= 2, 'Sections must align horizontally at ' + width);
+        assert(Math.abs(first.width - second.width) <= 2, 'Sections must use equal full widths at ' + width);
+        const gap = second.y - (first.y + first.height);
+        assert(gap >= -1 && gap <= 24, 'Unexpected blank section gap ' + gap + ' at ' + width);
+      }
+      assert(Math.abs(grafana.width - kubernetes.width) <= 2);
+      if (width > 760) {
+        assert(Math.abs(grafana.y - kubernetes.y) <= 2);
+        assert(Math.abs(grafana.height - kubernetes.height) <= 2);
+        const gap = kubernetes.x - (grafana.x + grafana.width);
+        assert(gap >= -1 && gap <= 18);
+        const results = await platform.locator('.case-top .lab-evidence-row').evaluateAll(rows =>
+          rows.map(row => ({ x: row.offsetLeft, y: row.offsetTop, width: row.offsetWidth }))
+        );
+        assert(results.every(row => row.y === results[0].y));
+        assert(results[2].x > results[1].x && results[1].x > results[0].x);
+      } else {
+        assert(Math.abs(grafana.x - kubernetes.x) <= 2);
+        const gap = kubernetes.y - (grafana.y + grafana.height);
+        assert(gap >= -1 && gap <= 18);
+      }
+    }
+    await assertPlatformLayout(1440);
     await detail.locator('summary').click();
     assert(await detail.locator('dl').isVisible());
     await detail.locator('summary').click();
@@ -83,10 +131,11 @@ const server = http.createServer((req, res) => {
     const pdf = await page.request.get(url + cv);
     assert.equal(pdf.status(), 200);
     assert.equal(pdf.headers()['content-type'], 'application/pdf');
-    for (const width of [1440, 1240, 1024, 768, 520, 390, 320]) {
+    for (const width of [2048, 1440, 1240, 1024, 768, 760, 520, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       const size = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth }));
       assert(size.document <= size.viewport + 1, JSON.stringify(size));
+      await assertPlatformLayout(width);
     }
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(url, { waitUntil: 'domcontentloaded' });
@@ -106,9 +155,10 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('[data-theme-choice="white"]').getAttribute('aria-pressed'), 'true');
     assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
     assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme), 'light');
-    for (const width of [1440, 390, 320]) {
+    for (const width of [2048, 1440, 390, 320]) {
       await page.setViewportSize({ width, height: 900 });
       assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= width + 1);
+      await assertPlatformLayout(width);
     }
     await page.reload({ waitUntil: 'domcontentloaded' });
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'white');
@@ -123,7 +173,7 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'amber');
     assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(23, 22, 19)');
     assert.deepEqual(errors, []);
-    console.log('PASS: seven viewport widths; recruiter PDF; all notes; theme persistence; no JavaScript exceptions.');
+    console.log('PASS: nine viewport widths; compact project evidence in Amber and White; recruiter PDF; all notes; theme persistence; no JavaScript exceptions.');
   } finally {
     if (browser) await browser.close();
     server.close();
