@@ -649,3 +649,19 @@ a:hover { color:var(--accent-light); }
 @media(max-width:760px) {
   .platform-case { gap:16px; }
 }
+
+/* Linked workflow badges and measured outcomes; no video download required. */
+.ci-badge { display:inline-flex; align-items:center; flex-shrink:0; vertical-align:middle; border-bottom:0!important; text-decoration:none!important; }
+.ci-badge img { display:block; height:20px; width:auto; max-width:100%; border:0; }
+.release-outcomes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:16px 0; }
+.release-outcome { display:flex; flex-direction:column; gap:7px; border:1px solid var(--line); padding:12px; background:var(--surface); min-width:0; }
+.release-outcome > span:first-child { font-size:.88rem; color:var(--muted); }
+.release-outcome strong { font-size:1.15rem; color:var(--success); }
+.outcome-meter { display:block; height:7px; background:var(--line); overflow:hidden; border-radius:3px; }
+.outcome-meter > span { display:block; height:100%; background:var(--success); }
+.release-outcome[data-result="fail"] strong,.release-outcome[data-result="fail"] .outcome-verdict { color:#f5a28d; }
+.release-outcome[data-result="fail"] .outcome-meter > span { background:#f5a28d; }
+.outcome-verdict { color:var(--muted); font-size:.79rem; }
+:root[data-theme="white"] .release-outcome[data-result="fail"] strong,:root[data-theme="white"] .release-outcome[data-result="fail"] .outcome-verdict { color:#b91c1c; }
+:root[data-theme="white"] .release-outcome[data-result="fail"] .outcome-meter > span { background:#b91c1c; }
+@media(max-width:620px){.release-outcomes { grid-template-columns:1fr; } }
