@@ -616,16 +616,25 @@ a:hover { color:var(--accent-light); }
 }
 
 
-/* Keep evidence visible in the platform's second column even when its
-   technical disclosure is collapsed. Secondary labs use full-width
-   disclosures so their summaries never leave an empty half-column. */
-.platform-case { grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:32px; row-gap:18px; }
+/* Use full-width rows for the platform summary, evidence and architecture.
+   Unequal-height columns left large empty areas at desktop sizes. The
+   evidence cards still form a compact, aligned pair on larger screens. */
+.platform-case { grid-template-columns:minmax(0,1fr); gap:18px; }
 .platform-case > .case-top { min-width:0; }
 .platform-case > .runtime-evidence { margin:0; min-width:0; }
-.platform-case > .runtime-evidence .runtime-evidence-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+.platform-case > .runtime-evidence .runtime-evidence-grid { gap:14px; }
 .platform-case > .runtime-evidence .runtime-evidence-heading { gap:4px 12px; }
 .platform-case > .runtime-evidence .lab-note { margin-bottom:0; }
 .platform-case > details { grid-column:1/-1; }
+.runtime-evidence-grid figure { display:flex; flex-direction:column; }
+.runtime-evidence-grid figcaption { flex:1; }
+.runtime-evidence-grid figcaption a { margin-top:auto; padding-top:4px; }
+@media(min-width:761px) {
+  .platform-case .case-top > .lab-evidence { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .platform-case .case-top > .lab-evidence > .lab-evidence-row { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:6px; padding:12px 14px; border-bottom:0; border-right:1px solid var(--line); min-width:0; }
+  .platform-case .case-top > .lab-evidence > .lab-evidence-row:last-child { border-right:0; }
+  .platform-case .case-top > .lab-evidence > .lab-evidence-row strong { text-align:left; }
+}
 .more-labs .case { grid-template-columns:minmax(0,1fr); gap:12px; }
 .case > details { padding:0; }
 .case > details > summary { display:flex; align-items:center; justify-content:space-between; gap:12px; list-style:none; padding:12px 16px; }
@@ -637,10 +646,6 @@ a:hover { color:var(--accent-light); }
 .case > details > summary:focus-visible { outline-offset:-3px; }
 .case > details > dl { margin:0; padding:0 16px 14px; }
 .case > details > .lab-note { margin:0; padding:0 16px 14px; }
-@media(max-width:840px) {
-  .platform-case { grid-template-columns:minmax(0,1fr); gap:16px; }
-  .platform-case > .runtime-evidence .runtime-evidence-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-}
-@media(max-width:600px) {
-  .platform-case > .runtime-evidence .runtime-evidence-grid { grid-template-columns:minmax(0,1fr); }
+@media(max-width:760px) {
+  .platform-case { gap:16px; }
 }
