@@ -32,6 +32,7 @@ const server = http.createServer((req, res) => {
     const url = 'http://127.0.0.1:' + server.address().port;
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     assert(await page.locator('#lab-platform').count());
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'amber');
     const cv = await page.locator('.masthead a[download]').getAttribute('href');
     const pdf = await page.request.get(url + cv);
     assert.equal(pdf.status(), 200);
@@ -52,6 +53,29 @@ const server = http.createServer((req, res) => {
       assert(await page.locator('h1').isVisible());
       assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= 391);
     }
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.locator('#themePicker summary').click();
+    await page.locator('[data-theme-choice="white"]').click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'white');
+    assert.equal(await page.locator('[data-theme-choice="white"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    assert.equal(await page.locator('html').evaluate(el => getComputedStyle(el).colorScheme), 'light');
+    for (const width of [1440, 390, 320]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= width + 1);
+    }
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'white');
+    for (const slug of ['release-gates', 'observe-before-rollback', 'ml-release-contract']) {
+      await page.goto(url + '/notes/' + slug + '.html', { waitUntil: 'domcontentloaded' });
+      assert.equal(await page.locator('html').getAttribute('data-theme'), 'white');
+      assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(255, 255, 255)');
+    }
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    await page.locator('#themePicker summary').click();
+    await page.locator('[data-theme-choice="amber"]').click();
+    assert.equal(await page.locator('html').getAttribute('data-theme'), 'amber');
+    assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(23, 22, 19)');
     assert.deepEqual(errors, []);
     console.log('PASS: seven viewport widths; recruiter PDF; all notes; theme persistence; no JavaScript exceptions.');
   } finally {

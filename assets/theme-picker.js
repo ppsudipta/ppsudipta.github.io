@@ -9,7 +9,8 @@
     amber: { label: "Amber", background: "#171613" },
     ocean: { label: "Ocean blue", background: "#111923" },
     emerald: { label: "Emerald", background: "#111c17" },
-    violet: { label: "Violet", background: "#191524" }
+    violet: { label: "Violet", background: "#191524" },
+    white: { label: "White", background: "#ffffff" }
   };
   const summary = picker.querySelector("summary");
   const choices = [...picker.querySelectorAll("[data-theme-choice]")];

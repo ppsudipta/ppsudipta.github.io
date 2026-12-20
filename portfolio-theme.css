@@ -390,7 +390,7 @@ a:hover { color:var(--accent-light); }
 }
 .toolkit-nodes[data-focus-snap] .toolkit-spotlight { transition:none!important; }
 
-/* One interface, four complete palettes. The default amber is unchanged.
+/* One interface, five complete palettes. The default amber is unchanged.
    Success and warning colours remain semantic across all themes. */
 :root[data-theme="ocean"] {
   --bg:#111923; --bg-rgb:17,25,35; --paper:#17222e;
@@ -510,4 +510,43 @@ a:hover { color:var(--accent-light); }
  .platform-flow { grid-template-columns:repeat(2,minmax(0,1fr)); }
  .platform-flow li:nth-child(2) { border-right:0; }
  .platform-flow li:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+}
+
+/* Optional light theme: never used unless a visitor selects White.
+   Keep intentionally dark architecture/telemetry visuals legible, while
+   the surrounding page, forms, code snippets and articles use light colours. */
+:root[data-theme="white"] {
+  color-scheme: light;
+  --bg:#ffffff; --bg-rgb:255,255,255; --paper:#f8fafc;
+  --surface:#f1f5f9; --surface-2:#e2e8f0; --ink:#172033;
+  --muted:#475569; --line:#cbd5e1; --accent:#1d4ed8; --accent-rgb:29,78,216;
+  --accent-hover:#1e40af; --accent-light:#1e40af; --accent-ink:#ffffff;
+  --accent-panel:#e8efff; --feedback-panel:#eff6ff;
+  --border-strong:#64748b; --node-marker:#64748b; --node-arrow:#475569;
+  --code:#f1f5f9; --code-ink:#172033; --code-header:#e2e8f0;
+  --toolkit-start:#f1f5f9; --toolkit-end:#f8fafc; --accent-border:#64748b;
+  --amber:#92400e; --success:#166534;
+}
+.theme-choice[data-theme-choice="white"] { --swatch:#ffffff; }
+.theme-choice[data-theme-choice="white"] .theme-swatch,
+:root[data-theme="white"] .theme-current-swatch {
+  background:#ffffff; border:1px solid #64748b;
+}
+:root[data-theme="white"] .theme-options { box-shadow:0 12px 32px #17203326; }
+:root[data-theme="white"] .lab-evidence-row[data-result="fail"] strong,
+:root[data-theme="white"] .triage-error { color:#b91c1c; }
+:root[data-theme="white"] .triage-status[data-severity="high"] { border-left-color:#b91c1c; }
+:root[data-theme="white"] .choice-list button { border-color:var(--border-strong); }
+:root[data-theme="white"] .tech-library { --accent-2:#5b21b6; }
+:root[data-theme="white"] .tech-library .provider-row { background:var(--paper); }
+:root[data-theme="white"] .tech-library .provider-row.highlighted { background:var(--accent-panel); }
+:root[data-theme="white"] .tech-library .provider-row.dimmed { opacity:1; }
+:root[data-theme="white"] .tech-library .bp-code-box { background:var(--code); color:var(--code-ink); }
+:root[data-theme="white"] .tech-library .lightbox-modal { background:var(--paper); }
+/* Diagrams and simulated dashboard canvases contain fixed signal colours. */
+:root[data-theme="white"] .tech-library .svg-scroll-container { background:#0d151e; }
+:root[data-theme="white"] .tech-library .visual-frame {
+  --ink:#edf6ff; --text:#edf6ff; --muted:#b6c6d6; --text-secondary:#b6c6d6;
+  --accent:#83caff; --green:#8cdeb0; --accent-2:#c5b0ff;
+  --border:#344757; --border-accent:#669bc5; color:var(--text); color-scheme:dark;
 }

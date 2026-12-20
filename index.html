@@ -13,7 +13,7 @@
     /* Restore an allowed palette before CSS paints, without requiring storage. */
     try {
       const savedPalette = localStorage.getItem("sudipta-portfolio-palette");
-      if (["amber","ocean","emerald","violet"].includes(savedPalette)) {
+      if (["amber","ocean","emerald","violet","white"].includes(savedPalette)) {
         document.documentElement.dataset.theme = savedPalette;
       }
     } catch (_) {}
@@ -362,6 +362,7 @@ code { font-family:var(--mono); }
           <button type="button" class="theme-choice" data-theme-choice="ocean" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Ocean blue</span></button>
           <button type="button" class="theme-choice" data-theme-choice="emerald" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Emerald</span></button>
           <button type="button" class="theme-choice" data-theme-choice="violet" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Violet</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="white" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>White</span></button>
         </div>
       </details>
     </div>

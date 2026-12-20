@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://ppsudipta.github.io/assets/social-preview.png">
 <meta property="og:site_name" content="Sudipta Patra">
 <meta name="twitter:card" content="summary_large_image">
-<script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet"].includes(saved)) document.documentElement.dataset.theme=saved; } catch (_) {}</script>
+<script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet","white"].includes(saved)) { document.documentElement.dataset.theme=saved; if (saved==="white") document.querySelector('meta[name="theme-color"]').content="#ffffff"; } } catch (_) {}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Readiness is not a release gate", "description": "A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.", "url": "https://ppsudipta.github.io/notes/release-gates.html", "author": {"@type": "Person", "name": "Sudipta Patra", "url": "https://ppsudipta.github.io/"}, "inLanguage": "en"}</script>
 <link rel="stylesheet" href="/portfolio-theme.css">
 <link rel="stylesheet" href="/assets/reading.css">
