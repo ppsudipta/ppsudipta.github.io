@@ -559,6 +559,16 @@ code { font-family:var(--mono); }
             <figcaption><strong>Kubernetes · kind</strong><span>Captured kubectl output, rendered as an evidence image: two ready replicas and a disruption budget.</span><a href="/assets/evidence/kubernetes.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
           </figure>
         </div>
+        <details class="evidence-playback" id="grafana-walkthrough">
+          <summary>Watch the actual Grafana dashboard · 40 seconds</summary>
+          <figure class="engineering-walkthrough">
+            <video controls playsinline preload="none" poster="/assets/evidence/grafana-walkthrough-preview.png" width="1920" height="1080" aria-label="Recorded local Grafana dashboard: request rate, synthetic error ratio, handler latency and scrape health">
+              <source src="/assets/evidence/grafana-walkthrough.mp4" type="video/mp4">
+              Your browser cannot play this recording. The original Grafana and Kubernetes captures are above.
+            </video>
+            <figcaption><strong>Actual dashboard inspection · 40 seconds</strong><span>Verified in this CI run: 60/60 baseline requests succeeded; 33/100 fault-injection requests returned HTTP 503; all 80 recovery requests succeeded. A separate kind rollout had two ready replicas. No audio. <a href="https://github.com/ppsudipta/platform-engineering/actions/runs/50618108044">Recording and CI provenance ↗</a></span></figcaption>
+          </figure>
+        </details>
         <p class="lab-note">These are original CI evidence assets from the local platform engineering project, not managed EKS or production telemetry. The monitoring and kind exercises are separate.</p>
       </section>
   <details>

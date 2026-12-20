@@ -72,6 +72,23 @@ const server = http.createServer((req, res) => {
     const detail = platform.locator(':scope > details');
     async function assertPlatformLayout(width) {
       assert.equal(await detail.evaluate(el => el.open), false);
+    const grafanaDisclosure = page.locator('#grafana-walkthrough');
+    assert.equal(await grafanaDisclosure.evaluate(el => el.open), false);
+    await grafanaDisclosure.locator('summary').click();
+    const grafanaPlayer = grafanaDisclosure.locator('video');
+    assert(await grafanaPlayer.isVisible());
+    assert(await grafanaPlayer.evaluate(v => v.controls && !v.autoplay && v.preload === 'none'));
+    const grafanaMetadata = await grafanaPlayer.evaluate(v => new Promise((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error('Grafana video metadata timeout')), 12000);
+      v.addEventListener('loadedmetadata', () => { clearTimeout(timer); resolve({width:v.videoWidth,height:v.videoHeight,duration:v.duration}); }, {once:true});
+      v.addEventListener('error', () => { clearTimeout(timer); reject(new Error('Grafana video failed to load')); }, {once:true});
+      v.load();
+    }));
+    assert.equal(grafanaMetadata.width, 1920);
+    assert.equal(grafanaMetadata.height, 1080);
+    assert(grafanaMetadata.duration > 30 && grafanaMetadata.duration < 60);
+    await grafanaDisclosure.locator('summary').click();
+
       const topBox = await platform.locator('.case-top').boundingBox();
       const evidenceBox = await platform.locator(':scope > #runtime-evidence').boundingBox();
       const detailBox = await detail.boundingBox();
