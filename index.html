@@ -39,324 +39,25 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://ppsudipta.github.io/#website","url":"https://ppsudipta.github.io/","name":"Sudipta Patra","alternateName":"Sudipta Patra DevOps Portfolio","publisher":{"@id":"https://ppsudipta.github.io/#person"},"inLanguage":"en"},{"@type":"ProfilePage","@id":"https://ppsudipta.github.io/#profile","url":"https://ppsudipta.github.io/","name":"Sudipta Patra — DevOps engineering portfolio","mainEntity":{"@id":"https://ppsudipta.github.io/#person"},"isPartOf":{"@id":"https://ppsudipta.github.io/#website"},"dateModified":"2026-12-21","hasPart":{"@id":"https://ppsudipta.github.io/notes/blog.html#collection"}},{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","image":"https://ppsudipta.github.io/profile.jpg","jobTitle":"Senior DevOps Engineer","description":"DevOps and backend engineering professional with 9+ years in IT.","sameAs":["https://www.linkedin.com/in/ppsudipta/","https://github.com/ppsudipta"],"knowsAbout":["AWS","Linux","Terraform","Ansible","Docker","Kubernetes","GitLab CI/CD","Laravel","MySQL","Python","Site Reliability Engineering","DevSecOps","AIOps"],"alternateName":"ppsudipta","mainEntityOfPage":{"@id":"https://ppsudipta.github.io/#profile"}}]}</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
-  <style>
-:root {
-  color-scheme: dark;
-  --bg: #0b1219;
-  --paper: #0f1821;
-  --surface: #14212c;
-  --surface-2: #1a2a36;
-  --ink: #eef4f6;
-  --muted: #acbac4;
-  --line: #2b3b48;
-  --accent: #76e1bd;
-  --amber: #ecc384;
-  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 95px; }
-body { margin: 0; font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); background: var(--bg); }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-a:hover { color: #d1ffef; }
-button, select { font: inherit; }
-button, a, summary, select { outline-offset: 4px; }
-button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visible { outline: 2px solid var(--accent); }
-.shell { max-width: 1240px; margin: auto; padding: 0 36px; }
-.site-header { border-bottom: 1px solid var(--line); background: rgba(11,18,25,.96); position: sticky; top: 0; z-index: 20; }
-.nav { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap: 28px; }
-.wordmark { color: var(--ink); text-decoration:none; font-size:1.05rem; font-weight: 750; letter-spacing: -.025em; flex-shrink:0; }
-.wordmark span { color: var(--accent); }
-.nav nav { display:flex; align-items:center; gap: 26px; }
-.nav nav a { text-decoration:none; color:var(--muted); font-size:.87rem; font-weight:550; white-space:nowrap; }
-.nav nav a:hover { color:var(--ink); }
-.nav nav .contact-link { color:var(--ink); border:1px solid #52646e; border-radius:4px; padding:6px 12px; }
-.nav-toggle { display:none; border:1px solid var(--line); background:var(--surface); color:var(--ink); padding:8px 13px; border-radius:4px; cursor:pointer; }
-.hero { display:grid; grid-template-columns:minmax(0, 1.04fr) minmax(0,.96fr); gap:52px; padding:70px 0 46px; align-items:center; }
-.identity { display:flex; align-items:center; gap:14px; margin-bottom:28px; }
-.identity img { width:60px; height:60px; object-fit:cover; border:2px solid #45614f; border-radius:50%; background: var(--surface); }
-.identity h1 { font-size:1.3rem; font-weight:750; letter-spacing:-.025em; line-height:1.2; margin:0 0 5px; }
-.identity p { color:var(--muted); font-size:.83rem; margin:0; }
-.hero-title { font-size:clamp(2.65rem, 5.6vw, 5.05rem); line-height:1.01; letter-spacing:-.065em; font-weight:710; margin:0 0 24px; }
-.hero-title span { color:var(--accent); }
-.lead { color:var(--muted); font-size:1.08rem; line-height:1.75; max-width:630px; margin:0 0 15px; }
-.hero-links { display:flex; flex-wrap:wrap; align-items:center; gap:16px 24px; margin:25px 0 0; }
-.primary { display:inline-flex; align-items:center; justify-content:center; border:1px solid var(--accent); border-radius:4px; background:var(--accent); color:#0d211a; text-decoration:none; padding:11px 17px; font-weight:720; min-height:46px; }
-.primary:hover { color:#0d211a; background:#aff5d9; border-color:#aff5d9; }
-.secondary-link { font-weight:650; font-size:.95rem; }
-.workbench { background:var(--paper); border:1px solid #435661; border-radius:10px; overflow:hidden; box-shadow:0 24px 60px #0004; min-width:0; }
-.workbench-header { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px 22px; border-bottom:1px solid var(--line); }
-.workbench-header h2 { font-size:1.05rem; font-weight:700; letter-spacing:-.02em; }
-.workbench-header span { color:var(--muted); font-size:.74rem; text-align:right; }
-.wb-content { padding:22px; }
-.workflow-track { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin:0 0 20px; }
-.stage { display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:13px; color:var(--muted); background:var(--surface); border:1px solid var(--line); border-radius:4px; padding:12px 9px; text-align:left; cursor:pointer; min-width:0; min-height:87px; position:relative; }
-.stage::before { content:""; width:9px; height:9px; background:#667884; border-radius:50%; }
-.stage::after { content:""; position:absolute; right:-9px; top:16px; width:8px; border-top:1px solid #60717d; pointer-events:none; }
-.stage:last-child::after { display:none; }
-.stage span { font-size:.71rem; color:inherit; display:block; overflow-wrap:anywhere; }
-.stage strong { font-size:.88rem; color:var(--ink); font-weight:650; line-height:1.2; }
-.stage[aria-pressed="true"] { border-color:var(--accent); background:#173a35; }
-.stage[aria-pressed="true"]::before { background:var(--accent); box-shadow:0 0 0 4px #76e1bd24; }
-.stage[aria-pressed="true"] span { color:var(--accent); }
-.stage:hover { border-color:var(--accent); }
-.wb-panel { display:grid; gap:13px; }
-.wb-panel h3 { font-size:1.25rem; margin:0; letter-spacing:-.027em; }
-.wb-panel p { color:var(--muted); font-size:.9rem; margin:0; min-height:3.1em; }
-.command-preview { border:1px solid var(--line); border-radius:5px; background:#091118; overflow:hidden; }
-.command-header { display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--line); padding:8px 13px; color:var(--muted); font:.72rem/1.5 var(--mono); }
-.command-header span:first-child { color:var(--accent); }
-.command-preview pre { font:.8rem/1.8 var(--mono); color:#cfeadb; white-space:pre-wrap; overflow-wrap:anywhere; padding:13px 15px; margin:0; min-height:105px; }
-.wb-validation { border-left:2px solid var(--amber); padding:0 0 0 12px; font-size:.85rem; color:var(--muted); min-height:3.3em; }
-.wb-validation strong { color:var(--amber); font-weight:650; }
-.workbench-footer { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:.8rem; padding:14px 22px; border-top:1px solid var(--line); }
-.workbench-footer a { font-weight:650; }
-.workbench-footer span { color:var(--muted); text-align:right; }
-.facts { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; border-block:1px solid var(--line); margin:0 0 12px; }
-.facts div { padding:20px 24px; border-right:1px solid var(--line); }
-.facts div:first-child { padding-left:0; }
-.facts div:last-child { border-right:none; }
-.facts strong { display:block; font-size:1.1rem; font-weight:700; }
-.facts span { display:block; color:var(--muted); font-size:.87rem; line-height:1.6; margin-top:4px; }
-.section { padding:60px 0; border-bottom:1px solid var(--line); scroll-margin-top:10px; }
-.section-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:32px; align-items:end; margin-bottom:29px; }
-h2 { font-size:clamp(1.85rem,3.6vw,2.7rem); line-height:1.13; letter-spacing:-.045em; margin:0; }
-h3 { font-size:1.24rem; font-weight:680; line-height:1.3; letter-spacing:-.02em; margin:0 0 9px; }
-p { margin:0 0 12px; }
-.section-head p { color:var(--muted); margin:0; }
-.eyebrow { font:600 .73rem/1.5 var(--mono); color:var(--accent); margin:0 0 10px; }
-.case { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:40px; padding:25px 0; border-top:1px solid var(--line); }
-.case-top p:not(.eyebrow) { color:var(--muted); }
-.repo-link { font-size:.88rem; font-weight:650; }
-.case details { padding:14px 18px; background:var(--paper); border:1px solid var(--line); border-radius:6px; align-self:start; min-width:0; }
-.case summary { cursor:pointer; font-size:.93rem; font-weight:650; color:var(--accent); }
-.case dl { margin:12px 0 0; }
-.case dt { font-size:.72rem; font-weight:700; letter-spacing:.045em; color:var(--muted); text-transform:uppercase; margin-top:12px; }
-.case dd { margin:5px 0 0; font-size:.91rem; }
-.case pre, .console { background:#091118; border:1px solid var(--line); border-radius:4px; padding:12px 14px; font:12px/1.7 var(--mono); color:#cfeadb; white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0 0; }
-code { font-family:var(--mono); }
-.exercise { border:1px solid #435661; background:var(--paper); border-radius:8px; overflow:hidden; }
-.exercise-head { padding:24px; display:flex; justify-content:space-between; align-items:center; gap:16px; border-bottom:1px solid var(--line); }
-.exercise-head h3 { margin:0; }
-.exercise-head label { color:var(--muted); font-size:.82rem; }
-.exercise-head select { display:block; margin-top:5px; background:var(--surface); border:1px solid #536a78; border-radius:4px; padding:8px 12px; max-width:100%; color:var(--ink); }
-.exercise-content { padding:26px; }
-.metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:20px 0; }
-.metric { border-left:3px solid var(--amber); background:var(--surface); padding:12px; }
-.metric span { display:block; color:var(--muted); font-size:.77rem; }
-.metric strong { overflow-wrap:anywhere; font-size:1.17rem; }
-.choice-list { display:grid; gap:8px; margin:14px 0; }
-.choice-list button,.secondary { cursor:pointer; padding:11px 14px; border:1px solid #405361; border-radius:4px; color:var(--ink); background:var(--surface); text-align:left; }
-.choice-list button:hover,.secondary:hover { border-color:var(--accent); background:var(--surface-2); }
-.choice-list button[aria-pressed="true"] { background:#173a35; border-color:var(--accent); }
-.feedback { border-left:3px solid var(--accent); padding:11px 14px; background:#17302d; margin:15px 0; }
-.feedback:empty { display:none; }
-.exercise-evidence { border-top:1px solid var(--line); margin-top:24px; padding-top:20px; }
-.exercise-evidence strong { display:block; margin:12px 0 5px; }
-.exercise-footer { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:24px; }
-.exercise-footer span { font-size:.85rem; color:var(--muted); }
-.history-grid,.learning { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
-.history-item,.learning article { border-top:1px solid var(--line); padding:22px 0; }
-.history-item p,.learning p { color:var(--muted); }
-.year { font:600 .76rem var(--mono); color:var(--accent); margin-bottom:12px; }
-.reference-list { display:flex; gap:14px 22px; flex-wrap:wrap; }
-.reference-list a { font-weight:600; }
-.contact-row { display:flex; justify-content:space-between; align-items:start; gap:20px; flex-wrap:wrap; }
-.footer { padding:30px 0; color:var(--muted); font-size:.86rem; }
-.skip { position:absolute; left:10px; top:-100px; padding:10px; background:var(--surface); z-index:50; }
-.skip:focus { top:8px; }
-[hidden] { display:none!important; }
-@media(max-width:1060px) {
-  .hero { gap:30px; }
-  .nav nav { gap:18px; }
-  .workflow-track { gap:7px; }
-  .stage { padding:10px 7px; }
-}
-@media(max-width:880px) {
-  .nav { min-height:64px; }
-  .nav-toggle { display:block; }
-  .nav nav { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch; background:var(--paper); padding:14px 24px 20px; border-bottom:1px solid var(--line); gap:5px; }
-  .nav nav.open { display:flex; }
-  .nav nav a { display:block; padding:10px 0; }
-  .nav nav .contact-link { width:fit-content; padding:8px 12px; }
-  .hero { grid-template-columns:1fr; gap:32px; padding:48px 0 38px; }
-  .hero-title { font-size:clamp(2.8rem,7vw,4.4rem); }
-  .workbench { max-width:680px; }
-}
-@media(max-width:600px) {
-  .shell { padding:0 20px; }
-  .hero { padding-top:35px; }
-  .hero-title { font-size:clamp(2.55rem,11vw,3.75rem); }
-  .identity { margin-bottom:22px; }
-  .identity img { width:54px; height:54px; }
-  .workbench-header { padding:15px; }
-  .wb-content { padding:15px; }
-  .stage { min-height:80px; padding:9px 6px; gap:8px; }
-  .stage strong { font-size:.75rem; }
-  .stage span { font-size:.64rem; }
-  .workbench-footer { padding:13px 15px; align-items:flex-start; }
-  .workbench-footer a { flex-shrink:0; }
-  .facts { grid-template-columns:1fr; }
-  .facts div,.facts div:first-child { padding:13px 0; border-right:0; border-bottom:1px solid var(--line); }
-  .facts div:last-child { border-bottom:0; }
-  .section { padding:42px 0; }
-  .section-head,.case,.history-grid,.learning { grid-template-columns:1fr; gap:16px; }
-  .case { padding:22px 0; }
-  .exercise-head { flex-direction:column; align-items:flex-start; }
-  .exercise-content { padding:18px; }
-  .metrics { grid-template-columns:1fr; }
-  .metric { padding:9px 12px; }
-}
-@media(max-width:350px) { .workflow-track { grid-template-columns:repeat(2,minmax(0,1fr)); } .stage::after { display:none; } }
-@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-  
-/* Professional work and scoped timeline share the homepage's visual language. */
-.professional-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin:0 0 32px; }
-.professional-card { min-width:0; border:1px solid var(--line); border-radius:7px; background:var(--paper); padding:22px; }
-.professional-card .project-header { margin-bottom:15px; }
-.professional-card .eyebrow { display:block; margin-bottom:8px; }
-.professional-card p { color:var(--muted); font-size:.94rem; }
-.professional-card .chip-group { display:flex; flex-wrap:wrap; gap:7px; margin:19px 0; }
-.professional-card .chip-group span { font: .73rem/1.5 var(--mono); color:var(--muted); border:1px solid var(--line); background:var(--surface); padding:4px 8px; border-radius:4px; }
-.professional-card .card-footer { display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; border-top:1px solid var(--line); padding-top:13px; font-size:.86rem; color:var(--muted); }
-.casebook-subtitle { color:var(--ink); margin:30px 0 15px; }
-.timeline { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-.timeline-card { min-width:0; background:var(--paper); border:1px solid var(--line); border-radius:7px; padding:23px; }
-.timeline-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; align-items:flex-start; margin-bottom:14px; }
-.timeline-meta h3 { margin:0 0 5px; }
-.timeline-meta .company { font-size:.9rem; color:var(--muted); }
-.timeline-meta .period { color:var(--accent); font:.75rem/1.5 var(--mono); }
-.timeline-card ul { margin:0; padding-left:18px; color:var(--muted); font-size:.91rem; }
-.timeline-card li { margin:0 0 8px; }
-.timeline-card strong { color:var(--ink); font-weight:650; }
-.education-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px; }
-.education-head { margin-bottom:24px; }
-.education-head h2 { font-size:clamp(1.6rem,3vw,2.2rem); }
-.education-card { min-width:0; padding:19px 0; border-top:1px solid var(--line); }
-.education-card h3 { font-size:1.08rem; }
-.education-card p { color:var(--muted); font-size:.89rem; margin:0; }
-@media(max-width:1000px) {
-  .nav { min-height:64px; }
-  .nav-toggle { display:block; }
-  .nav nav { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch; background:var(--paper); padding:14px 24px 20px; border-bottom:1px solid var(--line); gap:5px; max-height:calc(100dvh - 64px); overflow-y:auto; }
-  .nav nav.open { display:flex; }
-  .nav nav a { display:block; padding:10px 0; }
-  .nav nav .contact-link { width:fit-content; padding:8px 12px; }
-}
-@media(max-width:600px) { .professional-grid, .timeline, .education-grid { grid-template-columns:1fr; gap:16px; } .timeline-card, .professional-card { padding:18px; } }
-
-
-.tech-library > .section-head { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.85fr); gap:32px; align-items:end; }
-.tech-library > .section-head h2 { font-size:clamp(1.85rem,3.6vw,2.7rem); letter-spacing:-.045em; line-height:1.13; }
-.jump-button { border:1px solid var(--line); background:var(--surface); color:var(--ink); border-radius:4px; padding:6px 10px; font-size:.8rem; cursor:pointer; white-space:nowrap; }
-.jump-button:hover { border-color:var(--accent); }
-.jump-button kbd { color:var(--muted); font: .71rem var(--mono); margin-left:4px; }
-.quick-jump { width:min(94vw,550px); max-height:80dvh; overflow:auto; background:var(--paper); color:var(--ink); border:1px solid #52666e; border-radius:8px; padding:20px; box-shadow:0 20px 80px #0007; }
-.quick-jump::backdrop { background:#03090cbb; }
-.jump-head { display:flex; align-items:center; justify-content:space-between; gap:15px; margin-bottom:16px; }
-.jump-head h2 { font-size:1.25rem; }
-.quick-jump input { width:100%; min-width:0; font:inherit; font-size:.93rem; color:var(--ink); background:var(--surface); border:1px solid #52666e; padding:10px 12px; border-radius:4px; }
-.jump-links { display:grid; gap:4px; margin-top:14px; }
-.jump-links a { padding:9px 11px; color:var(--ink); background:var(--surface); font-size:.9rem; border-radius:4px; text-decoration:none; }
-.jump-links a:hover { color:var(--accent); }
-.sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-@media(max-width:1120px) {
-  .nav { min-height:64px; }
-  .nav-toggle { display:block; }
-  .nav nav { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch; background:var(--paper); padding:14px 24px 20px; border-bottom:1px solid var(--line); gap:5px; max-height:calc(100dvh - 64px); overflow-y:auto; }
-  .nav nav.open { display:flex; } .nav nav a { display:block; padding:10px 0; } .nav nav .contact-link { width:fit-content; padding:8px 12px; }
-  .jump-button { width:fit-content; padding:10px 14px; }
-}
-@media(max-width:600px) { .tech-library > .section-head { grid-template-columns:1fr; gap:16px; } }
-
-
-/* AIOps lab — a real local classifier, visual language shared with the portfolio. */
-.triage-workbench { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); border:1px solid #435661; border-radius:8px; overflow:hidden; background:var(--paper); }
-.triage-input,.triage-results { padding:24px; min-width:0; }
-.triage-input { border-right:1px solid var(--line); }
-.triage-topline { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:17px; }
-.triage-topline h3,.triage-results>h3 { margin:0; }
-.triage-topline span { color:var(--accent); font-size:.75rem; }
-.triage-input label { display:block; color:var(--muted); font-size:.83rem; font-weight:650; margin:12px 0 6px; }
-.triage-input select,.triage-input textarea { width:100%; min-width:0; background:#091118; border:1px solid #435661; color:var(--ink); border-radius:5px; padding:11px 13px; font:inherit; }
-.triage-input textarea { font: .78rem/1.8 var(--mono); resize:vertical; min-height:180px; }
-.triage-input textarea:focus,.triage-input select:focus { outline:2px solid var(--accent); outline-offset:2px; }
-.triage-input p,.triage-note { color:var(--muted); font-size:.82rem; margin:10px 0; }
-.triage-buttons { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
-.triage-buttons button { cursor:pointer; }
-.triage-results>h3 { margin-bottom:16px; }
-.triage-status { display:flex; flex-direction:column; gap:4px; border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--surface); padding:14px; border-radius:4px; }
-.triage-status[data-severity="high"] { border-left-color:#f5a28d; }
-.triage-status[data-severity="investigate"] { border-left-color:var(--amber); }
-.triage-status-label,.triage-stat span { font-size:.75rem; color:var(--muted); }
-.triage-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:12px 0 19px; }
-.triage-stat { border:1px solid var(--line); padding:9px 10px; min-width:0; border-radius:4px; }
-.triage-stat span,.triage-stat strong { display:block; overflow-wrap:anywhere; }
-.triage-stat strong { font-size:1.05rem; font-variant-numeric:tabular-nums; }
-.triage-signal { border-top:1px solid var(--line); padding:14px 0; }
-.triage-signal h3 { font-size:1.07rem; margin-bottom:4px; }
-.triage-evidence { white-space:pre-wrap; overflow-wrap:anywhere; margin:11px 0; padding:12px; border:1px solid var(--line); background:#091118; border-radius:4px; color:#cfeadb; font:.73rem/1.7 var(--mono); }
-.triage-check-title { font-size:.83rem; font-weight:650; margin:9px 0 4px; }
-.triage-signal ul { padding-left:18px; margin:0; font-size:.87rem; color:var(--muted); }
-.triage-error { color:#f5a28d; font-size:.9rem; }
-.triage-links { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding:18px 0 0; }
-.triage-links a { font-weight:650; font-size:.88rem; }
-.triage-links span { color:var(--muted); font-size:.81rem; }
-.case[id], .pipe-node[id] { scroll-margin-top:18px; }
-@media(max-width:1160px) {
-  .nav { min-height:64px; }
-  .nav-toggle { display:block; }
-  .nav nav { display:none; position:absolute; top:64px; left:0; right:0; flex-direction:column; align-items:stretch; background:var(--paper); padding:14px 24px 20px; border-bottom:1px solid var(--line); gap:5px; max-height:calc(100dvh - 64px); overflow-y:auto; }
-  .nav nav.open { display:flex; } .nav nav a { display:block; padding:10px 0; } .nav nav .contact-link { width:fit-content; padding:8px 12px; }
-  .jump-button { width:fit-content; padding:10px 14px; }
-}
-@media(max-width:760px) {
-  .triage-workbench { grid-template-columns:1fr; } .triage-input { border-right:0; border-bottom:1px solid var(--line); } .triage-input,.triage-results { padding:18px; }
-}
-/* Keep metric labels intact and controls comfortably tappable. */
-.lab-evidence { margin:16px 0; border:1px solid var(--line); border-radius:5px; overflow:hidden; }
-.lab-evidence-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding:9px 12px; border-bottom:1px solid var(--line); font-size:.86rem; }
-.lab-evidence-row:last-child { border-bottom:0; }
-.lab-evidence-row strong { font-variant-numeric:tabular-nums; color:var(--accent); }
-.lab-evidence-row[data-result="fail"] strong { color:#f5a28d; }
-.lab-links .repo-link { min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; }
-.lab-links { display:flex; flex-wrap:wrap; align-items:center; gap:10px 20px; }
-.lab-note { color:var(--muted); font-size:.82rem; margin:10px 0; }
-@media(max-width:600px) {
-  .hero .hero-links { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  .hero .hero-links .primary { grid-column:1/-1; }
-  .hero .hero-links .secondary-link { display:flex; align-items:center; justify-content:center; min-height:44px; border:1px solid var(--line); border-radius:4px; text-decoration:none; }
-  .triage-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-  .triage-stat { padding:10px 12px; }
-  .triage-stat span { overflow-wrap:normal; }
-  .triage-buttons button { min-height:46px; }
-  .triage-buttons .primary,.triage-buttons .secondary { flex:1 1 120px; text-align:center; }
-  .workbench-header { align-items:flex-start; }
-}
-@media(max-width:420px) {
-  .workflow-track { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
-  .stage { min-height:68px; padding:10px; }
-  .stage::after { display:none; }
-  .triage-links { align-items:flex-start; flex-direction:column; }
-}
-
-</style>
+  <link rel="stylesheet" href="/assets/portfolio-base.css">
   <link rel="stylesheet" href="portfolio-theme.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="shell nav">
-      <a class="wordmark" href="#main" aria-label="Sudipta Patra, portfolio home">Sudipta Patra<span>.</span></a>
+      <a class="wordmark" href="/" aria-label="Sudipta Patra, portfolio home">Sudipta Patra<span>.</span></a>
       <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">Menu</button>
       <nav id="mainNav" aria-label="Main navigation">
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#workflow">Automation</a>
-        <a href="#aiops-lab">AIOps lab</a>
-        <a href="#reference">Architecture</a>
-        <a href="#incident">Incident room</a>
-        <a href="#ai">AI &amp; cloud</a>
-        <a href="#contact" class="contact-link">Contact</a>
+        <a href="/#experience">Experience</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#workflow">Automation</a>
+        <a href="/#aiops-lab">AIOps lab</a>
+        <a href="/#reference">Architecture</a>
+        <a href="/#incident">Incident room</a>
+        <a href="/#ai">AI &amp; cloud</a>
+        <a href="/notes/blog.html">Blog</a>
+        <a href="/#contact" class="contact-link">Contact</a>
         <button type="button" class="jump-button" id="jumpOpen" aria-label="Search website sections">Jump <kbd>⌘K</kbd></button>
       </nav>
       <details class="theme-picker" id="themePicker" hidden>
@@ -375,7 +76,7 @@ code { font-family:var(--mono); }
   <div class="jump-head"><h2 id="jumpTitle">Go to a section</h2><button type="button" id="jumpClose" class="secondary" aria-label="Close quick navigation">Close</button></div>
   <label for="jumpSearch" class="sr-only">Search sections</label>
   <input id="jumpSearch" type="search" autocomplete="off" placeholder="Search topics, e.g. Kubernetes, AI or experience">
-  <div id="jumpResults" class="jump-links" aria-label="Sections"><a href="#workflow">Automation workbench</a><a href="#aiops-lab">AIOps incident triage lab</a><a href="#projects">Featured engineering projects</a><a href="#lab-sentinelops">SentinelOps AIOps project</a><a href="#eks-delivery">Amazon EKS delivery platform</a><a href="#runtime-evidence">Grafana and Kubernetes runtime evidence</a><a href="#more-labs">More engineering labs</a><a href="#reference">Architecture and operations library</a><a href="#architecture">AWS network and GitOps architecture</a><a href="#aws-live-flows">System design blueprints</a><a href="#visual-gallery">Cluster and telemetry lab</a><a href="#cloud-matrix">Cloud service reference</a><a href="#playbooks">Diagnostic playbooks</a><a href="#stack">Engineering capabilities</a><a href="#incident">Incident simulator</a><a href="#experience">Professional experience</a><a href="#ai">AI, MLOps and LLMOps learning</a><a href="#education">Education and publications</a><a href="#lab-platform">Platform engineering lab</a><a href="#notes">Engineering notes</a><a href="#contact">Contact</a></div>
+  <div id="jumpResults" class="jump-links" aria-label="Sections"><a href="/#workflow">Automation workbench</a><a href="/#aiops-lab">AIOps incident triage lab</a><a href="/#projects">Featured engineering projects</a><a href="/#lab-sentinelops">SentinelOps AIOps project</a><a href="/#eks-delivery">Amazon EKS delivery platform</a><a href="/#runtime-evidence">Grafana and Kubernetes runtime evidence</a><a href="/#more-labs">More engineering labs</a><a href="/#reference">Architecture and operations library</a><a href="/#architecture">AWS network and GitOps architecture</a><a href="/#aws-live-flows">System design blueprints</a><a href="/#visual-gallery">Cluster and telemetry lab</a><a href="/#cloud-matrix">Cloud service reference</a><a href="/#playbooks">Diagnostic playbooks</a><a href="/#stack">Engineering capabilities</a><a href="/#incident">Incident simulator</a><a href="/#experience">Professional experience</a><a href="/#ai">AI, MLOps and LLMOps learning</a><a href="/#education">Education and publications</a><a href="/#lab-platform">Platform engineering lab</a><a href="/notes/blog.html">Engineering blog &amp; articles</a><a href="/#notes">Engineering notes preview</a><a href="/#contact">Contact</a></div>
   <p id="jumpEmpty" hidden>No matching sections.</p>
 </dialog>
   <main class="shell" id="main">
@@ -1549,7 +1250,7 @@ terraform plan</code></pre>
       </div>
     </section>
     <section class="section" id="contact"><div class="contact-row"><div><h2>Let's discuss engineering work.</h2><p style="margin-top:14px;color:var(--muted)">Open to Senior DevOps, Lead DevOps, platform engineering and SRE opportunities, with a focus on Bengaluru and India.</p></div><a class="primary" href="mailto:ppsudipta@gmail.com">Contact Sudipta</a></div><div class="hero-links"><a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>Download CV (PDF)</a><a href="https://www.linkedin.com/in/ppsudipta/">LinkedIn</a><a href="https://github.com/ppsudipta">GitHub</a><a href="mailto:ppsudipta@gmail.com">ppsudipta@gmail.com</a></div></section>
-  </main><footer class="shell footer">Sudipta Patra · Engineering portfolio · <a href="#reference">Architecture library</a> · <a href="/notes/blog.html">Engineering blog</a></footer>
+  </main><footer class="shell footer">Sudipta Patra · <a href="/">Engineering portfolio</a> · <a href="/#reference">Architecture library</a> · <a href="/notes/blog.html">Engineering blog</a> · <a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>CV (PDF)</a></footer>
   <script>
 
     const automationStages = [{"title":"Review infrastructure before provisioning","description":"Define public and private subnet boundaries, routing intent and security policies in version-controlled Terraform.","tool":"terraform / plan","cmd":"terraform fmt -check\nterraform validate\nterraform plan","validation":"Review planned changes, network routes and security boundaries before any apply.","repo":"aws-network-foundation-terraform"},{"title":"Converge servers to a known baseline","description":"Use declarative Ansible tasks and check mode to review Linux configuration changes before applying them.","tool":"ansible / check","cmd":"ansible-playbook -i inventory.ini playbook.yml --check\nbash scripts/health-check.sh","validation":"Apply only to authorized hosts. Inspect the next run for unnecessary changes.","repo":"ansible-linux-baseline"},{"title":"Make workload releases observable","description":"Use Deployment rollout controls, resource requests, readiness and liveness probes to reason about safe delivery.","tool":"kubectl / rollout","cmd":"kubectl rollout status deployment/web-demo\nkubectl get pods -l app=web-demo\nkubectl get hpa","validation":"Check ready replicas, service endpoints and autoscaling metrics before declaring a release healthy.","repo":"kubernetes-workload-resilience"},{"title":"Design data recovery with verification","description":"Create retention-managed logical backups and use structured query, lock and session triage for database issues.","tool":"bash / backup","cmd":"bash scripts/backup-mysql.sh\n# Inspect the archive and test recovery\n# into an isolated database.","validation":"A backup file alone is not recoverability; verify a restore and the expected data.","repo":"mysql-backup-triage-toolkit"}];
@@ -1566,50 +1267,6 @@ terraform plan</code></pre>
       document.getElementById('wbRepo').href = 'https://github.com/ppsudipta/' + stage.repo;
     }
     stageButtons.forEach((button, i) => button.addEventListener('click', () => selectStage(i)));
-    const mobileMenu = document.getElementById('navToggle');
-    const mainNav = document.getElementById('mainNav');
-    function setMenu(open) {
-      mainNav.classList.toggle('open', open);
-      mobileMenu.setAttribute('aria-expanded', String(open));
-      mobileMenu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      mobileMenu.textContent = open ? 'Close' : 'Menu';
-    }
-    mobileMenu.addEventListener('click', () => setMenu(!mainNav.classList.contains('open')));
-    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
-    document.addEventListener('keydown', event => {
-      if(event.key === 'Escape' && mainNav.classList.contains('open')) {
-        setMenu(false);
-        mobileMenu.focus();
-      }
-    });
-
-
-    const jumpDialog = document.getElementById('quickJump');
-    const jumpSearch = document.getElementById('jumpSearch');
-    const jumpLinks = Array.from(document.querySelectorAll('#jumpResults a'));
-    function showJump() {
-      if (!jumpDialog.open) {
-        jumpLinks.forEach(link => link.hidden = false);
-        document.getElementById('jumpEmpty').hidden = true;
-        jumpSearch.value = '';
-        jumpDialog.showModal();
-        jumpSearch.focus();
-      }
-    }
-    document.getElementById('jumpOpen').addEventListener('click', () => { setMenu(false); showJump(); });
-    document.getElementById('jumpClose').addEventListener('click', () => jumpDialog.close());
-    jumpSearch.addEventListener('input', () => {
-      const query = jumpSearch.value.trim().toLowerCase();
-      jumpLinks.forEach(link => link.hidden = !link.textContent.toLowerCase().includes(query));
-      document.getElementById('jumpEmpty').hidden = jumpLinks.some(link => !link.hidden);
-    });
-    jumpLinks.forEach(link => link.addEventListener('click', () => jumpDialog.close()));
-    document.addEventListener('keydown', event => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
-        event.preventDefault(); showJump();
-      }
-    });
-
     const scenarios = [{"name":"Kubernetes rollout","symptom":"The error rate rises shortly after a new release.","metrics":[["HTTP 5xx","8.2%"],["Ready pods","2 / 4"],["Recent change","New deployment"]],"choices":[{"label":"Inspect rollout, pod events and readiness","feedback":"Correct. The rollout correlates with the symptom. Check probe failures and compare the revision before changing capacity.","next":true},{"label":"Increase database connection limits","feedback":"Not yet. No evidence points to the database. Start with the failing rollout."},{"label":"Restart all pods immediately","feedback":"Risky. This can remove healthy capacity and erase useful evidence."}],"evidence":"New pods fail readiness after startup. The current revision has fewer ready targets; the previous revision was healthy.","mitigation":"Pause or roll back the rollout after confirming the prior revision is safe. Verify endpoints, readiness and 5xx rate; then diagnose the failed probe.","commands":"kubectl rollout status deployment/web-demo\nkubectl describe pod <pod>\nkubectl rollout history deployment/web-demo","check":"Verify the desired replicas are Ready and the error rate returns to its baseline. Document the change and fix the underlying probe or configuration issue."},{"name":"Database latency","symptom":"Requests slow down, but the application containers remain healthy.","metrics":[["p95 latency","1.8 s"],["App CPU","31%"],["DB sessions","At capacity"]],"choices":[{"label":"Inspect active queries and locks","feedback":"Correct. Application CPU is low while database sessions are saturated. Inspect the database and correlate the request traces.","next":true},{"label":"Increase application replicas","feedback":"This may increase database pressure. Confirm the bottleneck first."},{"label":"Delete persistent MySQL volume","feedback":"Never use destructive storage changes for diagnosis. This could destroy data."}],"evidence":"Several long-running transactions are blocking new queries; the slow requests share the same database path.","mitigation":"Confirm affected transactions and the owning application. Coordinate a safe mitigation and review execution plans before index or limit changes.","commands":"SHOW FULL PROCESSLIST;\nSHOW ENGINE INNODB STATUS;\nEXPLAIN SELECT ...;","check":"Check lock waits, connection pressure and request latency after mitigation. Confirm correctness and record the follow-up query analysis."},{"name":"Private subnet connectivity","symptom":"A private workload cannot reach an external dependency after a network change.","metrics":[["Private workload","Healthy"],["External requests","Timeout"],["Recent change","Route table"]],"choices":[{"label":"Inspect effective routes, DNS and egress policy","feedback":"Correct. Trace traffic from the workload and verify expected routing and security controls.","next":true},{"label":"Expose the workload directly to the internet","feedback":"This changes the security boundary without addressing the cause. Keep the workload private."},{"label":"Replace the application image","feedback":"The observed change is networking. Inspect connectivity before rebuilding the application."}],"evidence":"The affected subnet is associated with a route table lacking the intended outbound path. Other subnet traffic still works.","mitigation":"Review the Terraform plan and restore the approved private egress path, using an appropriate NAT gateway or endpoint for the dependency.","commands":"terraform plan\n# Inspect subnet associations and effective route tables\n# Test DNS and egress from an authorized test workload","check":"Confirm dependency reachability, correct route association and the absence of unintended public inbound exposure."}];
     const byId = id => document.getElementById(id);
     const scenarioSelect = byId('scenario');
@@ -2087,5 +1744,6 @@ return res;`
   <script src="assets/portfolio-motion.js" defer></script>
   <script src="assets/toolkit-focus.js" defer></script>
   <script src="assets/theme-picker.js" defer></script>
+  <script src="/assets/site-navigation.js" defer></script>
 </body>
 </html>

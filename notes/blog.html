@@ -23,23 +23,63 @@
 <meta name="twitter:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
 <script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet","white"].includes(saved)) { document.documentElement.dataset.theme=saved; if (saved==="white") document.querySelector('meta[name="theme-color"]').content="#ffffff"; } } catch (_) {}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://ppsudipta.github.io/notes/blog.html#collection","url":"https://ppsudipta.github.io/notes/blog.html","name":"DevOps Engineering Blog | Sudipta Patra","description":"Practical DevOps articles and case studies by Sudipta Patra on AWS, Kubernetes, Terraform, CI/CD, observability, SRE and AIOps.","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"isPartOf":{"@id":"https://ppsudipta.github.io/#website"},"inLanguage":"en","dateModified":"2026-12-21","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"url":"https://ppsudipta.github.io/notes/sentinelops-aiops-incident-detection.html","name":"AIOps incident detection with Isolation Forest"},{"@type":"ListItem","position":2,"url":"https://ppsudipta.github.io/notes/aws-eks-blue-green-delivery.html","name":"AWS EKS blue-green deployments with Terraform and Helm"},{"@type":"ListItem","position":3,"url":"https://ppsudipta.github.io/notes/kubernetes-prometheus-grafana-observability.html","name":"Kubernetes delivery and Prometheus–Grafana observability"},{"@type":"ListItem","position":4,"url":"https://ppsudipta.github.io/notes/release-gates.html","name":"Readiness is not a release gate"},{"@type":"ListItem","position":5,"url":"https://ppsudipta.github.io/notes/observe-before-rollback.html","name":"Observe before rolling back"},{"@type":"ListItem","position":6,"url":"https://ppsudipta.github.io/notes/ml-release-contract.html","name":"Treat model output as an engineering contract"}]}}</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/portfolio-base.css">
 <link rel="stylesheet" href="/portfolio-theme.css">
 <link rel="stylesheet" href="/assets/reading.css">
 </head>
 <body class="reading-page">
-<a class="reading-skip" href="#main">Skip to content</a>
-<header class="reading-header"><a class="reading-brand" href="/">Sudipta Patra<span>.</span></a><nav aria-label="Article navigation"><a href="/notes/blog.html">Engineering blog</a><a href="/#projects">Projects</a></nav></header>
-<main id="main" class="reading-main">
-<p class="reading-kicker">AWS · Kubernetes · SRE · AIOps</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="shell nav">
+      <a class="wordmark" href="/" aria-label="Sudipta Patra, portfolio home">Sudipta Patra<span>.</span></a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">Menu</button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="/#experience">Experience</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#workflow">Automation</a>
+        <a href="/#aiops-lab">AIOps lab</a>
+        <a href="/#reference">Architecture</a>
+        <a href="/#incident">Incident room</a>
+        <a href="/#ai">AI &amp; cloud</a>
+        <a href="/notes/blog.html" aria-current="page">Blog</a>
+        <a href="/#contact" class="contact-link">Contact</a>
+        <button type="button" class="jump-button" id="jumpOpen" aria-label="Search website sections">Jump <kbd>⌘K</kbd></button>
+      </nav>
+      <details class="theme-picker" id="themePicker" hidden>
+        <summary aria-label="Choose colour theme: Amber"><span class="theme-current-swatch" aria-hidden="true"></span><span>Colour</span></summary>
+        <div class="theme-options" role="group" aria-label="Colour palettes">
+          <button type="button" class="theme-choice" data-theme-choice="amber" aria-pressed="true"><span class="theme-swatch" aria-hidden="true"></span><span>Amber</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="ocean" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Ocean blue</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="emerald" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Emerald</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="violet" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Violet</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="white" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>White</span></button>
+        </div>
+      </details>
+    </div>
+  </header>
+<dialog id="quickJump" class="quick-jump" aria-labelledby="jumpTitle">
+  <div class="jump-head"><h2 id="jumpTitle">Go to a section</h2><button type="button" id="jumpClose" class="secondary" aria-label="Close quick navigation">Close</button></div>
+  <label for="jumpSearch" class="sr-only">Search sections</label>
+  <input id="jumpSearch" type="search" autocomplete="off" placeholder="Search topics, e.g. Kubernetes, AI or experience">
+  <div id="jumpResults" class="jump-links" aria-label="Sections"><a href="/#workflow">Automation workbench</a><a href="/#aiops-lab">AIOps incident triage lab</a><a href="/#projects">Featured engineering projects</a><a href="/#lab-sentinelops">SentinelOps AIOps project</a><a href="/#eks-delivery">Amazon EKS delivery platform</a><a href="/#runtime-evidence">Grafana and Kubernetes runtime evidence</a><a href="/#more-labs">More engineering labs</a><a href="/#reference">Architecture and operations library</a><a href="/#architecture">AWS network and GitOps architecture</a><a href="/#aws-live-flows">System design blueprints</a><a href="/#visual-gallery">Cluster and telemetry lab</a><a href="/#cloud-matrix">Cloud service reference</a><a href="/#playbooks">Diagnostic playbooks</a><a href="/#stack">Engineering capabilities</a><a href="/#incident">Incident simulator</a><a href="/#experience">Professional experience</a><a href="/#ai">AI, MLOps and LLMOps learning</a><a href="/#education">Education and publications</a><a href="/#lab-platform">Platform engineering lab</a><a href="/notes/blog.html">Engineering blog &amp; articles</a><a href="/#notes">Engineering notes preview</a><a href="/#contact">Contact</a></div>
+  <p id="jumpEmpty" hidden>No matching sections.</p>
+</dialog>
+<main id="main" class="shell reading-main blog-hub">
+<header class="blog-intro"><p class="reading-kicker">AWS · Kubernetes · SRE · AIOps</p>
 <h1>DevOps engineering blog</h1>
-<p class="reading-lead">Technical articles and independent project case studies by <a href="/">Sudipta Patra</a>. Each article covers design decisions, reproducible evidence and what remains to be validated.</p>
-<section><p class="reading-kicker">SentinelOps · Python · AIOps · Kubernetes</p><h2><a href="/notes/sentinelops-aiops-incident-detection.html">AIOps incident detection with Isolation Forest</a></h2><p>Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.</p></section>
-<section><p class="reading-kicker">AWS · EKS · Terraform · Helm · GitOps</p><h2><a href="/notes/aws-eks-blue-green-delivery.html">AWS EKS blue-green deployments with Terraform and Helm</a></h2><p>An AWS EKS reference project for private Kubernetes clusters, blue-green releases, preview traffic and rollback using Helm and Terraform.</p></section>
-<section><p class="reading-kicker">Platform engineering · DevSecOps · SRE</p><h2><a href="/notes/kubernetes-prometheus-grafana-observability.html">Kubernetes delivery and Prometheus–Grafana observability</a></h2><p>A reproducible platform engineering case study with Python, Docker Compose, Prometheus, Grafana and kind Kubernetes rollout evidence.</p></section>
-<section><p class="reading-kicker">Kubernetes, CI/CD and SRE</p><h2><a href="/notes/release-gates.html">Readiness is not a release gate</a></h2><p>A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.</p></section>
-<section><p class="reading-kicker">Prometheus, Grafana and incident diagnosis</p><h2><a href="/notes/observe-before-rollback.html">Observe before rolling back</a></h2><p>A deployment's readiness probe can stay green while requests fail. The platform lab exposes bounded metrics and a reproducible failure mode so the decision can be based on signals rather than a guess.</p></section>
-<section><p class="reading-kicker">MLOps, LLMOps and AIOps</p><h2><a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a></h2><p>An AI-assisted operation needs the same discipline as software delivery: a versioned artifact, a reproducible evaluation and a conservative decision boundary.</p></section>
+<p class="reading-lead">Technical articles and independent project case studies by <a href="/">Sudipta Patra</a>. Each article covers design decisions, reproducible evidence and what remains to be validated.</p></header>
+<div class="engineering-notes blog-grid">
+<article><p class="eyebrow">SentinelOps · Python · AIOps · Kubernetes</p><h2><a href="/notes/sentinelops-aiops-incident-detection.html">AIOps incident detection with Isolation Forest</a></h2><p>Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.</p><a class="repo-link" href="/notes/sentinelops-aiops-incident-detection.html" aria-label="Read AIOps incident detection with Isolation Forest">Read article →</a></article>
+<article><p class="eyebrow">AWS · EKS · Terraform · Helm · GitOps</p><h2><a href="/notes/aws-eks-blue-green-delivery.html">AWS EKS blue-green deployments with Terraform and Helm</a></h2><p>An AWS EKS reference project for private Kubernetes clusters, blue-green releases, preview traffic and rollback using Helm and Terraform.</p><a class="repo-link" href="/notes/aws-eks-blue-green-delivery.html" aria-label="Read AWS EKS blue-green deployments with Terraform and Helm">Read article →</a></article>
+<article><p class="eyebrow">Platform engineering · DevSecOps · SRE</p><h2><a href="/notes/kubernetes-prometheus-grafana-observability.html">Kubernetes delivery and Prometheus–Grafana observability</a></h2><p>A reproducible platform engineering case study with Python, Docker Compose, Prometheus, Grafana and kind Kubernetes rollout evidence.</p><a class="repo-link" href="/notes/kubernetes-prometheus-grafana-observability.html" aria-label="Read Kubernetes delivery and Prometheus–Grafana observability">Read article →</a></article>
+<article><p class="eyebrow">Kubernetes, CI/CD and SRE</p><h2><a href="/notes/release-gates.html">Readiness is not a release gate</a></h2><p>A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.</p><a class="repo-link" href="/notes/release-gates.html" aria-label="Read Readiness is not a release gate">Read article →</a></article>
+<article><p class="eyebrow">Prometheus, Grafana and incident diagnosis</p><h2><a href="/notes/observe-before-rollback.html">Observe before rolling back</a></h2><p>A deployment's readiness probe can stay green while requests fail. The platform lab exposes bounded metrics and a reproducible failure mode so the decision can be based on signals rather than a guess.</p><a class="repo-link" href="/notes/observe-before-rollback.html" aria-label="Read Observe before rolling back">Read article →</a></article>
+<article><p class="eyebrow">MLOps, LLMOps and AIOps</p><h2><a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a></h2><p>An AI-assisted operation needs the same discipline as software delivery: a versioned artifact, a reproducible evaluation and a conservative decision boundary.</p><a class="repo-link" href="/notes/ml-release-contract.html" aria-label="Read Treat model output as an engineering contract">Read article →</a></article>
+</div>
 </main>
-<footer class="reading-footer"><a href="/">Sudipta Patra · Engineering portfolio</a><a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>Download CV (PDF)</a></footer>
+<footer class="shell footer">Sudipta Patra · <a href="/">Engineering portfolio</a> · <a href="/#reference">Architecture library</a> · <a href="/notes/blog.html">Engineering blog</a> · <a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>CV (PDF)</a></footer>
+<script src="/assets/theme-picker.js" defer></script>
+<script src="/assets/site-navigation.js" defer></script>
 </body>
 </html>
