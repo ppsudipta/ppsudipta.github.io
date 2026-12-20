@@ -107,7 +107,7 @@ if expected != sitemap:
     errors.append(f"Sitemap mismatch: expected {sorted(expected)}, found {sorted(sitemap)}")
 if "Sitemap: " + ORIGIN + "/sitemap.xml" not in (ROOT / "robots.txt").read_text():
     errors.append("robots.txt has no canonical sitemap")
-if not (ROOT / "assets/Sudipta_Patra_DevOps_CV.pdf").read_bytes().startswith(b"%PDF-"):
+if not (ROOT / "assets/Sudipta_Patra_DevOps_Engineer_CV.pdf").read_bytes().startswith(b"%PDF-"):
     errors.append("Public CV is not a PDF")
 if not (ROOT / "assets/social-preview.png").read_bytes().startswith(b"\x89PNG\r\n\x1a\n"):
     errors.append("Share preview is not a PNG")
