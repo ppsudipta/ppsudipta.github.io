@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes and Grafana observability lab | Sudipta Patra</title>
+<meta name="description" content="A reproducible platform engineering case study with Python, Docker Compose, Prometheus, Grafana and kind Kubernetes rollout evidence.">
+<link rel="canonical" href="https://ppsudipta.github.io/notes/kubernetes-prometheus-grafana-observability.html">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#171613">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kubernetes and Grafana observability lab | Sudipta Patra">
+<meta property="og:description" content="A reproducible platform engineering case study with Python, Docker Compose, Prometheus, Grafana and kind Kubernetes rollout evidence.">
+<meta property="og:url" content="https://ppsudipta.github.io/notes/kubernetes-prometheus-grafana-observability.html">
+<meta property="og:image" content="https://ppsudipta.github.io/assets/evidence/grafana.png">
+<meta property="og:image:alt" content="Grafana dashboard during the local platform engineering exercise">
+<meta property="og:site_name" content="Sudipta Patra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kubernetes and Grafana observability lab | Sudipta Patra">
+<meta name="twitter:description" content="A reproducible platform engineering case study with Python, Docker Compose, Prometheus, Grafana and kind Kubernetes rollout evidence.">
+<meta name="twitter:image" content="https://ppsudipta.github.io/assets/evidence/grafana.png">
+<meta name="twitter:image:alt" content="Grafana dashboard during local fault injection">
+<script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet","white"].includes(saved)) { document.documentElement.dataset.theme=saved; if (saved==="white") document.querySelector('meta[name="theme-color"]').content="#ffffff"; } } catch (_) {}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"@id":"https://ppsudipta.github.io/notes/kubernetes-prometheus-grafana-observability.html#article","headline":"Kubernetes delivery and Prometheus–Grafana observability","description":"A reproducible platform engineering case study with Python, Docker Compose, Prometheus, Grafana and kind Kubernetes rollout evidence.","url":"https://ppsudipta.github.io/notes/kubernetes-prometheus-grafana-observability.html","mainEntityOfPage":"https://ppsudipta.github.io/notes/kubernetes-prometheus-grafana-observability.html","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"image":["https://ppsudipta.github.io/assets/evidence/grafana.png"],"inLanguage":"en","dateModified":"2026-12-21","datePublished":"2026-12-21"}</script>
+<link rel="stylesheet" href="/portfolio-theme.css">
+<link rel="stylesheet" href="/assets/reading.css">
+</head>
+<body class="reading-page">
+<a class="reading-skip" href="#main">Skip to content</a>
+<header class="reading-header"><a class="reading-brand" href="/">Sudipta Patra<span>.</span></a><nav aria-label="Article navigation"><a href="/notes/blog.html">Engineering blog</a><a href="/#projects">Projects</a></nav></header>
+<main id="main" class="reading-main">
+<p class="reading-kicker">Platform engineering · DevSecOps · SRE · Independent engineering case study</p>
+<h1>Kubernetes delivery and Prometheus–Grafana observability</h1>
+<p>By <a href="/">Sudipta Patra</a> · <time datetime="2026-12-21">21 December 2026</time></p>
+<p class="reading-lead">A reproducible platform engineering case study with Python, Docker Compose, Prometheus, Grafana and kind Kubernetes rollout evidence.</p>
+<section><h2>Start with observable application behavior</h2><p>A Python HTTP service exposes request counters, handler-duration histograms and health endpoints. Its failure-injection setting creates deterministic HTTP 503 responses so that the monitoring behavior can be inspected against known inputs. Prometheus scrapes the service and Grafana displays request rate, error ratio, handler p95 and scrape health.</p></section>
+<section><h2>Measure a controlled failure instead of assuming recovery</h2><p>The recorded Docker Compose exercise completed 60 successful baseline requests, then returned 33 HTTP 503 responses during a 100-request fault-injection window. After healthy configuration was restored, all 80 recovery requests succeeded. These are synthetic local measurements; handler duration is not end-to-end client latency.</p></section>
+<section><h2>Verify Kubernetes delivery separately</h2><p>A separate local kind rollout reached two ready replicas. The manifests include resource requests and limits, liveness and readiness probes, non-root execution, a read-only root filesystem and a PodDisruptionBudget. The Grafana measurements are from Compose traffic, not the kind cluster.</p></section>
+<section><h2>Connect security and model release checks</h2><p>The project includes container build and scanning, offline HTTP/model tests and a versioned incident classifier with a held-out synthetic evaluation. Advisory validation rejects unsupported evidence and unsafe checks, requiring human review. No real generative model is invoked, and Argo CD synchronization remains unverified.</p></section>
+<section><h2>Use the evidence as a starting point</h2><p>Recreate the exercise using the source repository and inspect the original Grafana capture and captured Kubernetes output. Production design still requires representative load, external telemetry, notification routing, secure secrets, deployment identity and explicit rollback policy.</p></section>
+<figure style="margin:24px 0"><a href="/assets/evidence/grafana.png"><img src="/assets/evidence/grafana.png" alt="Grafana dashboard showing request rate, synthetic error ratio, handler duration and scrape health during Docker Compose fault injection" width="1440" height="810" style="width:100%;height:auto" loading="lazy" decoding="async"></a><figcaption>Original local Grafana evidence. <a href="/#runtime-evidence">See both runtime captures.</a></figcaption></figure>
+<p class="reading-source"><a href="https://github.com/ppsudipta/platform-engineering">Inspect source code and reproduce the project →</a> · <a href="https://github.com/ppsudipta/platform-engineering/releases/tag/v0.1.0">Verification evidence</a> · <a href="/#lab-platform">View portfolio project</a></p>
+<aside class="reading-related" aria-labelledby="related"><h2 id="related">Related engineering notes</h2><a href="/notes/observe-before-rollback.html">Observe before rolling back</a>
+<a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a>
+<a href="/notes/release-gates.html">Readiness is not a release gate</a><a href="/notes/blog.html">Browse the engineering blog</a></aside>
+</main>
+<footer class="reading-footer"><a href="/">Sudipta Patra · Engineering portfolio</a><a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>Download CV (PDF)</a></footer>
+</body>
+</html>

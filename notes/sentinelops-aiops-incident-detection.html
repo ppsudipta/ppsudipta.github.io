@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIOps incident detection with Isolation Forest | Sudipta Patra</title>
+<meta name="description" content="Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.">
+<link rel="canonical" href="https://ppsudipta.github.io/notes/sentinelops-aiops-incident-detection.html">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#171613">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AIOps incident detection with Isolation Forest | Sudipta Patra">
+<meta property="og:description" content="Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.">
+<meta property="og:url" content="https://ppsudipta.github.io/notes/sentinelops-aiops-incident-detection.html">
+<meta property="og:image" content="https://ppsudipta.github.io/assets/social-preview.png">
+<meta property="og:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
+<meta property="og:site_name" content="Sudipta Patra">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIOps incident detection with Isolation Forest | Sudipta Patra">
+<meta name="twitter:description" content="Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.">
+<meta name="twitter:image" content="https://ppsudipta.github.io/assets/social-preview.png">
+<meta name="twitter:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
+<script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet","white"].includes(saved)) { document.documentElement.dataset.theme=saved; if (saved==="white") document.querySelector('meta[name="theme-color"]').content="#ffffff"; } } catch (_) {}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"@id":"https://ppsudipta.github.io/notes/sentinelops-aiops-incident-detection.html#article","headline":"AIOps incident detection with Isolation Forest","description":"Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.","url":"https://ppsudipta.github.io/notes/sentinelops-aiops-incident-detection.html","mainEntityOfPage":"https://ppsudipta.github.io/notes/sentinelops-aiops-incident-detection.html","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"image":["https://ppsudipta.github.io/assets/social-preview.png"],"inLanguage":"en","dateModified":"2026-12-21","datePublished":"2026-12-21"}</script>
+<link rel="stylesheet" href="/portfolio-theme.css">
+<link rel="stylesheet" href="/assets/reading.css">
+</head>
+<body class="reading-page">
+<a class="reading-skip" href="#main">Skip to content</a>
+<header class="reading-header"><a class="reading-brand" href="/">Sudipta Patra<span>.</span></a><nav aria-label="Article navigation"><a href="/notes/blog.html">Engineering blog</a><a href="/#projects">Projects</a></nav></header>
+<main id="main" class="reading-main">
+<p class="reading-kicker">SentinelOps · Python · AIOps · Kubernetes · Independent engineering case study</p>
+<h1>AIOps incident detection with Isolation Forest</h1>
+<p>By <a href="/">Sudipta Patra</a> · <time datetime="2026-12-21">21 December 2026</time></p>
+<p class="reading-lead">Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.</p>
+<section><h2>Detect incidents without treating every spike as an outage</h2><p>SentinelOps trains an Isolation Forest for each service using a separate healthy baseline. It combines multivariate anomaly scores with robust per-feature deviation thresholds and a three-sample persistence rule. The service graph models gateway, checkout, payments and database dependencies; the collector validates aligned Prometheus range samples before analysis.</p></section>
+<section><h2>Rank hypotheses, not certainties</h2><p>The ranking considers dependency reachability, onset ordering, downstream impact and anomaly severity. It is designed to make the reasoning inspectable, not to establish causality. For a database-induced failure, an upstream checkout error may be a symptom rather than the initiating fault.</p></section>
+<section><h2>Keep diagnosis separate from remediation</h2><p>A proposed restart enters a SQLite ledger and requires a one-time human approval. Execution defaults to dry-run. An explicit live option is restricted to allowlisted deployments in a disposable kind context; database and gateway actions are rejected. The executor records an uncertain outcome for human review rather than blindly retrying.</p></section>
+<section><h2>What the benchmark actually demonstrates</h2><p>The documented held-out synthetic evaluation detected 30 of 30 persistent injected incidents and ranked the injected root first in all 30. None of 20 healthy or transient scenarios alerted. This is engineered synthetic evidence, not production accuracy or MTTR. Live Prometheus integration and real Kubernetes execution remain unverified.</p></section>
+<section><h2>Reproduce and review</h2><p>Inspect the source, run the synthetic benchmark and the unit test suite. Before adapting this to a shared cluster, evaluate drift and noisy telemetry, implement independent reviewer identity and scoped RBAC, and verify application health separately from the rollout.</p></section>
+
+<p class="reading-source"><a href="https://github.com/ppsudipta/sentinelops">Inspect source code and reproduce the project →</a> · <a href="https://github.com/ppsudipta/sentinelops/actions/runs/50505856810">Verification evidence</a> · <a href="/#lab-sentinelops">View portfolio project</a></p>
+<aside class="reading-related" aria-labelledby="related"><h2 id="related">Related engineering notes</h2><a href="/notes/observe-before-rollback.html">Observe before rolling back</a>
+<a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a><a href="/notes/blog.html">Browse the engineering blog</a></aside>
+</main>
+<footer class="reading-footer"><a href="/">Sudipta Patra · Engineering portfolio</a><a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>Download CV (PDF)</a></footer>
+</body>
+</html>

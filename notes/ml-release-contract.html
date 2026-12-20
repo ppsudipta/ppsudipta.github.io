@@ -3,34 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Treat model output as an engineering contract | Sudipta Patra</title>
+<title>MLOps model release and AIOps output validation | Sudipta Patra</title>
 <meta name="description" content="An AI-assisted operation needs the same discipline as software delivery: a versioned artifact, a reproducible evaluation and a conservative decision boundary.">
 <link rel="canonical" href="https://ppsudipta.github.io/notes/ml-release-contract.html">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
-<meta name="robots" content="index,follow">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#171613">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Treat model output as an engineering contract | Sudipta Patra">
+<meta property="og:title" content="MLOps model release and AIOps output validation | Sudipta Patra">
 <meta property="og:description" content="An AI-assisted operation needs the same discipline as software delivery: a versioned artifact, a reproducible evaluation and a conservative decision boundary.">
 <meta property="og:url" content="https://ppsudipta.github.io/notes/ml-release-contract.html">
 <meta property="og:image" content="https://ppsudipta.github.io/assets/social-preview.png">
+<meta property="og:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
 <meta property="og:site_name" content="Sudipta Patra">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MLOps model release and AIOps output validation | Sudipta Patra">
+<meta name="twitter:description" content="An AI-assisted operation needs the same discipline as software delivery: a versioned artifact, a reproducible evaluation and a conservative decision boundary.">
+<meta name="twitter:image" content="https://ppsudipta.github.io/assets/social-preview.png">
+<meta name="twitter:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
 <script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet","white"].includes(saved)) { document.documentElement.dataset.theme=saved; if (saved==="white") document.querySelector('meta[name="theme-color"]').content="#ffffff"; } } catch (_) {}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Treat model output as an engineering contract", "description": "An AI-assisted operation needs the same discipline as software delivery: a versioned artifact, a reproducible evaluation and a conservative decision boundary.", "url": "https://ppsudipta.github.io/notes/ml-release-contract.html", "author": {"@type": "Person", "name": "Sudipta Patra", "url": "https://ppsudipta.github.io/"}, "inLanguage": "en"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"@id":"https://ppsudipta.github.io/notes/ml-release-contract.html#article","headline":"Treat model output as an engineering contract","description":"An AI-assisted operation needs the same discipline as software delivery: a versioned artifact, a reproducible evaluation and a conservative decision boundary.","url":"https://ppsudipta.github.io/notes/ml-release-contract.html","mainEntityOfPage":"https://ppsudipta.github.io/notes/ml-release-contract.html","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"image":["https://ppsudipta.github.io/assets/social-preview.png"],"inLanguage":"en","dateModified":"2026-12-21"}</script>
 <link rel="stylesheet" href="/portfolio-theme.css">
 <link rel="stylesheet" href="/assets/reading.css">
 </head>
 <body class="reading-page">
 <a class="reading-skip" href="#main">Skip to content</a>
-<header class="reading-header"><a class="reading-brand" href="/">Sudipta Patra<span>.</span></a><nav aria-label="Article navigation"><a href="/#notes">All notes</a><a href="/#projects">Projects</a></nav></header>
+<header class="reading-header"><a class="reading-brand" href="/">Sudipta Patra<span>.</span></a><nav aria-label="Article navigation"><a href="/notes/blog.html">Engineering blog</a><a href="/#projects">Projects</a></nav></header>
 <main id="main" class="reading-main">
 <p class="reading-kicker">MLOps, LLMOps and AIOps</p>
 <h1>Treat model output as an engineering contract</h1>
+<p>By <a href="/">Sudipta Patra</a> · Updated <time datetime="2026-12-21">21 December 2026</time></p>
 <p class="reading-lead">An AI-assisted operation needs the same discipline as software delivery: a versioned artifact, a reproducible evaluation and a conservative decision boundary.</p>
 <section><h2>Start with a small versioned model</h2><p>The platform lab uses a multinomial Naive Bayes classifier trained on twelve original synthetic incident examples. Its JSON model artifact is rebuilt deterministically from a versioned dataset, and training reports a SHA-256 fingerprint. Its labels cover database, network, resource and rollout symptoms.</p></section><section><h2>Use held-out evidence</h2><p>Eight separate synthetic examples are held out for evaluation. The current local test classifies all eight correctly. This is a deliberately small, easy corpus: the result establishes reproducible plumbing, not generalization to real incidents. Expand the evaluation set with ambiguous, noisy, out-of-distribution and negative examples before relying on any classifier.</p></section><section><h2>Separate evidence from advice</h2><p>The advisory contract accepts a supported classification, matched signals, predefined review checks and an explicit human-review flag. The offline evaluator rejects fabricated evidence, missing evidence and unsafe checks. Structural validation can reduce invalid output, but it cannot prove the truth or safety of an arbitrary generative response.</p></section><section><h2>Design for rollback and privacy</h2><p>Keep model, dataset, evaluation and code together in version control. Compare a candidate to the previous artifact and reject regressions. Roll back by reverting the model artifact and application version. A future local LLM adapter should use synthetic or approved sanitized input, enforce output and resource limits and never execute model-proposed commands automatically. No real generative model was invoked in this lab.</p></section>
 <p class="reading-source"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/07-platform-lab">Inspect the lab and reproduce the experiment →</a></p>
-<aside class="reading-related" aria-labelledby="related"><h2 id="related">More engineering notes</h2><a href="/notes/release-gates.html">Readiness is not a release gate</a><a href="/notes/observe-before-rollback.html">Observe before rolling back</a></aside>
+<aside class="reading-related" aria-labelledby="related"><h2 id="related">More engineering notes</h2><a href="/notes/release-gates.html">Readiness is not a release gate</a><a href="/notes/observe-before-rollback.html">Observe before rolling back</a><a href="/notes/sentinelops-aiops-incident-detection.html">Related project case study</a><a href="/notes/blog.html">Browse the engineering blog</a></aside>
 </main>
 <footer class="reading-footer"><a href="/">Sudipta Patra · Engineering portfolio</a><a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>Download CV (PDF)</a></footer>
 </body>
