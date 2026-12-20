@@ -32,6 +32,29 @@ const server = http.createServer((req, res) => {
     const url = 'http://127.0.0.1:' + server.address().port;
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     assert(await page.locator('#lab-platform').count());
+    assert(await page.evaluate(() => Boolean(document.getElementById('experience').compareDocumentPosition(document.getElementById('projects')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    assert(await page.evaluate(() => Boolean(document.getElementById('projects').compareDocumentPosition(document.getElementById('workflow')) & Node.DOCUMENT_POSITION_FOLLOWING)));
+    assert(await page.locator('#lab-sentinelops').isVisible());
+    assert(await page.locator('#eks-delivery').isVisible());
+    for (const filename of ['grafana.png','kubernetes.png']) {
+      const image = page.locator('img[src="/assets/evidence/' + filename + '"]');
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate(img => img.decode());
+      assert.equal(await image.evaluate(img => img.naturalWidth), 1440);
+    }
+    assert.equal(await page.locator('#more-labs').evaluate(el => el.open), false);
+    assert.equal(await page.locator('#earlier-career').evaluate(el => el.open), false);
+    await page.locator('#more-labs > summary').click();
+    assert(await page.locator('#lab-release-reliability').isVisible());
+    await page.locator('#more-labs > summary').click();
+    await page.goto(url + '/#lab-aws-network-foundation-terraform', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.getElementById('more-labs').open);
+    assert(await page.locator('#more-labs').evaluate(el => el.open));
+    assert(await page.locator('#lab-aws-network-foundation-terraform').isVisible());
+    await page.goto(url + '/#architecture', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.getElementById('architecture').open);
+    assert(await page.locator('#architecture').evaluate(el => el.open));
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'amber');
     const cv = await page.locator('.masthead a[download]').getAttribute('href');
     const pdf = await page.request.get(url + cv);

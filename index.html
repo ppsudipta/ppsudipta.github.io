@@ -345,12 +345,12 @@ code { font-family:var(--mono); }
       <a class="wordmark" href="#main" aria-label="Sudipta Patra, portfolio home">Sudipta Patra<span>.</span></a>
       <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">Menu</button>
       <nav id="mainNav" aria-label="Main navigation">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
         <a href="#workflow">Automation</a>
         <a href="#aiops-lab">AIOps lab</a>
-        <a href="#projects">Projects</a>
         <a href="#reference">Architecture</a>
         <a href="#incident">Incident room</a>
-        <a href="#experience">Experience</a>
         <a href="#ai">AI &amp; cloud</a>
         <a href="#contact" class="contact-link">Contact</a>
         <button type="button" class="jump-button" id="jumpOpen" aria-label="Search website sections">Jump <kbd>⌘K</kbd></button>
@@ -371,7 +371,7 @@ code { font-family:var(--mono); }
   <div class="jump-head"><h2 id="jumpTitle">Go to a section</h2><button type="button" id="jumpClose" class="secondary" aria-label="Close quick navigation">Close</button></div>
   <label for="jumpSearch" class="sr-only">Search sections</label>
   <input id="jumpSearch" type="search" autocomplete="off" placeholder="Search topics, e.g. Kubernetes, AI or experience">
-  <div id="jumpResults" class="jump-links" aria-label="Sections"><a href="#workflow">Automation workbench</a><a href="#aiops-lab">AIOps incident triage lab</a><a href="#projects">Engineering projects &amp; labs</a><a href="#reference">Architecture and operations library</a><a href="#architecture">AWS network and GitOps architecture</a><a href="#aws-live-flows">System design blueprints</a><a href="#visual-gallery">Cluster and telemetry lab</a><a href="#cloud-matrix">Cloud service reference</a><a href="#playbooks">Diagnostic playbooks</a><a href="#stack">Engineering capabilities</a><a href="#incident">Incident simulator</a><a href="#experience">Professional experience</a><a href="#ai">AI, MLOps and LLMOps learning</a><a href="#education">Education and publications</a><a href="#lab-platform">Platform engineering lab</a><a href="#notes">Engineering notes</a><a href="#contact">Contact</a></div>
+  <div id="jumpResults" class="jump-links" aria-label="Sections"><a href="#workflow">Automation workbench</a><a href="#aiops-lab">AIOps incident triage lab</a><a href="#projects">Featured engineering projects</a><a href="#lab-sentinelops">SentinelOps AIOps project</a><a href="#eks-delivery">Amazon EKS delivery platform</a><a href="#runtime-evidence">Grafana and Kubernetes runtime evidence</a><a href="#more-labs">More engineering labs</a><a href="#reference">Architecture and operations library</a><a href="#architecture">AWS network and GitOps architecture</a><a href="#aws-live-flows">System design blueprints</a><a href="#visual-gallery">Cluster and telemetry lab</a><a href="#cloud-matrix">Cloud service reference</a><a href="#playbooks">Diagnostic playbooks</a><a href="#stack">Engineering capabilities</a><a href="#incident">Incident simulator</a><a href="#experience">Professional experience</a><a href="#ai">AI, MLOps and LLMOps learning</a><a href="#education">Education and publications</a><a href="#lab-platform">Platform engineering lab</a><a href="#notes">Engineering notes</a><a href="#contact">Contact</a></div>
   <p id="jumpEmpty" hidden>No matching sections.</p>
 </dialog>
   <main class="shell" id="main">
@@ -418,6 +418,208 @@ code { font-family:var(--mono); }
           </div>
         </div>
       </section>
+    </section>
+    <section class="section career-section" id="experience" aria-labelledby="experience-title">
+      <div class="section-head">
+        <h2 id="experience-title">Professional experience</h2><p>From application engineering to cloud infrastructure and delivery automation.</p>
+      </div>
+      <div class="timeline career-recent">
+        <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>DevOps Engineer</h3>
+                <span class="company">WL Digital · Tixstock &amp; TX Trade</span>
+              </div>
+              <span class="period">2026</span>
+            </div>
+            <ul>
+              <li>Owned AWS infrastructure and CI/CD pipelines for <strong>Tixstock</strong> and <strong>TX Trade</strong> (B2B live-events ticketing and travel supply platforms).</li>
+              <li>Provisioned VPC, EC2, RDS, and IAM with <strong>Terraform</strong>; automated Linux server baselines and hardening with <strong>Ansible</strong> and <strong>Bash</strong>.</li>
+              <li>Packaged services with <strong>Docker</strong> and used pipelines to automate testing and deployment in <strong>GitLab CI/CD</strong>.</li>
+              <li>Diagnosed cross-layer bottlenecks across Linux hosts, CI/CD runners, <strong>Laravel</strong> APIs, and <strong>MySQL</strong>.</li>
+            </ul>
+          </div>
+        <div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>Senior PHP Developer</h3>
+                <span class="company">i-Serve Malaysia</span>
+              </div>
+              <span class="period">Jun 2019 – May 2025</span>
+            </div>
+            <ul>
+              <li>Built high-volume REST APIs and payment flows for <strong>ZAPP Wallet</strong>, <strong>Pay4U</strong>, and <strong>UPayMe</strong> using <strong>Laravel</strong> and <strong>MySQL</strong>.</li>
+              <li>Managed AWS cloud infrastructure, deployment automation, and release reliability across backend services.</li>
+              <li>Led MySQL schema design, query optimization, and code reviews across a 5–6 engineer backend team.</li>
+            </ul>
+          </div>
+      </div>
+      <details class="portfolio-disclosure" id="earlier-career">
+        <summary>Earlier career · 2016–2019</summary>
+        <div class="disclosure-content timeline"><div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>Senior PHP Developer</h3>
+                <span class="company">Techexactly (Navkiran Infotech)</span>
+              </div>
+              <span class="period">Dec 2017 – May 2019</span>
+            </div>
+            <ul>
+              <li>Managed weekly Agile releases, AWS (EC2, S3) scaling setups, and mentoring for developers and QA.</li>
+            </ul>
+          </div>
+<div class="timeline-card">
+            <div class="timeline-meta">
+              <div>
+                <h3>Software Developer</h3>
+                <span class="company">Crystal Planet Solutions</span>
+              </div>
+              <span class="period">May 2016 – Nov 2017</span>
+            </div>
+            <ul>
+              <li>Delivered PHP/MySQL web applications, API integrations, and structured database schemas.</li>
+            </ul>
+          </div></div>
+      </details>
+      <details class="portfolio-disclosure" id="professional-products">
+        <summary>Professional product delivery · Tixstock, TX Trade &amp; fintech APIs</summary>
+        <div class="disclosure-content"><div class="professional-grid"><article class="professional-card">
+            <div class="project-header"><span class="eyebrow">Professional experience • AWS & CI/CD</span><h3>Tixstock & TX Trade</h3></div>
+            <p>At WL Digital, worked on cloud infrastructure and CI/CD delivery for B2B live-event and travel-supply platforms. Scope includes Terraform-managed AWS VPC, EC2, RDS and IAM; Linux server configuration with Ansible and Bash; Docker service packaging; and GitLab CI/CD for automated testing and deployment.</p>
+            <div class="chip-group"><span>AWS</span><span>Terraform</span><span>Linux</span><span>Ansible</span><span>Docker</span><span>GitLab CI/CD</span><span>MySQL</span></div>
+            <div class="card-footer"><a href="https://tixstock.com/" target="_blank" rel="noopener">Tixstock ↗</a><a href="https://tx-trade.com/" target="_blank" rel="noopener">TX Trade ↗</a></div>
+          </article>
+<article class="professional-card">
+            <div class="project-header"><span class="eyebrow">Professional experience • Fintech APIs</span><h3>ZAPP Wallet, Pay4U & UPayMe</h3></div>
+            <p>Backend engineering for fintech and payment products at i-Serve Malaysia. Built Laravel REST APIs and payment workflows, and worked on MySQL data design and query performance. AWS infrastructure ownership and release automation formed part of the broader delivery responsibilities.</p>
+            <div class="chip-group"><span>Laravel</span><span>PHP</span><span>REST APIs</span><span>MySQL</span><span>Payment workflows</span><span>AWS</span></div>
+            <div class="card-footer"><span class="footer-tag">Professional application engineering</span></div>
+          </article></div></div>
+      </details>
+    </section>
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="section-head"><h2 id="projects-title">Featured engineering projects</h2><p>Independent labs with source code, validation evidence and explicit deployment boundaries.</p></div>
+      <div class="flagship-grid" aria-label="Flagship independent engineering projects">
+        <article class="flagship-card" id="lab-sentinelops">
+          <p class="eyebrow">AIOps · Python · Kubernetes / Independent lab</p>
+          <h3>SentinelOps</h3>
+          <p>Machine-learning incident intelligence with Isolation Forest anomaly detection, dependency-aware root-cause ranking and an approval-gated remediation workflow.</p>
+          <div class="lab-evidence" aria-label="Synthetic evaluation results">
+            <div class="lab-evidence-row"><span>Injected incidents detected and root ranked correctly</span><strong>30/30</strong></div>
+            <div class="lab-evidence-row"><span>Negative scenarios with alerts</span><strong>0/20</strong></div>
+          </div>
+          <p class="lab-note">Held-out synthetic scenarios only. Live Kubernetes remediation remains unverified; dry-run is the default.</p>
+          <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/sentinelops">Explore repository ↗</a><a class="repo-link" href="https://github.com/ppsudipta/sentinelops/actions/runs/50505856810">CI evidence ↗</a></div>
+        </article>
+        <article class="flagship-card" id="eks-delivery">
+          <p class="eyebrow">Amazon EKS · Terraform · Helm / Independent lab</p>
+          <h3>Amazon EKS delivery platform</h3>
+          <p>Private EKS reference design with blue–green releases, independently scaled pods, preview traffic and rollback through a version-controlled Service selector.</p>
+          <div class="lab-evidence" aria-label="Validation scope">
+            <div class="lab-evidence-row"><span>Infrastructure policy tests</span><strong>Mocked AWS</strong></div>
+            <div class="lab-evidence-row"><span>Helm delivery &amp; traffic-switch validation</span><strong>Local kind</strong></div>
+          </div>
+          <p class="lab-note">The validation workflow targets a disposable cluster. Managed EKS deployment remains unverified.</p>
+          <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/aws-eks-platform">Explore repository ↗</a><a class="repo-link" href="https://github.com/ppsudipta/aws-eks-platform/actions/workflows/verify.yml">Validation runs ↗</a></div>
+          <details><summary>Delivery and recovery decisions</summary><dl>
+            <dt>Design</dt><dd>Keep both slots warm. Preview the inactive slot, then switch the live Service selector. Revert the selector to recover.</dd>
+            <dt>Trade-off</dt><dd>Faster reversal costs extra pod capacity. Each slot has its own autoscaler and disruption budget.</dd>
+          </dl></details>
+        </article>
+      </div>
+      <article class="case platform-case" id="lab-platform">
+  <div class="case-top">
+    <p class="eyebrow">Python · DevSecOps · MLOps / Independent lab</p>
+    <h3>A local platform that earns its release</h3>
+    <p>A reproducible HTTP service with failure injection, a versioned incident classifier and a human-reviewed advisory contract. Container security, Kubernetes delivery and monitoring configs connect the pieces into one local engineering exercise.</p>
+    <ol class="platform-flow" aria-label="Platform delivery workflow">
+      <li><strong>Build</strong><span>Python · Docker</span></li>
+      <li><strong>Verify</strong><span>Tests · Trivy CI</span></li>
+      <li><strong>Deploy</strong><span>kind · Argo CD</span></li>
+      <li><strong>Observe</strong><span>Prometheus · Grafana</span></li>
+    </ol>
+    <div class="lab-evidence" aria-label="Verified offline lab results">
+      <div class="lab-evidence-row"><span>Offline test suite</span><strong>6 tests passed</strong></div>
+      <div class="lab-evidence-row"><span>Synthetic held-out model evaluation</span><strong>8 of 8 classified</strong></div>
+      <div class="lab-evidence-row" data-result="pending"><span>GitOps sync</span><strong>Unverified</strong></div>
+    </div>
+    <p class="lab-note">Synthetic HTTP test on Docker Compose. All 60 baseline requests succeeded, 33 of 100 returned HTTP 503 during fault injection, and all 80 recovery requests succeeded. A separate kind rollout reached two ready replicas. Argo CD sync remains unverified.</p>
+    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering">Explore source &amp; runbook ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/actions/workflows/platform-lab.yml">View CI runs ↗</a></div>
+    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/grafana.png">Grafana ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/kubernetes.png">Rollout ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/walkthrough.mp4">Video · 18s ↗</a></div>
+  </div>
+  <details>
+    <summary>Architecture, evaluation &amp; recovery</summary>
+    <dl>
+      <dt>Delivery</dt><dd>Build and scan an image; use local Kubernetes manifests with non-root execution, read-only filesystem and manual GitOps sync.</dd>
+      <dt>Observability</dt><dd>Compose configuration provisions request rate, failure ratio, handler duration and scrape health; inject synthetic 503 responses and inspect the result before restoring the healthy app.</dd>
+      <dt>Model operations</dt><dd>Rebuild a versioned classifier, apply a held-out evaluation gate and validate an advisory response against the known evidence. LLM output remains a future adapter, not a deployed model.</dd>
+      <dt>Reproduce locally</dt><dd><pre><code>git clone https://github.com/ppsudipta/platform-engineering.git
+cd platform-engineering
+python3 model.py train
+python3 model.py evaluate
+python3 -m unittest discover -s tests -v</code></pre></dd>
+    </dl>
+    <p class="lab-note">The offline commands need only Python 3.10+. Optional container exercises require local tooling and image downloads.</p>
+  </details>
+</article>
+
+      <section class="runtime-evidence" id="runtime-evidence" aria-labelledby="runtime-evidence-title">
+        <div class="runtime-evidence-heading"><h3 id="runtime-evidence-title">Verified local runtime evidence</h3><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/tag/v0.1.0">Release &amp; CI provenance ↗</a></div>
+        <div class="runtime-evidence-grid">
+          <figure>
+            <a href="/assets/evidence/grafana.png" target="_blank" rel="noopener" aria-label="Open full-size Grafana screenshot"><img src="/assets/evidence/grafana.png" width="1440" height="810" loading="lazy" decoding="async" alt="Grafana dashboard showing request rate, synthetic error ratio, handler p95 and scrape health during local Docker Compose fault injection."></a>
+            <figcaption><strong>Grafana · Docker Compose</strong><span>Actual dashboard captured during controlled HTTP fault injection.</span><a href="/assets/evidence/grafana.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+          </figure>
+          <figure>
+            <a href="/assets/evidence/kubernetes.png" target="_blank" rel="noopener" aria-label="Open full-size Kubernetes evidence"><img src="/assets/evidence/kubernetes.png" width="1440" height="810" loading="lazy" decoding="async" alt="Rendered captured kubectl output showing two ready deployment replicas, two running pods, ClusterIP Service and a PodDisruptionBudget on a local kind cluster."></a>
+            <figcaption><strong>Kubernetes · kind</strong><span>Captured kubectl output, rendered as an evidence image: two ready replicas and a disruption budget.</span><a href="/assets/evidence/kubernetes.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+          </figure>
+        </div>
+        <p class="lab-note">These are original CI evidence assets from the local platform engineering project, not managed EKS or production telemetry. The monitoring and kind exercises are separate.</p>
+      </section>
+      <details class="portfolio-disclosure more-labs" id="more-labs">
+        <summary>Explore more engineering labs · release reliability, Terraform, Kubernetes, Docker, Ansible &amp; MySQL</summary>
+        <div class="disclosure-content">
+          <article class="case" id="lab-release-reliability">
+  <div class="case-top">
+    <p class="eyebrow">Python · HTTP · SRE / Independent lab</p>
+    <h3>Readiness is not reliability</h3>
+    <p>A candidate release can remain ready while real requests fail. This local experiment measures HTTP outcomes, rejects a faulty candidate and verifies recovery after switching back to the stable release.</p>
+    <div class="lab-evidence" aria-label="Reproducible local regression scenario">
+      <div class="lab-evidence-row"><span>Stable baseline</span><strong>20/20 successful</strong></div>
+      <div class="lab-evidence-row" data-result="fail"><span>Faulty candidate</span><strong>17/20 successful</strong></div>
+      <div class="lab-evidence-row"><span>Recovery check</span><strong>20/20 successful</strong></div>
+    </div>
+    <p class="lab-note">Synthetic faults, actual loopback requests. These are lab results, not production metrics.</p>
+    <div class="lab-links"><a href="https://github.com/ppsudipta/release-reliability" class="repo-link" target="_blank" rel="noopener">Run the lab ↗</a><a href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a><a class="repo-link" href="https://github.com/ppsudipta/release-reliability/releases/download/v0.1.0/walkthrough.mp4">Rollback video · 18s ↗</a></div>
+  </div>
+  <details>
+    <summary>Release gate, trade-off &amp; reproduction</summary>
+    <dl>
+      <dt>Decision</dt><dd>Require a healthy readiness check and at least 95% successful requests in a 20-request sample. On regression, reject the candidate, switch the local service back to stable and measure recovery independently.</dd>
+      <dt>Constraint</dt><dd>A tiny synthetic sample is not a production SLO. Real rollout gates need representative traffic, independent telemetry, latency thresholds and a rollback policy that handles database compatibility.</dd>
+      <dt>Reproduce locally (Python 3.10+)</dt><dd><pre><code>git clone https://github.com/ppsudipta/release-reliability.git
+cd release-reliability
+python3 release_lab.py --scenario regression
+python3 release_lab.py --scenario healthy
+python3 -m unittest discover -s tests -v</code></pre></dd>
+    </dl>
+    <p class="lab-note">No cloud account, paid API, Docker or packages needed.</p>
+  </details>
+</article>
+          <article class="case" id="lab-aws-network-foundation-terraform"><div class="case-top" id="lab-aws-vpc-terraform-demo"><p class="eyebrow">AWS · Terraform / Independent lab</p><h3>A network that can be reviewed</h3><p>How do you separate public-facing services from private workloads?</p><a href="https://github.com/ppsudipta/aws-network-foundation-terraform" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Define public and private subnet groups and explicit route table associations. Keep the address plan and security-group boundary inspectable in code.</dd><dt>Constraint</dt><dd>Private egress needs a deliberate NAT or VPC endpoint strategy. The lab does not implement a complete production network or remote state.</dd><dt>Validation commands</dt><dd><pre><code>terraform fmt -check
+terraform validate
+terraform plan</code></pre></dd></dl></details></article><article class="case" id="lab-kubernetes-workload-resilience"><div class="case-top" id="lab-k8s-workload-resilience-demo"><p class="eyebrow">Kubernetes / Independent lab</p><h3>Rollouts without avoidable downtime</h3><p>How do you prevent an unhealthy revision from receiving traffic?</p><a href="https://github.com/ppsudipta/kubernetes-workload-resilience" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use readiness probes, Deployment rolling updates with maxUnavailable: 0 and maxSurge: 1, and controller reconciliation for pod replacement.</dd><dt>Constraint</dt><dd>Extra rollout capacity must exist; probe design and dependency health still matter. Autoscaling needs usable metrics and resource requests.</dd><dt>Validation commands</dt><dd><pre><code>kubectl rollout status deployment/web-demo
+kubectl get pods -l app=web-demo
+kubectl get hpa</code></pre></dd></dl></details></article><article class="case" id="lab-docker-laravel-mysql-cicd"><div class="case-top"><p class="eyebrow">Docker · PHP · MySQL · CI/CD / Independent lab</p><h3>Application delivery is a systems problem</h3><p>How can a multi-service application start reliably and remain diagnosable?</p><a href="https://github.com/ppsudipta/docker-laravel-mysql-cicd" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Separate Nginx, PHP-FPM and MySQL; use dependency health checks and a named database volume; validate the Compose setup in CI.</dd><dt>Constraint</dt><dd>Startup ordering does not replace runtime retries. Persistent volumes are not backups, and the lab is not a complete production deployment pipeline.</dd><dt>Validation commands</dt><dd><pre><code>docker compose ps
+docker compose logs --tail=100
+curl -i http://localhost:8080/</code></pre></dd></dl></details></article><article class="case" id="lab-ansible-linux-baseline"><div class="case-top"><p class="eyebrow">Ansible · Linux · Bash / Independent lab</p><h3>Make configuration repeatable</h3><p>How can a server baseline be reviewed before it is changed?</p><a href="https://github.com/ppsudipta/ansible-linux-baseline" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use declarative package and host-banner tasks, preview changes with check mode, and confirm convergence with a second run.</dd><dt>Constraint</dt><dd>Check mode cannot predict every runtime effect. Real fleet changes need controlled inventories, staged rollout and access management.</dd><dt>Validation commands</dt><dd><pre><code>ansible-playbook -i inventory.ini playbook.yml --check
+bash scripts/health-check.sh</code></pre></dd></dl></details></article><article class="case" id="lab-mysql-backup-triage-toolkit"><div class="case-top"><p class="eyebrow">MySQL · Bash / Independent lab</p><h3>Backups mean recovery, not just files</h3><p>How do you build a database backup and diagnosis workflow?</p><a href="https://github.com/ppsudipta/mysql-backup-triage-toolkit" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use compressed logical dumps with a configurable retention window, and triage latency through connection, query and locking evidence.</dd><dt>Constraint</dt><dd>Retention is not off-site durability. Restore tests, protected storage and measured recovery objectives remain future extensions.</dd><dt>Validation commands</dt><dd><pre><code>bash scripts/backup-mysql.sh
+# Restore only into an isolated test database and verify data.</code></pre></dd></dl></details></article>
+        </div>
+      </details>
+    </section>
+    <div class="automation-section">
       <section class="workbench" id="workflow" aria-labelledby="workbench-title">
         <div class="workbench-header">
           <div><h2 id="workbench-title">From infrastructure to recovery</h2><p>Choose a stage to inspect the commands, validation and source.</p></div>
@@ -446,11 +648,11 @@ terraform plan</code></pre>
         </div>
         <div class="workbench-footer"><a id="wbRepo" href="https://github.com/ppsudipta/aws-network-foundation-terraform">Inspect source ↗</a><a href="#lab-release-reliability">See tested release gate →</a></div>
       </section>
-    </section>
     <div class="facts" aria-label="Engineering index">
       <div><a href="#architecture"><strong>Infrastructure as code <span aria-hidden="true">↗</span></strong></a><span>AWS · Terraform · Ansible · Linux</span></div>
       <div><a href="#lab-release-reliability"><strong>Platform &amp; delivery engineering <span aria-hidden="true">↗</span></strong></a><span>Kubernetes · Docker · GitLab CI/CD</span></div>
       <div><a href="#aiops-lab"><strong>Reliability &amp; automation <span aria-hidden="true">↗</span></strong></a><span>Incident diagnosis · MySQL · AIOps · Observability</span></div>
+    </div>
     </div>
     <section class="section" id="aiops-lab" aria-labelledby="aiops-title">
   <div class="section-head">
@@ -480,102 +682,7 @@ terraform plan</code></pre>
   </div>
   <div class="triage-links"><a href="https://github.com/ppsudipta/aiops-incident-triage" target="_blank" rel="noopener">Source, tests &amp; Terraform ↗</a><a href="https://github.com/ppsudipta/aiops-incident-triage#readme" target="_blank" rel="noopener">Implementation guide ↗</a><span>Rule-based browser demo · no AWS calls or paid services</span></div>
 </section>
-<section class="section" id="projects"><div class="section-head"><h2>Engineering projects &amp; labs</h2><p>Professional product delivery alongside independent technical labs, with decisions, constraints and verifiable repository evidence.</p></div><div class="professional-grid"><article class="professional-card">
-            <div class="project-header"><span class="eyebrow">Professional experience • AWS & CI/CD</span><h3>Tixstock & TX Trade</h3></div>
-            <p>At WL Digital, worked on cloud infrastructure and CI/CD delivery for B2B live-event and travel-supply platforms. Scope includes Terraform-managed AWS VPC, EC2, RDS and IAM; Linux server configuration with Ansible and Bash; Docker service packaging; and GitLab CI/CD for automated testing and deployment.</p>
-            <div class="chip-group"><span>AWS</span><span>Terraform</span><span>Linux</span><span>Ansible</span><span>Docker</span><span>GitLab CI/CD</span><span>MySQL</span></div>
-            <div class="card-footer"><a href="https://tixstock.com/" target="_blank" rel="noopener">Tixstock ↗</a><a href="https://tx-trade.com/" target="_blank" rel="noopener">TX Trade ↗</a></div>
-          </article>
-<article class="professional-card">
-            <div class="project-header"><span class="eyebrow">Professional experience • Fintech APIs</span><h3>ZAPP Wallet, Pay4U & UPayMe</h3></div>
-            <p>Backend engineering for fintech and payment products at i-Serve Malaysia. Built Laravel REST APIs and payment workflows, and worked on MySQL data design and query performance. AWS infrastructure ownership and release automation formed part of the broader delivery responsibilities.</p>
-            <div class="chip-group"><span>Laravel</span><span>PHP</span><span>REST APIs</span><span>MySQL</span><span>Payment workflows</span><span>AWS</span></div>
-            <div class="card-footer"><span class="footer-tag">Professional application engineering</span></div>
-          </article></div><h3 class="casebook-subtitle">Independent engineering labs</h3>
-<article class="case platform-case" id="lab-platform">
-  <div class="case-top">
-    <p class="eyebrow">Python · DevSecOps · MLOps / Independent lab</p>
-    <h3>A local platform that earns its release</h3>
-    <p>A reproducible HTTP service with failure injection, a versioned incident classifier and a human-reviewed advisory contract. Container security, Kubernetes delivery and monitoring configs connect the pieces into one local engineering exercise.</p>
-    <ol class="platform-flow" aria-label="Platform delivery workflow">
-      <li><strong>Build</strong><span>Python · Docker</span></li>
-      <li><strong>Verify</strong><span>Tests · Trivy CI</span></li>
-      <li><strong>Deploy</strong><span>kind · Argo CD</span></li>
-      <li><strong>Observe</strong><span>Prometheus · Grafana</span></li>
-    </ol>
-    <div class="lab-evidence" aria-label="Verified offline lab results">
-      <div class="lab-evidence-row"><span>Offline test suite</span><strong>6 tests passed</strong></div>
-      <div class="lab-evidence-row"><span>Synthetic held-out model evaluation</span><strong>8 of 8 classified</strong></div>
-      <div class="lab-evidence-row" data-result="pending"><span>Container / cluster / monitoring runtime</span><strong>Configuration prepared</strong></div>
-    </div>
-    <p class="lab-note">Synthetic HTTP test on Docker Compose. All 60 baseline requests succeeded, 33 of 100 returned HTTP 503 during fault injection, and all 80 recovery requests succeeded. A separate kind rollout reached two ready replicas. Argo CD sync remains unverified.</p>
-    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/sentinelops">SentinelOps — advanced AIOps project ↗</a><span>Isolation Forest · dependency-aware incident ranking · approval-gated Kubernetes remediation</span></div>
-    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering">Explore source &amp; runbook ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/actions/workflows/platform-lab.yml">View CI runs ↗</a></div>
-    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/grafana.png">Grafana ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/kubernetes.png">Rollout ↗</a><a class="repo-link" href="https://github.com/ppsudipta/platform-engineering/releases/download/v0.1.0/walkthrough.mp4">Video · 18s ↗</a></div>
-  </div>
-  <details open>
-    <summary>Architecture, evaluation &amp; recovery</summary>
-    <dl>
-      <dt>Delivery</dt><dd>Build and scan an image; use local Kubernetes manifests with non-root execution, read-only filesystem and manual GitOps sync.</dd>
-      <dt>Observability</dt><dd>Compose configuration provisions request rate, failure ratio, handler duration and scrape health; inject synthetic 503 responses and inspect the result before restoring the healthy app.</dd>
-      <dt>Model operations</dt><dd>Rebuild a versioned classifier, apply a held-out evaluation gate and validate an advisory response against the known evidence. LLM output remains a future adapter, not a deployed model.</dd>
-      <dt>Reproduce locally</dt><dd><pre><code>git clone https://github.com/ppsudipta/platform-engineering.git
-cd platform-engineering
-python3 model.py train
-python3 model.py evaluate
-python3 -m unittest discover -s tests -v</code></pre></dd>
-    </dl>
-    <p class="lab-note">The offline commands need only Python 3.10+. Optional container exercises require local tooling and image downloads.</p>
-  </details>
-</article>
-<article class="case" id="lab-release-reliability">
-  <div class="case-top">
-    <p class="eyebrow">Python · HTTP · SRE / Independent lab</p>
-    <h3>Readiness is not reliability</h3>
-    <p>A candidate release can remain ready while real requests fail. This local experiment measures HTTP outcomes, rejects a faulty candidate and verifies recovery after switching back to the stable release.</p>
-    <div class="lab-evidence" aria-label="Reproducible local regression scenario">
-      <div class="lab-evidence-row"><span>Stable baseline</span><strong>20/20 successful</strong></div>
-      <div class="lab-evidence-row" data-result="fail"><span>Faulty candidate</span><strong>17/20 successful</strong></div>
-      <div class="lab-evidence-row"><span>Recovery check</span><strong>20/20 successful</strong></div>
-    </div>
-    <p class="lab-note">Synthetic faults, actual loopback requests. These are lab results, not production metrics.</p>
-    <div class="lab-links"><a href="https://github.com/ppsudipta/release-reliability" class="repo-link" target="_blank" rel="noopener">Run the lab ↗</a><a href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a><a class="repo-link" href="https://github.com/ppsudipta/release-reliability/releases/download/v0.1.0/walkthrough.mp4">Rollback video · 18s ↗</a></div>
-  </div>
-  <details open>
-    <summary>Release gate, trade-off &amp; reproduction</summary>
-    <dl>
-      <dt>Decision</dt><dd>Require a healthy readiness check and at least 95% successful requests in a 20-request sample. On regression, reject the candidate, switch the local service back to stable and measure recovery independently.</dd>
-      <dt>Constraint</dt><dd>A tiny synthetic sample is not a production SLO. Real rollout gates need representative traffic, independent telemetry, latency thresholds and a rollback policy that handles database compatibility.</dd>
-      <dt>Reproduce locally (Python 3.10+)</dt><dd><pre><code>git clone https://github.com/ppsudipta/release-reliability.git
-cd release-reliability
-python3 release_lab.py --scenario regression
-python3 release_lab.py --scenario healthy
-python3 -m unittest discover -s tests -v</code></pre></dd>
-    </dl>
-    <p class="lab-note">No cloud account, paid API, Docker or packages needed.</p>
-  </details>
-</article><article class="case" id="eks-delivery">
-  <div class="case-top">
-    <p class="eyebrow">Amazon EKS · Terraform · Helm</p>
-    <h3>Switch traffic between two releases</h3>
-    <p>How can a team inspect a candidate and reverse a rollout without rebuilding the application?</p>
-    <div class="lab-links"><a class="repo-link" href="https://github.com/ppsudipta/aws-eks-platform">Inspect the EKS design ↗</a><a class="repo-link" href="https://github.com/ppsudipta/aws-eks-platform/actions/workflows/verify.yml">Validation runs ↗</a></div>
-  </div>
-  <details open><summary>Delivery and recovery</summary><dl>
-    <dt>Design</dt><dd>Keep two slots warm. Preview the inactive slot, then switch the live Service selector. Revert the selector to recover.</dd>
-    <dt>Trade-off</dt><dd>Faster reversal costs extra pod capacity. Each slot has its own autoscaler and disruption budget.</dd>
-    <dt>Scope</dt><dd>Terraform tests use a mocked AWS provider. The Helm workflow targets a disposable kind cluster. Managed EKS deployment remains unverified.</dd>
-  </dl></details>
-</article><article class="case" id="lab-aws-network-foundation-terraform"><div class="case-top" id="lab-aws-vpc-terraform-demo"><p class="eyebrow">AWS · Terraform / Independent lab</p><h3>A network that can be reviewed</h3><p>How do you separate public-facing services from private workloads?</p><a href="https://github.com/ppsudipta/aws-network-foundation-terraform" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details open><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Define public and private subnet groups and explicit route table associations. Keep the address plan and security-group boundary inspectable in code.</dd><dt>Constraint</dt><dd>Private egress needs a deliberate NAT or VPC endpoint strategy. The lab does not implement a complete production network or remote state.</dd><dt>Validation commands</dt><dd><pre><code>terraform fmt -check
-terraform validate
-terraform plan</code></pre></dd></dl></details></article><article class="case" id="lab-kubernetes-workload-resilience"><div class="case-top" id="lab-k8s-workload-resilience-demo"><p class="eyebrow">Kubernetes / Independent lab</p><h3>Rollouts without avoidable downtime</h3><p>How do you prevent an unhealthy revision from receiving traffic?</p><a href="https://github.com/ppsudipta/kubernetes-workload-resilience" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use readiness probes, Deployment rolling updates with maxUnavailable: 0 and maxSurge: 1, and controller reconciliation for pod replacement.</dd><dt>Constraint</dt><dd>Extra rollout capacity must exist; probe design and dependency health still matter. Autoscaling needs usable metrics and resource requests.</dd><dt>Validation commands</dt><dd><pre><code>kubectl rollout status deployment/web-demo
-kubectl get pods -l app=web-demo
-kubectl get hpa</code></pre></dd></dl></details></article><article class="case" id="lab-docker-laravel-mysql-cicd"><div class="case-top"><p class="eyebrow">Docker · PHP · MySQL · CI/CD / Independent lab</p><h3>Application delivery is a systems problem</h3><p>How can a multi-service application start reliably and remain diagnosable?</p><a href="https://github.com/ppsudipta/docker-laravel-mysql-cicd" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Separate Nginx, PHP-FPM and MySQL; use dependency health checks and a named database volume; validate the Compose setup in CI.</dd><dt>Constraint</dt><dd>Startup ordering does not replace runtime retries. Persistent volumes are not backups, and the lab is not a complete production deployment pipeline.</dd><dt>Validation commands</dt><dd><pre><code>docker compose ps
-docker compose logs --tail=100
-curl -i http://localhost:8080/</code></pre></dd></dl></details></article><article class="case" id="lab-ansible-linux-baseline"><div class="case-top"><p class="eyebrow">Ansible · Linux · Bash / Independent lab</p><h3>Make configuration repeatable</h3><p>How can a server baseline be reviewed before it is changed?</p><a href="https://github.com/ppsudipta/ansible-linux-baseline" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use declarative package and host-banner tasks, preview changes with check mode, and confirm convergence with a second run.</dd><dt>Constraint</dt><dd>Check mode cannot predict every runtime effect. Real fleet changes need controlled inventories, staged rollout and access management.</dd><dt>Validation commands</dt><dd><pre><code>ansible-playbook -i inventory.ini playbook.yml --check
-bash scripts/health-check.sh</code></pre></dd></dl></details></article><article class="case" id="lab-mysql-backup-triage-toolkit"><div class="case-top"><p class="eyebrow">MySQL · Bash / Independent lab</p><h3>Backups mean recovery, not just files</h3><p>How do you build a database backup and diagnosis workflow?</p><a href="https://github.com/ppsudipta/mysql-backup-triage-toolkit" class="repo-link" target="_blank" rel="noopener">Inspect repository <span aria-hidden="true">↗</span></a></div><details ><summary>Decision, trade-off &amp; testing</summary><dl><dt>Decision</dt><dd>Use compressed logical dumps with a configurable retention window, and triage latency through connection, query and locking evidence.</dd><dt>Constraint</dt><dd>Retention is not off-site durability. Restore tests, protected storage and measured recovery objectives remain future extensions.</dd><dt>Validation commands</dt><dd><pre><code>bash scripts/backup-mysql.sh
-# Restore only into an isolated test database and verify data.</code></pre></dd></dl></details></article></section>
-    <section class="section tech-library" id="reference" aria-labelledby="reference-title"><div class="section-head"><h2 id="reference-title">Architecture &amp; operations library</h2><p>Explore detailed system designs and troubleshooting workflows. These are reference designs and simulated examples—not connected to live production systems.</p></div><div class="module-list"><details class="tech-module" id="architecture" open><summary><span><strong>AWS network & GitOps architecture</strong><span class="module-caption">Inspect traffic, delivery and observability flow.</span></span><span class="module-indicator" aria-hidden="true"></span></summary><div class="technical-module-content">
+    <section class="section tech-library" id="reference" aria-labelledby="reference-title"><div class="section-head"><h2 id="reference-title">Architecture &amp; operations library</h2><p>Explore detailed system designs and troubleshooting workflows. These are reference designs and simulated examples—not connected to live production systems.</p></div><div class="module-list"><details class="tech-module" id="architecture"><summary><span><strong>AWS network & GitOps architecture</strong><span class="module-caption">Inspect traffic, delivery and observability flow.</span></span><span class="module-indicator" aria-hidden="true"></span></summary><div class="technical-module-content">
       <div class="container">
         <div class="section-head section-head-flex">
           <div>
@@ -1367,71 +1474,6 @@ bash scripts/health-check.sh</code></pre></dd></dl></details></article><article 
 <section class="section" id="incident"><div class="section-head"><h2>Incident room</h2><p>A browser-based site reliability engineering (SRE) exercise. Choose a symptom, investigate the evidence, and decide how to mitigate it. All values and incidents are simulated; no live systems are connected.</p></div>
       <div class="exercise"><div class="exercise-head"><h3>Investigate before changing anything.</h3><label for="scenario">Scenario<select id="scenario"><option value="0">Kubernetes rollout</option><option value="1">Database latency</option><option value="2">Private subnet connectivity</option></select></label></div><div class="exercise-content"><p id="symptom">The error rate rises shortly after a new release.</p><div class="metrics" id="metrics"></div><h3 style="font-size:1rem">What would you check first?</h3><div class="choice-list" id="choices"></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p><div class="exercise-evidence" id="evidence" hidden><h3>Investigation result</h3><p id="finding"></p><strong>Mitigation plan</strong><p id="mitigation"></p><pre class="console"><code id="commands"></code></pre><strong>Recovery validation</strong><p id="check"></p></div><div class="exercise-footer"><span>Guided simulation · No actual commands are executed.</span><button class="secondary" type="button" id="reset">Reset scenario</button></div><noscript><p>The interactive exercise requires JavaScript. The engineering case studies remain available above.</p></noscript></div></div>
     </section>
-    <section class="section career-section" id="experience">
-      <div class="career-content">
-        <div class="section-head">
-          <h2>Professional experience</h2><p>From application engineering to cloud infrastructure and delivery automation.</p>
-        </div>
-        <div class="timeline">
-          <div class="timeline-card">
-            <div class="timeline-meta">
-              <div>
-                <h3>DevOps Engineer</h3>
-                <span class="company">WL Digital · Tixstock &amp; TX Trade</span>
-              </div>
-              <span class="period">2026</span>
-            </div>
-            <ul>
-              <li>Owned AWS infrastructure and CI/CD pipelines for <strong>Tixstock</strong> and <strong>TX Trade</strong> (B2B live-events ticketing and travel supply platforms).</li>
-              <li>Provisioned VPC, EC2, RDS, and IAM with <strong>Terraform</strong>; automated Linux server baselines and hardening with <strong>Ansible</strong> and <strong>Bash</strong>.</li>
-              <li>Packaged services with <strong>Docker</strong> and used pipelines to automate testing and deployment in <strong>GitLab CI/CD</strong>.</li>
-              <li>Diagnosed cross-layer bottlenecks across Linux hosts, CI/CD runners, <strong>Laravel</strong> APIs, and <strong>MySQL</strong>.</li>
-            </ul>
-          </div>
-
-          <div class="timeline-card">
-            <div class="timeline-meta">
-              <div>
-                <h3>Senior PHP Developer</h3>
-                <span class="company">i-Serve Malaysia</span>
-              </div>
-              <span class="period">Jun 2019 – May 2025</span>
-            </div>
-            <ul>
-              <li>Built high-volume REST APIs and payment flows for <strong>ZAPP Wallet</strong>, <strong>Pay4U</strong>, and <strong>UPayMe</strong> using <strong>Laravel</strong> and <strong>MySQL</strong>.</li>
-              <li>Managed AWS cloud infrastructure, deployment automation, and release reliability across backend services.</li>
-              <li>Led MySQL schema design, query optimization, and code reviews across a 5–6 engineer backend team.</li>
-            </ul>
-          </div>
-
-          <div class="timeline-card">
-            <div class="timeline-meta">
-              <div>
-                <h3>Senior PHP Developer</h3>
-                <span class="company">Techexactly (Navkiran Infotech)</span>
-              </div>
-              <span class="period">Dec 2017 – May 2019</span>
-            </div>
-            <ul>
-              <li>Managed weekly Agile releases, AWS (EC2, S3) scaling setups, and mentoring for developers and QA.</li>
-            </ul>
-          </div>
-
-          <div class="timeline-card">
-            <div class="timeline-meta">
-              <div>
-                <h3>Software Developer</h3>
-                <span class="company">Crystal Planet Solutions</span>
-              </div>
-              <span class="period">May 2016 – Nov 2017</span>
-            </div>
-            <ul>
-              <li>Delivered PHP/MySQL web applications, API integrations, and structured database schemas.</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
     <section class="section" id="ai"><div class="section-head"><h2>Cloud &amp; AI infrastructure</h2><p>Current learning interests, not claims of production AI or ML engineering experience.</p></div><div class="learning"><article><h3>AIOps and observability</h3><p>Explore AI-assisted incident triage, log analysis, alert correlation and human-reviewed remediation. <a href="#aiops-lab">Try the working local triage lab</a>, with optional Bedrock integration in source.</p></article><article><h3>MLOps &amp; LLMOps</h3><p><a href="#lab-platform">Explore the local model evaluation lab</a>: versioned classifier, held-out evaluation and advisory validation. Generative model deployment and production LLM monitoring remain learning goals.</p></article><article><h3>AWS Bedrock and Lambda</h3><p>Local-first design for a serverless inference workflow: IAM boundaries, log visibility, latency and cost controls. The optional infrastructure example remains undeployed.</p></article><article><h3>DevSecOps &amp; FinOps</h3><p><a href="#lab-platform">Inspect the local platform security configuration</a>: non-root containers, CI scanning and reviewed GitOps changes. Cloud cost controls remain a design topic.</p></article></div></section>
     
     <section class="section education-section" id="education">
@@ -1985,10 +2027,12 @@ return res;`
     let target;
     try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return; }
     if (!target) return;
-    const module = target.closest('details.tech-module');
-    if (module) module.open = true;
-    if (target.classList.contains('case')) {
-      const details = target.querySelector('details');
+    for (let disclosure = target.closest('details'); disclosure; disclosure = disclosure.parentElement.closest('details')) {
+      disclosure.open = true;
+    }
+    const project = target.closest('.case, .flagship-card');
+    if (project) {
+      const details = project.querySelector('details');
       if (details) details.open = true;
     }
     if (target.dataset.play) target.click();
