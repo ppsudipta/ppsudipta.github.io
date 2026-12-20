@@ -34,7 +34,7 @@ The site is published through GitHub Pages from the repository's configured sour
 
 ## Recruiter resources and engineering evidence
 
-- The public CV is a one-page portfolio summary based on existing public career details: `assets/Sudipta_Patra_DevOps_CV.pdf`. It does not publish private CV attachments or invent achievements.
+- The public CV is a one-page portfolio summary based on existing public career details: `assets/Sudipta_Patra_DevOps_Engineer_CV.pdf`. It does not publish private CV attachments or invent achievements.
 - The flagship [local platform engineering lab](https://github.com/ppsudipta/platform-engineering) combines verified Python HTTP/model tests with local container, Kubernetes, GitOps and observability configurations. Runtime verification boundaries are documented.
 - Three standalone technical notes under `notes/` share the portfolio palette and have individual canonical URLs in the sitemap.
 - The website validation workflow checks local page and asset references, anchor uniqueness, accessibility basics and sitemap/canonical consistency. The separate lab workflow runs offline tests, validates monitoring configuration, builds and scans the app image.
