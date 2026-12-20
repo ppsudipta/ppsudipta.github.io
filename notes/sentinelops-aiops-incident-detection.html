@@ -23,17 +23,55 @@
 <meta name="twitter:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
 <script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet","white"].includes(saved)) { document.documentElement.dataset.theme=saved; if (saved==="white") document.querySelector('meta[name="theme-color"]').content="#ffffff"; } } catch (_) {}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"@id":"https://ppsudipta.github.io/notes/sentinelops-aiops-incident-detection.html#article","headline":"AIOps incident detection with Isolation Forest","description":"Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.","url":"https://ppsudipta.github.io/notes/sentinelops-aiops-incident-detection.html","mainEntityOfPage":"https://ppsudipta.github.io/notes/sentinelops-aiops-incident-detection.html","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"image":["https://ppsudipta.github.io/assets/social-preview.png"],"inLanguage":"en","dateModified":"2026-12-21","datePublished":"2026-12-21"}</script>
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/assets/portfolio-base.css">
 <link rel="stylesheet" href="/portfolio-theme.css">
 <link rel="stylesheet" href="/assets/reading.css">
 </head>
 <body class="reading-page">
-<a class="reading-skip" href="#main">Skip to content</a>
-<header class="reading-header"><a class="reading-brand" href="/">Sudipta Patra<span>.</span></a><nav aria-label="Article navigation"><a href="/notes/blog.html">Engineering blog</a><a href="/#projects">Projects</a></nav></header>
-<main id="main" class="reading-main">
-<p class="reading-kicker">SentinelOps · Python · AIOps · Kubernetes · Independent engineering case study</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+    <div class="shell nav">
+      <a class="wordmark" href="/" aria-label="Sudipta Patra, portfolio home">Sudipta Patra<span>.</span></a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-controls="mainNav" aria-expanded="false" aria-label="Open navigation">Menu</button>
+      <nav id="mainNav" aria-label="Main navigation">
+        <a href="/#experience">Experience</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#workflow">Automation</a>
+        <a href="/#aiops-lab">AIOps lab</a>
+        <a href="/#reference">Architecture</a>
+        <a href="/#incident">Incident room</a>
+        <a href="/#ai">AI &amp; cloud</a>
+        <a href="/notes/blog.html" aria-current="location">Blog</a>
+        <a href="/#contact" class="contact-link">Contact</a>
+        <button type="button" class="jump-button" id="jumpOpen" aria-label="Search website sections">Jump <kbd>⌘K</kbd></button>
+      </nav>
+      <details class="theme-picker" id="themePicker" hidden>
+        <summary aria-label="Choose colour theme: Amber"><span class="theme-current-swatch" aria-hidden="true"></span><span>Colour</span></summary>
+        <div class="theme-options" role="group" aria-label="Colour palettes">
+          <button type="button" class="theme-choice" data-theme-choice="amber" aria-pressed="true"><span class="theme-swatch" aria-hidden="true"></span><span>Amber</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="ocean" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Ocean blue</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="emerald" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Emerald</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="violet" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>Violet</span></button>
+          <button type="button" class="theme-choice" data-theme-choice="white" aria-pressed="false"><span class="theme-swatch" aria-hidden="true"></span><span>White</span></button>
+        </div>
+      </details>
+    </div>
+  </header>
+<dialog id="quickJump" class="quick-jump" aria-labelledby="jumpTitle">
+  <div class="jump-head"><h2 id="jumpTitle">Go to a section</h2><button type="button" id="jumpClose" class="secondary" aria-label="Close quick navigation">Close</button></div>
+  <label for="jumpSearch" class="sr-only">Search sections</label>
+  <input id="jumpSearch" type="search" autocomplete="off" placeholder="Search topics, e.g. Kubernetes, AI or experience">
+  <div id="jumpResults" class="jump-links" aria-label="Sections"><a href="/#workflow">Automation workbench</a><a href="/#aiops-lab">AIOps incident triage lab</a><a href="/#projects">Featured engineering projects</a><a href="/#lab-sentinelops">SentinelOps AIOps project</a><a href="/#eks-delivery">Amazon EKS delivery platform</a><a href="/#runtime-evidence">Grafana and Kubernetes runtime evidence</a><a href="/#more-labs">More engineering labs</a><a href="/#reference">Architecture and operations library</a><a href="/#architecture">AWS network and GitOps architecture</a><a href="/#aws-live-flows">System design blueprints</a><a href="/#visual-gallery">Cluster and telemetry lab</a><a href="/#cloud-matrix">Cloud service reference</a><a href="/#playbooks">Diagnostic playbooks</a><a href="/#stack">Engineering capabilities</a><a href="/#incident">Incident simulator</a><a href="/#experience">Professional experience</a><a href="/#ai">AI, MLOps and LLMOps learning</a><a href="/#education">Education and publications</a><a href="/#lab-platform">Platform engineering lab</a><a href="/notes/blog.html">Engineering blog &amp; articles</a><a href="/#notes">Engineering notes preview</a><a href="/#contact">Contact</a></div>
+  <p id="jumpEmpty" hidden>No matching sections.</p>
+</dialog>
+<main id="main" class="shell reading-main article-page">
+<div class="article-breadcrumb"><a href="/notes/blog.html">Engineering blog</a> <span aria-hidden="true">/</span> Article</div>
+<article class="article-column">
+<header class="article-intro"><p class="reading-kicker">SentinelOps · Python · AIOps · Kubernetes · Independent engineering case study</p>
 <h1>AIOps incident detection with Isolation Forest</h1>
 <p>By <a href="/">Sudipta Patra</a> · <time datetime="2026-12-21">21 December 2026</time></p>
-<p class="reading-lead">Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.</p>
+<p class="reading-lead">Explore SentinelOps, a reproducible AIOps project using Isolation Forest, dependency-aware root-cause ranking and approval-gated Kubernetes remediation.</p></header>
 <section><h2>Detect incidents without treating every spike as an outage</h2><p>SentinelOps trains an Isolation Forest for each service using a separate healthy baseline. It combines multivariate anomaly scores with robust per-feature deviation thresholds and a three-sample persistence rule. The service graph models gateway, checkout, payments and database dependencies; the collector validates aligned Prometheus range samples before analysis.</p></section>
 <section><h2>Rank hypotheses, not certainties</h2><p>The ranking considers dependency reachability, onset ordering, downstream impact and anomaly severity. It is designed to make the reasoning inspectable, not to establish causality. For a database-induced failure, an upstream checkout error may be a symptom rather than the initiating fault.</p></section>
 <section><h2>Keep diagnosis separate from remediation</h2><p>A proposed restart enters a SQLite ledger and requires a one-time human approval. Execution defaults to dry-run. An explicit live option is restricted to allowlisted deployments in a disposable kind context; database and gateway actions are rejected. The executor records an uncertain outcome for human review rather than blindly retrying.</p></section>
@@ -43,7 +81,10 @@
 <p class="reading-source"><a href="https://github.com/ppsudipta/sentinelops">Inspect source code and reproduce the project →</a> · <a href="https://github.com/ppsudipta/sentinelops/actions/runs/50505856810">Verification evidence</a> · <a href="/#lab-sentinelops">View portfolio project</a></p>
 <aside class="reading-related" aria-labelledby="related"><h2 id="related">Related engineering notes</h2><a href="/notes/observe-before-rollback.html">Observe before rolling back</a>
 <a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a><a href="/notes/blog.html">Browse the engineering blog</a></aside>
+</article>
 </main>
-<footer class="reading-footer"><a href="/">Sudipta Patra · Engineering portfolio</a><a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>Download CV (PDF)</a></footer>
+<footer class="shell footer">Sudipta Patra · <a href="/">Engineering portfolio</a> · <a href="/#reference">Architecture library</a> · <a href="/notes/blog.html">Engineering blog</a> · <a href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>CV (PDF)</a></footer>
+<script src="/assets/theme-picker.js" defer></script>
+<script src="/assets/site-navigation.js" defer></script>
 </body>
 </html>

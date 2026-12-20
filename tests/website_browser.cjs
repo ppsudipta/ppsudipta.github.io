@@ -176,10 +176,29 @@ const server = http.createServer((req, res) => {
     await page.locator('#themePicker summary').click();
     await page.locator('[data-theme-choice="ocean"]').click();
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'ocean');
+    const homeNav = await page.locator('#mainNav a').evaluateAll(links => links.map(link => link.getAttribute('href')));
+    assert(homeNav.includes('/notes/blog.html'));
+    const homeHeader = await page.locator('.site-header').evaluate(el => getComputedStyle(el).backgroundColor);
+    const homeFooter = await page.locator('.footer').innerText();
     for (const slug of ['blog', 'release-gates', 'observe-before-rollback', 'ml-release-contract', 'sentinelops-aiops-incident-detection', 'aws-eks-blue-green-delivery', 'kubernetes-prometheus-grafana-observability']) {
       await page.goto(url + '/notes/' + slug + '.html', { waitUntil: 'domcontentloaded' });
       assert.equal(await page.locator('html').getAttribute('data-theme'), 'ocean');
       assert(await page.locator('h1').isVisible());
+      assert.deepEqual(await page.locator('#mainNav a').evaluateAll(links => links.map(link => link.getAttribute('href'))), homeNav);
+      assert.equal(await page.locator('.site-header').evaluate(el => getComputedStyle(el).backgroundColor), homeHeader);
+      assert.equal(await page.locator('.footer').innerText(), homeFooter);
+      assert(await page.locator('#themePicker summary').isVisible());
+      await page.locator('#navToggle').click();
+      assert(await page.locator('#mainNav a[href="/notes/blog.html"]').isVisible());
+      await page.locator('#navToggle').click();
+      if (slug === 'blog') {
+        assert.equal(await page.locator('.blog-grid article').count(), 6);
+        await page.locator('#themePicker summary').click();
+        await page.locator('[data-theme-choice="white"]').click();
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'white');
+        await page.locator('#themePicker summary').click();
+        await page.locator('[data-theme-choice="ocean"]').click();
+      }
       assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= 391);
     }
     await page.goto(url, { waitUntil: 'domcontentloaded' });
