@@ -671,3 +671,9 @@ a:hover { color:var(--accent-light); }
 .engineering-walkthrough video { display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:contain; background:#151615; }
 .engineering-walkthrough figcaption { display:flex; flex-direction:column; gap:5px; padding:12px 14px; }
 .engineering-walkthrough figcaption span { font-size:.85rem; color:var(--muted); }
+
+.evidence-playback { border:1px solid var(--line); background:var(--paper); border-radius:3px; margin:14px 0; }
+.evidence-playback > summary { cursor:pointer; color:var(--accent); font-weight:650; padding:12px 14px; }
+.evidence-playback > summary:hover { background:var(--surface); }
+.evidence-playback > summary:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+.evidence-playback .engineering-walkthrough { margin:0; border:0; border-top:1px solid var(--line); border-radius:0; }
