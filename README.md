@@ -54,3 +54,7 @@ No paid cloud or AI API is required for the portfolio or the offline lab. Option
 - Canonical public portfolio: https://ppsudipta.github.io/
 - [XML sitemap](https://ppsudipta.github.io/sitemap.xml) and [crawler rules](https://ppsudipta.github.io/robots.txt).
 - The root IndexNow public verification file enables ownership-validated change notifications for the portfolio host. It is intentionally public; it is not an API secret. Submit only URLs that have changed after deployment via [IndexNow](https://www.indexnow.org/documentation). Search engine indexing is not guaranteed.
+
+## Public credential synchronization
+
+The [credentials page](https://ppsudipta.github.io/credentials.html) and homepage preview show public, accepted Credly badges from the GitHub profile repository's [validated JSON snapshot](https://github.com/ppsudipta/ppsudipta/blob/main/credly/badges.json). The profile's daily GitHub Actions workflow maintains the shared snapshot. The site ships an initial verified HTML snapshot for search/readability and refreshes it at page load; it retains a valid saved snapshot on feed failure. No API key or Pages redeployment is required for subsequent badge updates.

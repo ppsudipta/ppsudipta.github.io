@@ -29,6 +29,9 @@ const server = http.createServer((req, res) => {
     page.on('pageerror', error => errors.push(error.message));
     // External icon delivery is outside the portfolio's control; keep the smoke test independent.
     await page.route('https://cdn.jsdelivr.net/**', route => route.abort());
+    const credentialSnapshot = {"version":1,"profile":"https://www.credly.com/users/ppsudipta","updated_at":"2026-12-22","badges":[{"id":"3e2bf0f1-8101-4d73-a32d-ffc5f3c1aaf6","name":"Create Your First Gemini Application","issuer":"Google Cloud","issued_at":"2026-12-21","expires_at":null,"category":"Validation","level":"Foundational","image_url":"https://images.credly.com/images/2cbe3a92-3a2b-45df-aeab-be58097fdf5f/blob","verification_url":"https://www.credly.com/badges/3e2bf0f1-8101-4d73-a32d-ffc5f3c1aaf6/public_url"},{"id":"ad8a1074-f00b-436e-9c48-845b5af4e26e","name":"AWS Educate Introduction to Generative AI - Training Badge","issuer":"Amazon Web Services Training and Certification","issued_at":"2026-11-07","expires_at":null,"category":"Learning","level":null,"image_url":"https://images.credly.com/images/e50c657a-edd9-4c93-b1cf-2b6634b54abf/blob","verification_url":"https://www.credly.com/badges/ad8a1074-f00b-436e-9c48-845b5af4e26e/public_url"},{"id":"28578973-0fbb-4b0a-8abc-7fe6a0ddb91c","name":"AWS Educate Machine Learning Foundations - Training Badge","issuer":"Amazon Web Services Training and Certification","issued_at":"2026-11-07","expires_at":null,"category":"Learning","level":null,"image_url":"https://images.credly.com/images/247efe36-9fa6-4209-ad56-0fd522283872/blob","verification_url":"https://www.credly.com/badges/28578973-0fbb-4b0a-8abc-7fe6a0ddb91c/public_url"},{"id":"954e1884-304a-4920-86a9-becf27f0bd5d","name":"AWS Educate Introduction to Cloud 101 - Training Badge","issuer":"Amazon Web Services Training and Certification","issued_at":"2026-10-31","expires_at":null,"category":"Learning","level":null,"image_url":"https://images.credly.com/images/e51a8579-188d-4363-8ed1-12ad164ef57b/blob","verification_url":"https://www.credly.com/badges/954e1884-304a-4920-86a9-becf27f0bd5d/public_url"}]};
+    const credentialFeed = 'https://raw.githubusercontent.com/ppsudipta/ppsudipta/main/credly/badges.json';
+    await page.route(credentialFeed, route => route.fulfill({json: credentialSnapshot}));
     const url = 'http://127.0.0.1:' + server.address().port;
     await page.goto(url, { waitUntil: 'domcontentloaded' });
     assert(await page.locator('#lab-platform').count());
@@ -226,6 +229,28 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('html').getAttribute('data-theme'), 'amber');
     assert.equal(await page.locator('body').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(23, 22, 19)');
     assert.deepEqual(errors, []);
+    // Verify a newly issued credential appears automatically and shares navigation.
+    credentialSnapshot.badges.unshift({"id":"00000000-0000-4000-8000-000000000001","name":"Synthetic CI test credential","issuer":"Google Cloud","issued_at":"2026-12-21","expires_at":null,"category":"Validation","level":"Foundational","image_url":"https://images.credly.com/images/2cbe3a92-3a2b-45df-aeab-be58097fdf5f/blob","verification_url":"https://www.credly.com/badges/00000000-0000-4000-8000-000000000001/public_url"});
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(url + '/credentials.html', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('[data-credential-status]').textContent.includes('Credential snapshot'));
+    assert.equal(await page.locator('.credential-card').count(), 5);
+    assert(await page.getByRole('heading',{name:'Synthetic CI test credential'}).isVisible());
+    assert.deepEqual(await page.locator('#mainNav a').evaluateAll(links => links.map(link => link.getAttribute('href'))), homeNav);
+    assert(await page.locator('#themePicker summary').isVisible());
+    assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= 391);
+    await page.setViewportSize({ width: 1440, height: 900 });
+    assert((await page.evaluate(() => document.documentElement.scrollWidth)) <= 1441);
+    // Simulate a failed fetch; the previous list remains visible.
+    await page.unroute(credentialFeed);
+    await page.route(credentialFeed, route => route.abort());
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => document.querySelector('[data-credential-status]').textContent.includes('Showing saved credentials'));
+    assert.equal(await page.locator('.credential-card').count(), 5);
+    assert(await page.getByRole('heading',{name:'Synthetic CI test credential'}).isVisible());
+    // The homepage stays concise with only three featured credentials.
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+    assert.equal(await page.locator('#credentials .credential-card').count(), 3);
     console.log('PASS: nine viewport widths; compact project evidence in Amber and White; recruiter PDF; all notes; theme persistence; no JavaScript exceptions.');
   } finally {
     if (browser) await browser.close();

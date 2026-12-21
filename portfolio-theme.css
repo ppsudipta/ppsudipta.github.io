@@ -677,3 +677,5 @@ a:hover { color:var(--accent-light); }
 .evidence-playback > summary:hover { background:var(--surface); }
 .evidence-playback > summary:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
 .evidence-playback .engineering-walkthrough { margin:0; border:0; border-top:1px solid var(--line); border-radius:0; }
+
+@media(min-width:1241px) and (max-width:1350px) { .nav nav { gap:11px; } .nav { gap:12px; } }
