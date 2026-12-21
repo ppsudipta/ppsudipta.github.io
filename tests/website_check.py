@@ -8,7 +8,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGIN = "https://ppsudipta.github.io"
-PAGES = [ROOT / "index.html", *sorted((ROOT / "notes").glob("*.html"))]
+PAGES = [ROOT / "index.html", ROOT / "credentials.html", *sorted((ROOT / "notes").glob("*.html"))]
 errors = []
 
 
