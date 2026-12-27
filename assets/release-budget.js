@@ -1,4 +1,4 @@
-// Nearest-rank p95 and integer success comparison, matching Release Check.
+// Nearest-rank p95 and integer success comparison, matching HTTP Release Gate.
 (() => {
   const root = document.getElementById('release-budget');
   const get = id => root.querySelector('#' + id);

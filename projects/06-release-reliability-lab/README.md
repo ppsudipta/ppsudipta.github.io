@@ -1,6 +1,6 @@
 # Release reliability gate — a local SRE lab
 
-> This directory preserves the original portfolio version. For current code, tests and setup instructions, see [release-reliability](https://github.com/ppsudipta/release-reliability).
+> This directory preserves the original portfolio version. For current code, tests and setup instructions, see [HTTP Release Gate](https://github.com/ppsudipta/HTTP-Release-Gate).
 
 An independent, reproducible experiment: readiness probes alone cannot tell us whether a release is serving successful requests. This lab uses a **real HTTP server bound to 127.0.0.1**, scripted synthetic failures and a small request-success gate. It needs only Python 3.10+ and never calls AWS, a hosted API or a model.
 
@@ -17,10 +17,10 @@ An independent, reproducible experiment: readiness probes alone cannot tell us w
 From the repository root:
 
 ```bash
-git clone https://github.com/ppsudipta/release-reliability.git
-cd release-reliability
-python3 release_lab.py --scenario regression
-python3 release_lab.py --scenario healthy
+git clone https://github.com/ppsudipta/HTTP-Release-Gate.git
+cd HTTP-Release-Gate
+python3 -m http_release_gate.lab --scenario regression
+python3 -m http_release_gate.lab --scenario healthy
 python3 -m unittest discover -s tests -v
 ```
 
