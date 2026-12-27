@@ -28,7 +28,7 @@ jobs:
           echo "PORTFOLIO_PID=$!" >> "$GITHUB_ENV"
           curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:18881/ >/dev/null
       - name: Check the homepage and release guide over HTTP
-        uses: ppsudipta/release-reliability@35d01baca86c4e203d42fb1cd2f062a513b42315 # v0.4.1
+        uses: ppsudipta/HTTP-Release-Gate@b29cf7ddb855b6df922c9a033491d29c394f7172 # v0.5.1
         timeout-minutes: 2
         with:
           port: '18881'
