@@ -109,7 +109,7 @@
   <p id="budget-caption"></p>
   <p>Adapt the port, routes and JSON key to your service.</p>
   <code id="budget-command"></code>
-  <div class="budget-links"><a href="https://github.com/ppsudipta/release-reliability/releases/download/v0.4.0/release-check.pyz">Download Release Check</a> <a href="https://github.com/ppsudipta/release-reliability#github-actions">Use the GitHub Action</a> <button type="button">Reset example</button></div>
+  <div class="budget-links"><a href="https://github.com/ppsudipta/release-reliability/releases/download/v0.4.0/release-check.pyz">Download Release Check</a> <a href="https://github.com/marketplace/actions/http-release-gate-by-sudipta">Use the GitHub Action</a> <button type="button">Reset example</button></div>
 </section>
 <section><h2>Why 20 successful responses can still block a release</h2>
 <p>My CI test sends 20 requests with a 250 ms p95 limit. On the slow route, requests 6 and 17 wait 400 ms before sending the body. Every response returns 200 and contains the expected JSON key. Ordered fastest to slowest, request 19 exceeds the time budget. The pipeline sees exit code 1.</p>
