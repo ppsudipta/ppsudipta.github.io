@@ -129,6 +129,7 @@ const server = http.createServer((req, res) => {
     assert.equal(await page.locator('#contact a[href="mailto:ppsudipta@gmail.com"]').count(), 2);
     assert.equal(await page.locator('#more-labs').evaluate(el => el.open), false);
     assert.equal(await page.locator('#earlier-career').evaluate(el => el.open), false);
+    assert(await page.locator('#release-check a[href*=release-budget]').isVisible());
     await page.locator('#more-labs > summary').click();
     assert(await page.locator('#lab-release-reliability').isVisible());
     assert.equal(await page.locator('a[href$="walkthrough.mp4"]').count(), 0, 'No download-only walkthrough links');
@@ -194,6 +195,20 @@ const server = http.createServer((req, res) => {
       await page.locator('#navToggle').click();
       assert(await page.locator('#mainNav a[href="/notes/blog.html"]').isVisible());
       await page.locator('#navToggle').click();
+      if (slug === 'release-gates') {
+        const decision = page.locator('#budget-result');
+        assert.match(await decision.innerText(), /^BLOCK.*p95 exceeds/);
+        await page.locator('#observed-p95').fill('250');
+        await page.locator('#error-count').fill('1');
+        assert.match(await decision.innerText(), /^PASS.*19\/20/);
+        await page.locator('#error-count').fill('2');
+        assert.match(await decision.innerText(), /^BLOCK.*need at least 19/);
+        await page.locator('#sample-count').fill('1');
+        assert.equal(await page.locator('#budget-command').innerText(), '');
+        await page.locator('#release-budget button').click();
+        assert.match(await page.locator('#budget-command').innerText(), /--samples 20 --min-pct 95 --max-p95-ms 250/);
+        assert.equal(await page.locator('#budget-strip span').count(), 20);
+      }
       if (slug === 'blog') {
         assert.equal(await page.locator('.blog-grid article').count(), 6);
         await page.locator('#themePicker summary').click();
