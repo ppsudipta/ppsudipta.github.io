@@ -4,29 +4,49 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kubernetes readiness and CI/CD release gates | Sudipta Patra</title>
-<meta name="description" content="A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.">
+<meta name="description" content="A ready service can still return slow or invalid responses. Calculate a release threshold and generate a command to check your API in CI.">
 <link rel="canonical" href="https://ppsudipta.github.io/notes/release-gates.html">
 <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#171613">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Kubernetes readiness and CI/CD release gates | Sudipta Patra">
-<meta property="og:description" content="A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.">
+<meta property="og:description" content="A ready service can still return slow or invalid responses. Calculate a release threshold and generate a command to check your API in CI.">
 <meta property="og:url" content="https://ppsudipta.github.io/notes/release-gates.html">
 <meta property="og:image" content="https://ppsudipta.github.io/assets/social-preview.png">
 <meta property="og:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
 <meta property="og:site_name" content="Sudipta Patra">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Kubernetes readiness and CI/CD release gates | Sudipta Patra">
-<meta name="twitter:description" content="A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.">
+<meta name="twitter:description" content="A ready service can still return slow or invalid responses. Calculate a release threshold and generate a command to check your API in CI.">
 <meta name="twitter:image" content="https://ppsudipta.github.io/assets/social-preview.png">
 <meta name="twitter:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
 <script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet","white"].includes(saved)) { document.documentElement.dataset.theme=saved; if (saved==="white") document.querySelector('meta[name="theme-color"]').content="#ffffff"; } } catch (_) {}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"@id":"https://ppsudipta.github.io/notes/release-gates.html#article","headline":"Readiness is not a release gate","description":"A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.","url":"https://ppsudipta.github.io/notes/release-gates.html","mainEntityOfPage":"https://ppsudipta.github.io/notes/release-gates.html","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"image":["https://ppsudipta.github.io/assets/social-preview.png"],"inLanguage":"en","dateModified":"2026-12-21"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"@id":"https://ppsudipta.github.io/notes/release-gates.html#article","headline":"Readiness is not a release gate","description":"A ready service can still return slow or invalid responses. Calculate a release threshold and generate a command to check your API in CI.","url":"https://ppsudipta.github.io/notes/release-gates.html","mainEntityOfPage":"https://ppsudipta.github.io/notes/release-gates.html","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"image":["https://ppsudipta.github.io/assets/social-preview.png"],"inLanguage":"en","dateModified":"2026-12-27"}</script>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/assets/portfolio-base.css">
 <link rel="stylesheet" href="/portfolio-theme.css">
 <link rel="stylesheet" href="/assets/reading.css">
+<style>
+#release-budget{scroll-margin-top:110px;padding:clamp(14px,3vw,28px);background:var(--paper);border:1px solid var(--line);border-top:3px solid var(--accent)}
+#release-budget[hidden]{display:none}
+#release-budget .reading-kicker{font:600 .8rem/1.5 var(--mono);color:var(--accent)}
+.budget-inputs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:14px;margin:20px 0}
+.budget-inputs label{font-size:.84rem;color:var(--ink)}
+.budget-inputs input{display:block;box-sizing:border-box;width:100%;padding:10px;margin-top:5px;background:var(--bg);color:var(--ink);border:1px solid var(--border-strong);font:1rem var(--mono)}
+.budget-inputs input:focus-visible{outline:2px solid var(--accent)}
+#budget-result{display:block;font:600 1rem/1.6 var(--mono);color:var(--accent)}
+#budget-result[data-pass=true]{color:var(--success)}
+#budget-strip{display:flex;gap:2px;margin:12px 0}
+#budget-strip span{height:14px;flex:1;background:var(--success)}
+#budget-strip .miss{background:var(--accent);height:7px}
+#budget-command{display:block;padding:14px;background:var(--code);color:var(--code-ink);font:.88rem/1.7 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;user-select:all}
+#budget-command:empty{display:none}
+.budget-links{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin-top:18px}
+.budget-links a{text-decoration:underline;color:var(--accent)}
+.budget-links button{background:transparent;color:var(--ink);border:1px solid var(--line);padding:9px 12px;cursor:pointer}
+</style>
+<script src="/assets/release-budget.js" defer></script>
 </head>
 <body class="reading-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -71,10 +91,33 @@
 <article class="article-column">
 <header class="article-intro"><p class="reading-kicker">Kubernetes, CI/CD and SRE</p>
 <h1>Readiness is not a release gate</h1>
-<p>By <a href="/">Sudipta Patra</a> · Updated <time datetime="2026-12-21">21 December 2026</time></p>
-<p class="reading-lead">A release can be ready and still fail requests. A small local fault-injection experiment shows why readiness and user-facing signals should be evaluated together.</p></header>
-<section><h2>Separate process health from delivery success</h2><p>Readiness answers whether the workload should receive traffic. A release gate asks a different question: whether the candidate is serving successful requests without unacceptable latency or errors. A passing probe alone cannot answer that.</p></section><section><h2>Make the failure observable</h2><p>The release reliability lab uses an actual loopback HTTP service and a synthetic candidate that returns three HTTP 503 responses in a 20-request window. The expected candidate result is 17/20 successful requests; the known-good baseline and recovery are 20/20. The release is rejected when its request-success ratio falls below 95%. These numbers describe the lab scenario, not service availability.</p></section><section><h2>Make rollback a deliberate decision</h2><p>Pause promotion first. Inspect readiness, candidate error ratio, sample size and deployment changes. If the failure is attributable to the candidate, return to a known-good release and measure a fresh window. Database migrations, queues and external side effects may make an application rollback insufficient.</p></section><section><h2>What a stronger system needs</h2><p>Use representative traffic, baseline comparison, minimum request volume, latency percentiles, explicit rollback policy and independently collected telemetry. A short deterministic sample is useful for testing control logic, not establishing a long-term SLO.</p></section>
-<p class="reading-source"><a href="https://github.com/ppsudipta/ppsudipta.github.io/tree/main/projects/06-release-reliability-lab">Inspect the lab and reproduce the experiment →</a></p>
+<p>By <a href="/">Sudipta Patra</a> · Updated <time datetime="2026-12-27">27 December 2026</time></p>
+<p class="reading-lead">A ready service can still return slow or invalid responses. Calculate a release threshold and generate a command to check your API in CI.</p></header>
+<section id="release-budget" hidden aria-labelledby="budget-heading">
+  <p class="reading-kicker">Release Check · policy calculator</p>
+  <h2 id="budget-heading">Would this build pass?</h2>
+  <p>Assume readiness passed. Set the measured results and limits to generate a command for your API. The calculator runs in your browser and sends no requests to your service.</p>
+  <div class="budget-inputs">
+    <label>Requests<input id="sample-count" type="number" required min="1" max="100" value="20"></label>
+    <label>Errors<input id="error-count" type="number" required min="0" max="20" value="0"></label>
+    <label>Measured p95 (ms)<input id="observed-p95" type="number" required min="0" step="any" value="400"></label>
+    <label>Min. success (%)<input id="success-minimum" type="number" required min="1" max="100" value="95"></label>
+    <label>Max. p95 (ms)<input id="limit-p95" type="number" required min="1" max="60000" value="250"></label>
+  </div>
+  <output id="budget-result" aria-live="polite"></output>
+  <div id="budget-strip" aria-hidden="true"></div>
+  <p id="budget-caption"></p>
+  <p>Adapt the port, routes and JSON key to your service.</p>
+  <code id="budget-command"></code>
+  <div class="budget-links"><a href="https://github.com/ppsudipta/release-reliability/releases/download/v0.4.0/release-check.pyz">Download Release Check</a> <a href="https://github.com/ppsudipta/release-reliability#github-actions">Use the GitHub Action</a> <button type="button">Reset example</button></div>
+</section>
+<section><h2>Why 20 successful responses can still block a release</h2>
+<p>My CI test sends 20 requests with a 250 ms p95 limit. On the slow route, requests 6 and 17 wait 400 ms before sending the body. Every response returns 200 and contains the expected JSON key. Ordered fastest to slowest, request 19 exceeds the time budget. The pipeline sees exit code 1.</p>
+<p><a href="https://github.com/ppsudipta/release-reliability/releases/download/v0.4.0/slow.json">Inspect the measured CI timings</a> or <a href="https://github.com/ppsudipta/release-reliability/blob/v0.4.0/tools/ci_service.py">read the test service</a>. The delay is intentional. Real thresholds should come from a known-good build on a comparable runner.</p></section>
+<section><h2>What to do when the check fails</h2>
+<p>Hold promotion. First check whether the service started and the readiness path is correct. If the API returns a login page, inspect the authentication route and the expected JSON response. If p95 alone fails, compare request durations with the previous build on the same runner. Look for a cold cache, a slow dependency or a code change before widening the limit.</p>
+<p>Release Check runs against a local port. It cannot measure external network latency, control Kubernetes traffic or reverse a database migration. Keep live monitoring and a recovery plan in your deployment process.</p></section>
+<p class="reading-source"><a href="https://github.com/ppsudipta/release-reliability">View Release Check on GitHub →</a> · <a href="https://github.com/ppsudipta/release-reliability/releases/tag/v0.4.0">Downloads and checksums</a></p>
 <aside class="reading-related" aria-labelledby="related"><h2 id="related">More engineering notes</h2><a href="/notes/observe-before-rollback.html">Observe before rolling back</a><a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a><a href="/notes/aws-eks-blue-green-delivery.html">Related project case study</a><a href="/notes/blog.html">Browse the engineering blog</a></aside>
 </article>
 </main>

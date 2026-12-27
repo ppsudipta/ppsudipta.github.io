@@ -296,6 +296,28 @@ python3 -m unittest discover -s tests -v</code></pre></dd>
   </details>
 </article>
 
+      <article class="case" id="release-check">
+        <div class="case-top">
+          <p class="eyebrow">Open source · CI/CD · Python</p>
+          <h3>Release Check</h3>
+          <p>Would you ship a build if every request returned HTTP 200, but two out of twenty were too slow? Check API responses, error rate and p95 latency before promotion. Run it as a GitHub Action or a single Python file.</p>
+          <div class="lab-links">
+            <a class="repo-link" href="/notes/release-gates.html#release-budget">Calculate a release policy →</a>
+            <a class="repo-link" href="https://github.com/ppsudipta/release-reliability">View on GitHub ↗</a>
+            <a class="repo-link" href="https://github.com/ppsudipta/release-reliability/releases/tag/v0.4.0">Download v0.4.0 ↗</a>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">CI evidence · controlled 400 ms delay</p>
+          <div class="lab-evidence">
+            <div class="lab-evidence-row"><span>Valid responses</span><strong>20 of 20</strong></div>
+            <div class="lab-evidence-row"><span>Requests over 250 ms</span><strong>2 of 20</strong></div>
+            <div class="lab-evidence-row" data-result="fail"><span>Release decision</span><strong>Block</strong></div>
+          </div>
+          <a class="repo-link" href="https://github.com/ppsudipta/release-reliability/releases/download/v0.4.0/slow.json">Inspect the timing report ↗</a>
+        </div>
+      </article>
+
       <details class="portfolio-disclosure more-labs" id="more-labs">
         <summary>Explore more engineering labs · release reliability, Terraform, Kubernetes, Docker, Ansible &amp; MySQL</summary>
         <div class="disclosure-content">
@@ -317,7 +339,7 @@ python3 -m unittest discover -s tests -v</code></pre></dd>
       </video>
       <figcaption><strong>Recorded local HTTP exercise · 41 seconds</strong><span>Watch actual requests, the failed candidate and verified rollback. No audio; outcomes are visible on screen. <a href="https://github.com/ppsudipta/release-reliability/actions/runs/50617971208">Recording and CI provenance ↗</a></span></figcaption>
     </figure>
-    <div class="lab-links"><a href="https://github.com/ppsudipta/release-reliability" class="repo-link" target="_blank" rel="noopener">Run the lab ↗</a><a href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a><a class="repo-link" href="https://github.com/ppsudipta/release-reliability/releases/tag/v0.1.0">Measured results &amp; provenance ↗</a><a class="ci-badge" href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" aria-label="Release reliability workflow runs"><img src="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml/badge.svg?branch=main" alt="Release reliability main-branch CI status" height="20" decoding="async" loading="lazy"></a></div>
+    <div class="lab-links"><a href="https://github.com/ppsudipta/release-reliability" class="repo-link" target="_blank" rel="noopener">View Release Check ↗</a><a href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" class="repo-link" target="_blank" rel="noopener">CI test runs ↗</a><a class="repo-link" href="https://github.com/ppsudipta/release-reliability/releases/tag/v0.1.0">Measured results &amp; provenance ↗</a><a class="ci-badge" href="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml" aria-label="Release reliability workflow runs"><img src="https://github.com/ppsudipta/release-reliability/actions/workflows/release-reliability-tests.yml/badge.svg?branch=main" alt="Release reliability main-branch CI status" height="20" decoding="async" loading="lazy"></a></div>
   </div>
   <details>
     <summary>Release gate, trade-off &amp; reproduction</summary>
