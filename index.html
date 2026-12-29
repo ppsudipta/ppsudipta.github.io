@@ -93,7 +93,7 @@
           <img src="profile.jpg" width="84" height="84" alt="Sudipta Patra" onerror="this.onerror=null;this.src='https://github.com/ppsudipta.png'">
         </div>
         <div class="masthead-bottom">
-          <p class="masthead-summary">I bring AWS infrastructure, Docker, Kubernetes, Linux and Git-based delivery experience from six years at i-Serve Malaysia, followed by Terraform, Ansible and CI/CD ownership at Tixstock. I created and maintain <a href="#release-check">HTTP Release Gate</a>, an open-source tool that checks APIs before deployment. My other projects cover EKS, GitOps, observability and AIOps. I’m also learning GCP. <a href="#stack">Explore engineering capabilities</a>.</p>
+          <p class="masthead-summary">I bring AWS infrastructure, Docker, Kubernetes, Linux and Git-based delivery experience from six years at i-Serve Malaysia, followed by Terraform, Ansible and CI/CD ownership at Tixstock. I created and maintain <a href="#release-check">HTTP Release Gate</a>, an open-source tool that reviews release policy changes and checks local APIs in CI. My other projects cover EKS, GitOps, observability and AIOps. I’m also learning GCP. <a href="#stack">Explore engineering capabilities</a>.</p>
           <div class="hero-links">
             <a class="primary" href="#projects">Engineering work <span aria-hidden="true">→</span></a>
             <a class="secondary-link" href="/assets/Sudipta_Patra_DevOps_Engineer_CV.pdf" download>CV (PDF)</a>
@@ -300,21 +300,21 @@ python3 -m unittest discover -s tests -v</code></pre></dd>
         <div class="case-top">
           <p class="eyebrow">Open source · Creator &amp; Maintainer · CI/CD · Python</p>
           <h3>HTTP Release Gate</h3>
-          <p>Would you ship a build if every request returned HTTP 200, but two out of twenty were too slow? Check API responses, error rate and p95 latency before promotion. Run it as a GitHub Action or install the CLI with <code>pipx install http-release-gate</code>.</p>
+          <p>Would a change to a release rule let a previously blocked build pass? Replay fixed k6 evidence against two policies, reproduce policy weaknesses, or check local API responses, error rate and latency in CI. Install the CLI with <code>pipx install http-release-gate</code>.</p>
           <div class="lab-links">
-            <a class="repo-link" href="/notes/release-gates.html#release-budget">Calculate a release policy →</a>
+            <a class="repo-link" href="/http-release-gate.html">Explore the policy review and interactive demo →</a>
             <a class="repo-link" href="https://github.com/ppsudipta/HTTP-Release-Gate">View on GitHub ↗</a>
             <a class="repo-link" href="https://pypi.org/project/http-release-gate/">Install from PyPI ↗</a>
           </div>
         </div>
         <div>
-          <p class="eyebrow">CI evidence · controlled 400 ms delay</p>
+          <p class="eyebrow">Recorded checkout fixture · same evidence, changed rules</p>
           <div class="lab-evidence">
-            <div class="lab-evidence-row"><span>Valid responses</span><strong>20 of 20</strong></div>
-            <div class="lab-evidence-row"><span>Requests over 250 ms</span><strong>2 of 20</strong></div>
-            <div class="lab-evidence-row" data-result="fail"><span>Release decision</span><strong>Block</strong></div>
+            <div class="lab-evidence-row"><span>Recorded p99</span><strong>751.05 ms</strong></div>
+            <div class="lab-evidence-row" data-result="fail"><span>Original policy · 400 ms p99</span><strong>Block</strong></div>
+            <div class="lab-evidence-row" data-result="pass"><span>Proposed policy · p99 removed</span><strong>Pass</strong></div>
           </div>
-          <a class="repo-link" href="https://github.com/ppsudipta/HTTP-Release-Gate/releases/download/v0.4.0/slow.json">Inspect the timing report ↗</a>
+          <a class="repo-link" href="https://github.com/ppsudipta/HTTP-Release-Gate/blob/v1.1.0/docs/policy-review.md">Reproduce the recorded example ↗</a>
         </div>
       </article>
 
