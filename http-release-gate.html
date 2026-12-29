@@ -3,32 +3,39 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HTTP Release Gate | Interactive CI demo</title>
-<meta name="description" content="Explore 20 simulated API responses. See how a login page or slow requests affect a CI release check, then copy a command for your own API.">
+<title>HTTP Release Gate | Release policy review and CI validation</title>
+<meta name="description" content="Review release policy changes against fixed k6 evidence, explore a recorded checkout example, and try an interactive local HTTP gate simulation.">
 <link rel="canonical" href="https://ppsudipta.github.io/http-release-gate.html">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:type" content="website">
-<meta property="og:title" content="HTTP Release Gate | Interactive CI demo">
-<meta property="og:description" content="See when a login page or slow API responses block a deployment. Try 20 simulated requests and adjust the p95 limit.">
+<meta property="og:title" content="HTTP Release Gate | Release policy review and CI validation">
+<meta property="og:description" content="Review release policy changes against fixed k6 evidence, explore a recorded checkout example, and try an interactive local HTTP gate simulation.">
 <meta property="og:url" content="https://ppsudipta.github.io/http-release-gate.html">
-<meta property="og:image" content="https://raw.githubusercontent.com/ppsudipta/HTTP-Release-Gate/main/docs/latency.png">
-<meta property="og:image:alt" content="Two HTTP checks compared against a 250 ms p95 limit">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HTTP Release Gate | Interactive CI demo">
-<meta name="twitter:description" content="See when a login page or slow API responses block a deployment. Try 20 simulated requests and adjust the p95 limit.">
-<meta name="twitter:image" content="https://raw.githubusercontent.com/ppsudipta/HTTP-Release-Gate/main/docs/latency.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"HTTP Release Gate | Interactive CI demo","description":"See when a login page or slow API responses block a deployment. Try 20 simulated requests and adjust the p95 limit.","url":"https://ppsudipta.github.io/http-release-gate.html"}</script>
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="HTTP Release Gate | Release policy review and CI validation">
+<meta name="twitter:description" content="Review release policy changes against fixed k6 evidence, explore a recorded checkout example, and try an interactive local HTTP gate simulation.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"HTTP Release Gate | Release policy review and CI validation","description":"Review release policy changes against fixed k6 evidence, explore a recorded checkout example, and try an interactive local HTTP gate simulation.","url":"https://ppsudipta.github.io/http-release-gate.html"}</script>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f5f5ee;color:#142d2c;font:16px/1.5 system-ui,sans-serif}main,header,footer{max-width:1050px;padding:0 24px;margin:auto}nav,footer,.between,.row{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}nav,footer{padding-block:22px;border-bottom:1px solid #c6d0c7}a{color:inherit;text-underline-offset:4px}nav a,footer a{font-size:14px}strong{font-weight:700}.logo{background:#134d43;color:#bafa94;border-radius:6px;padding:5px 8px;margin-right:9px;font: bold 16px monospace}h1{font-size:clamp(34px,5vw,60px);letter-spacing:-.05em;line-height:1.06;margin:14px 0}h2{font-size:20px;margin:0}p{margin:8px 0 16px}small,.label{font: bold 12px/1.5 monospace;letter-spacing:.07em;text-transform:uppercase}.intro{margin:35px 0 24px}.label{color:#316957}button{font:inherit;cursor:pointer;color:inherit;border:1px solid #adbeb2;border-radius:9px;padding:10px 16px;background:transparent}button:hover{border-color:currentColor}button[aria-pressed=true]{background:#143f37;color:white}.row{justify-content:flex-start;gap:8px}article{background:#102e2c;color:white;border-radius:18px;padding:clamp(18px,3vw,32px);margin:15px 0 20px;--signal:#ffaf83}article[data-pass=true]{--signal:#b7ee8a}article small{color:#bad2ca}#decision{background:var(--signal);color:#132e2b;padding:6px 15px;border-radius:7px;font:bold 18px monospace}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0}.stats b{font-size:clamp(20px,3vw,32px);display:block;font-variant-numeric:tabular-nums}#plot{height:150px;position:relative;display:flex;gap:1%;align-items:end;border-bottom:1px solid #7f9891;background:repeating-linear-gradient(to top,transparent 0 24%,#ffffff12 24% 25%)}#plot i{flex:1;background:#87d3bf;border-radius:4px 4px 0 0}#plot i.bad{background:#ffaf83}#line{position:absolute;left:0;right:0;border-top:2px dashed #ffe696;color:#ffe696;text-align:right;font:12px monospace}#line span{background:#102e2c;padding:2px 5px}.axis{color:#c6ded4;font:12px monospace;margin-top:9px}#why{min-height:3em;margin-bottom:0}label{font-weight:650;display:block}input{width:100%;accent-color:#15584d;min-height:30px;cursor:pointer}section.controls{display:grid;grid-template-columns:1fr 1fr;gap:24px}output{float:right;font:600 16px monospace}.run{background:white;border:1px solid #ced8d0;border-radius:14px;margin:24px 0;padding:22px}.run code{display:block;overflow-wrap:anywhere;font:14px/1.7 monospace}.run button{font-size:14px}footer{border-top:1px solid #c6d0c7;border-bottom:none}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #3688ee;outline-offset:3px}@media(max-width:650px){section.controls{grid-template-columns:1fr;gap:8px}main,header,footer{padding-inline:16px}.stats small{font-size:10px;letter-spacing:0}.row button{font-size:14px;padding:9px 10px}#plot{height:124px}nav{gap:10px}.intro{margin-top:22px}}
+.policy-table{width:100%;border-collapse:collapse;margin:14px 0;text-align:left;font-size:15px}.policy-table th,.policy-table td{padding:10px 8px;border-bottom:1px solid #ced8d0;vertical-align:top}.policy-table .block{color:#8f3226;font-weight:700}.policy-table .pass{color:#176341;font-weight:700}.policy-table caption{text-align:left;font-weight:650;margin-bottom:5px}.policy-code{white-space:pre-wrap;overflow-wrap:anywhere}.section-title{font-size:clamp(26px,3vw,36px);line-height:1.2;margin-top:24px}
 </style>
 </head>
 <body>
 <header><nav><strong><span class="logo" aria-hidden="true">&gt;_</span>HTTP Release Gate</strong><a href="https://github.com/ppsudipta/HTTP-Release-Gate">View on GitHub ↗</a></nav></header>
 <main>
-<div class="intro"><span class="label">Interactive demo / CI checks</span>
-<h1>All 20 requests returned 200.<br>Would you ship?</h1>
-<p>Choose a response and adjust the limits. This simulation runs in your browser and sends no API requests.</p></div>
+<div class="intro"><h1>Would a new release policy let a blocked build pass?</h1>
+<p>HTTP Release Gate reviews policy changes offline, replays fixed k6 evidence under two sets of rules, and checks live local HTTP APIs in CI. The deployment pipeline remains responsible for approval and rollout.</p></div>
+<section class="run" aria-labelledby="policy-heading"><h2 id="policy-heading">Same measurements, different release decisions</h2>
+<p>In the recorded checkout fixture, 20 requests succeeded. The new policy tightens p95 but drops the p99 limit; the same 751.05 ms p99 changes the decision.</p>
+<table class="policy-table"><caption>Recorded project fixture, not a production benchmark</caption><thead><tr><th scope="col">Rule set</th><th scope="col">p99</th><th scope="col">Decision</th></tr></thead><tbody><tr><th scope="row">Original · 400 ms p99 limit</th><td>751.05 ms</td><td class="block">BLOCK</td></tr><tr><th scope="row">Proposed · p99 limit removed</th><td>751.05 ms</td><td class="pass">PASS</td></tr><tr><th scope="row">Restore p99 limit</th><td>751.05 ms</td><td class="block">BLOCK</td></tr></tbody></table>
+<p><a href="https://github.com/ppsudipta/HTTP-Release-Gate/blob/v1.1.0/docs/policy-review.md">Reproduce the recorded example</a> or use the separate synthetic demo in v1.1.0:</p>
+<code class="policy-code">python -m pip install http-release-gate==1.1.0\nhttp-release-gate review demo</code>
+<p>Exit 1 means a review finding, not deployment approval. A bounded search can miss cases.</p>
+</section>
+<section class="run" aria-labelledby="roadmap-heading"><h2 id="roadmap-heading">Road to release policy intelligence</h2><p>Historical replay, trusted guardrails, policy mutation testing, cross-environment comparisons, audit and evidence provenance are planned, not shipped. <a href="https://github.com/ppsudipta/HTTP-Release-Gate/blob/main/ROADMAP.md">Explore the roadmap</a>.</p><p>Tested in your own authorized CI or local demo? <a href="https://github.com/ppsudipta/HTTP-Release-Gate/issues/166">Share a sanitized screenshot or reproducible result</a>, with permission to publish.</p></section>
+<div class="intro"><h2 class="section-title">All 20 requests returned 200. Would you ship?</h2>
+<p>Try the existing live-check simulation. Choose a response and adjust the limits. This simulation runs in your browser and sends no API requests.</p></div>
 <div class="row" role="group" aria-label="Response scenario">
 <button aria-pressed="false">Healthy JSON</button><button aria-pressed="true">Two slow requests</button><button aria-pressed="false">HTML login page</button>
 </div>
