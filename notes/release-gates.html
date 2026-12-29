@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://ppsudipta.github.io/assets/social-preview.png">
 <meta name="twitter:image:alt" content="Sudipta Patra — DevOps engineering portfolio">
 <script>try { const saved=localStorage.getItem("sudipta-portfolio-palette"); if (["amber","ocean","emerald","violet","white"].includes(saved)) { document.documentElement.dataset.theme=saved; if (saved==="white") document.querySelector('meta[name="theme-color"]').content="#ffffff"; } } catch (_) {}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"@id":"https://ppsudipta.github.io/notes/release-gates.html#article","headline":"Readiness is not a release gate","description":"A ready service can still return slow or invalid responses. Calculate a release threshold and generate a command to check your API in CI.","url":"https://ppsudipta.github.io/notes/release-gates.html","mainEntityOfPage":"https://ppsudipta.github.io/notes/release-gates.html","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"image":["https://ppsudipta.github.io/assets/social-preview.png"],"inLanguage":"en","dateModified":"2026-12-27"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":["Article","TechArticle"],"@id":"https://ppsudipta.github.io/notes/release-gates.html#article","headline":"Readiness is not a release gate","description":"A ready service can still return slow or invalid responses. Calculate a release threshold and generate a command to check your API in CI.","url":"https://ppsudipta.github.io/notes/release-gates.html","mainEntityOfPage":"https://ppsudipta.github.io/notes/release-gates.html","author":{"@type":"Person","@id":"https://ppsudipta.github.io/#person","name":"Sudipta Patra","url":"https://ppsudipta.github.io/","sameAs":["https://github.com/ppsudipta","https://www.linkedin.com/in/ppsudipta/"]},"image":["https://ppsudipta.github.io/assets/social-preview.png"],"inLanguage":"en","dateModified":"2026-12-29"}</script>
 <link rel="stylesheet" href="/style.css">
 <link rel="stylesheet" href="/assets/portfolio-base.css">
 <link rel="stylesheet" href="/portfolio-theme.css">
@@ -91,9 +91,9 @@
 <article class="article-column">
 <header class="article-intro"><p class="reading-kicker">Kubernetes, CI/CD and SRE</p>
 <h1>Readiness is not a release gate</h1>
-<p>By <a href="/">Sudipta Patra</a> · Updated <time datetime="2026-12-27">27 December 2026</time></p>
+<p>By <a href="/">Sudipta Patra</a> · Updated <time datetime="2026-12-29">29 December 2026</time></p>
 <p class="reading-lead">A ready service can still return slow or invalid responses. Calculate a release threshold and generate a command to check your API in CI.</p></header>
-<p><a href="/http-release-gate.html">Try the interactive HTTP Release Gate demo</a> to see how one slow response changes a release decision.</p>
+<p><a href="/http-release-gate.html">Explore HTTP Release Gate policy review and the interactive demo</a>. The current CLI also compares two policies offline against the same saved k6 evidence, so reviewers can see when a rule change would accept a previously blocked case. A policy review cannot authorize deployment.</p>
 <section id="release-budget" hidden aria-labelledby="budget-heading">
   <p class="reading-kicker">HTTP Release Gate · policy calculator</p>
   <h2 id="budget-heading">Would this build pass?</h2>
@@ -110,15 +110,15 @@
   <p id="budget-caption"></p>
   <p>Adapt the port, routes and JSON key to your service.</p>
   <code id="budget-command"></code>
-  <div class="budget-links"><a href="https://github.com/ppsudipta/HTTP-Release-Gate/releases/download/v0.5.1/release-check.pyz">Download HTTP Release Gate</a> <a href="https://github.com/marketplace/actions/http-release-gate-by-sudipta">Use the GitHub Action</a> <button type="button">Reset example</button></div>
+  <div class="budget-links"><a href="https://github.com/ppsudipta/HTTP-Release-Gate/releases/download/v1.1.0/release-check.pyz">Download HTTP Release Gate</a> <a href="https://github.com/marketplace/actions/http-release-gate-by-sudipta">Use the GitHub Action</a> <button type="button">Reset example</button></div>
 </section>
 <section><h2>Why 20 successful responses can still block a release</h2>
 <p>My CI test sends 20 requests with a 250 ms p95 limit. On the slow route, requests 6 and 17 wait 400 ms before sending the body. Every response returns 200 and contains the expected JSON key. Ordered fastest to slowest, request 19 exceeds the time budget. The pipeline sees exit code 1.</p>
-<p><a href="https://github.com/ppsudipta/HTTP-Release-Gate/releases/download/v0.4.0/slow.json">Inspect the measured CI timings</a> or <a href="https://github.com/ppsudipta/HTTP-Release-Gate/blob/v0.4.0/tools/ci_service.py">read the test service</a>. The delay is intentional. Real thresholds should come from a known-good build on a comparable runner.</p></section>
+<p><a href="https://github.com/ppsudipta/HTTP-Release-Gate/releases/download/v0.4.0/slow.json">Inspect the historical v0.4.0 CI timings</a> or <a href="https://github.com/ppsudipta/HTTP-Release-Gate/blob/v0.4.0/tools/ci_service.py">read the test service</a>. The delay is intentional. Real thresholds should come from a known-good build on a comparable runner.</p></section>
 <section><h2>What to do when the check fails</h2>
 <p>Hold promotion. First check whether the service started and the readiness path is correct. If the API returns a login page, inspect the authentication route and the expected JSON response. If p95 alone fails, compare request durations with the previous build on the same runner. Look for a cold cache, a slow dependency or a code change before widening the limit.</p>
-<p>HTTP Release Gate runs against a local port. It cannot measure external network latency, control Kubernetes traffic or reverse a database migration. Keep live monitoring and a recovery plan in your deployment process.</p></section>
-<p class="reading-source"><a href="https://github.com/ppsudipta/HTTP-Release-Gate">View HTTP Release Gate on GitHub →</a> · <a href="https://github.com/ppsudipta/HTTP-Release-Gate/releases/tag/v0.5.1">Downloads and checksums</a> · <a href="https://pypi.org/project/http-release-gate/">Install from PyPI</a></p>
+<p>The live HTTP Release Gate check runs against a local port. The CLI also supports offline review of supported release policy changes and saved k6 evidence. It cannot measure external network latency with the live local check, control Kubernetes traffic or reverse a database migration. Keep live monitoring and a recovery plan in your deployment process.</p></section>
+<p class="reading-source"><a href="https://github.com/ppsudipta/HTTP-Release-Gate">View HTTP Release Gate on GitHub →</a> · <a href="https://github.com/ppsudipta/HTTP-Release-Gate/releases/tag/v1.1.0">Downloads and checksums</a> · <a href="https://pypi.org/project/http-release-gate/">Install from PyPI</a></p>
 <aside class="reading-related" aria-labelledby="related"><h2 id="related">More engineering notes</h2><a href="/notes/observe-before-rollback.html">Observe before rolling back</a><a href="/notes/ml-release-contract.html">Treat model output as an engineering contract</a><a href="/notes/aws-eks-blue-green-delivery.html">Related project case study</a><a href="/notes/blog.html">Browse the engineering blog</a></aside>
 </article>
 </main>
